@@ -65,6 +65,72 @@ theorem ray_circle_polynomial (A B : Lollipop) (t : ℝ) :
   dsimp [sqDist, radialPoint, projectedCenter]
   linear_combination t ^ 2 * A.direction_unit
 
+/-- Once two distinct roots of a monic quadratic are known, every root is
+one of them. -/
+theorem quadratic_root_eq_or_eq (b c x y z : ℝ) (hxy : x ≠ y)
+    (hx : x ^ 2 + b * x + c = 0) (hy : y ^ 2 + b * y + c = 0)
+    (hz : z ^ 2 + b * z + c = 0) : z = x ∨ z = y := by
+  have hfactor : (x - y) * (x + y + b) = 0 := by
+    nlinarith only [hx, hy]
+  have hsum : x + y + b = 0 :=
+    (mul_eq_zero.mp hfactor).resolve_left (sub_ne_zero.mpr hxy)
+  have hproduct : c = x * y := by
+    linear_combination hx - x * hsum
+  have hzfactor : (z - x) * (z - y) = 0 := by
+    linear_combination hz - z * hsum - hproduct
+  exact (mul_eq_zero.mp hzfactor).imp sub_eq_zero.mp sub_eq_zero.mp
+
+/-- Extended cardinality records both the two-root bound and finiteness. -/
+theorem quadratic_roots_encard_le_two (b c : ℝ) :
+    {t : ℝ | t ^ 2 + b * t + c = 0}.encard ≤ 2 := by
+  let roots : Set ℝ := {t | t ^ 2 + b * t + c = 0}
+  change roots.encard ≤ 2
+  by_cases hs : roots.encard ≤ 1
+  · exact hs.trans (by norm_num)
+  obtain ⟨x, y, hx, hy, hxy⟩ :=
+    Set.one_lt_encard_iff.mp (lt_of_not_ge hs)
+  have hsub : roots ⊆ {x, y} := by
+    intro z hz
+    simpa only [Set.mem_insert_iff, Set.mem_singleton_iff] using
+      quadratic_root_eq_or_eq b c x y z hxy hx hy hz
+  exact (Set.encard_le_encard hsub).trans_eq (Set.encard_pair hxy)
+
+/-- An outward radial ray has at most two parameters at which it meets any
+circle, including tangencies and intersections at the anchor. -/
+theorem ray_circle_parameters_encard_le_two (A B : Lollipop) :
+    {t : ℝ | A.radius ≤ t ∧
+      sqDist (radialPoint A t) B.center = B.radius ^ 2}.encard ≤ 2 := by
+  calc
+    _ ≤ {t : ℝ | t ^ 2 + (-2 * projectedCenter A B) * t +
+        (sqDist A.center B.center - B.radius ^ 2) = 0}.encard := by
+      apply Set.encard_le_encard
+      intro t ht
+      have h := ray_circle_polynomial A B t
+      rw [ht.2] at h
+      change t ^ 2 + (-2 * projectedCenter A B) * t +
+        (sqDist A.center B.center - B.radius ^ 2) = 0
+      nlinarith only [h]
+    _ ≤ 2 := quadratic_roots_encard_le_two _ _
+
+/-- The actual ray--circle intersection in the plane is finite and has at
+most two points. No general-position assumption is required. -/
+theorem ray_circle_intersection_encard_le_two (A B : Lollipop) :
+    ({p : Point | ∃ t : ℝ, A.radius ≤ t ∧ p = radialPoint A t} ∩
+      {p : Point | sqDist p B.center = B.radius ^ 2}).encard ≤ 2 := by
+  let parameters : Set ℝ := {t | A.radius ≤ t ∧
+    sqDist (radialPoint A t) B.center = B.radius ^ 2}
+  have hsub :
+      {p : Point | ∃ t : ℝ, A.radius ≤ t ∧ p = radialPoint A t} ∩
+        {p : Point | sqDist p B.center = B.radius ^ 2} ⊆
+      radialPoint A '' parameters := by
+    rintro p ⟨⟨t, ht, hpt⟩, hcircle⟩
+    refine ⟨t, ⟨ht, ?_⟩, hpt.symm⟩
+    rw [← hpt]
+    exact hcircle
+  exact (Set.encard_le_encard hsub).trans
+    ((Set.encard_image_le (radialPoint A) parameters).trans
+      (ray_circle_parameters_encard_le_two A B))
+
 /-- Two distinct roots beyond the positive radius force the product of the
 roots to exceed the squared radius. -/
 theorem two_roots_force_separation (r s b d x y : ℝ)

@@ -50,7 +50,8 @@ theorem pairWeight_eq_binarySign (D E : SimpleGraph V)
       2 - binarySign (color x) * binarySign (color y) -
         (if x = y then 1 else 0) := by
   classical
-  rw [pairWeight_complete_union D E x y (hcover x y), hcolor x y]
+  rw [pairWeight_complete_union D E x y (hcover x y)]
+  simp only [hcolor x y]
   by_cases hxy : x = y
   · subst y
     simp [binarySign_mul_self]

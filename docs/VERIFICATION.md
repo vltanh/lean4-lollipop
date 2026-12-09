@@ -25,6 +25,8 @@ verification.
 
 The complete graph proof, support restriction, geometric definitions,
 Palomar statements and solution are under verification on the PR branch.
+The graph-attainment construction and third selected theorem have also
+been added; their compilation and verification are pending.
 No completed whole-project, Comparator, or independent-kernel result is
 asserted by this development record yet.
 
@@ -34,13 +36,14 @@ asserted by this development record yet.
 - The Challenge's shared definitions agree byte for byte with the Solution's.
 - The Challenge imports Mathlib only and is below the Palomar size limits.
 - The proof files contain no `sorry`, `admit`, custom `axiom`, `native_decide`,
-  `unsafe`, `implemented_by`, or `extern` declarations. The two deliberate
+  `unsafe`, `implemented_by`, or `extern` declarations. The deliberate
   Challenge statement holes are excluded from the solution import graph.
 - These static checks are useful audits; they are not kernel verification.
 
 ## Formal scope
 
-The selected claims are the graph upper bound and exact four-cluster maximum.
+The selected claims are the graph upper bound, the exact four-cluster
+maximum, and the exact graph maximum including attainment on every `Fin n`.
 The full Euclidean connected-region proposition remains unproved in Lean.
 See [STATEMENT_FIDELITY.md](STATEMENT_FIDELITY.md). Neither Palomar registration
 nor external mathematical refereeing has occurred.

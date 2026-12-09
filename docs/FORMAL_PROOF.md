@@ -1,7 +1,8 @@
 # The formal graph proof
 
-The selected Lean claims are the unrestricted two-graph upper bound and the
-exact four-cluster integer maximum. The proof sources follow this route;
+The selected Lean claims are the unrestricted two-graph upper bound, the
+exact four-cluster integer maximum, and the exact maximum over graph pairs
+on every `Fin n`. The proof sources follow this route;
 their mechanical verification status is recorded separately.
 
 ## 1. Integer optimization on fixed graphs
@@ -89,6 +90,34 @@ attainment argument covers every (n), rather than a checked cutoff.
 The last graph step identifies the doubled adjacency-indicator sum with
 twice the ordinary edge count, giving the statement in
 `Palomar/Challenge.lean`.
+
+## 4. Attaining graph pairs
+
+`GraphAttainment.lean` turns any nonnegative quartet into ordinary graphs.
+The vertices are pairs consisting of a cluster index and a position within
+that cluster. The right graph joins every pair in different clusters. The
+left graph merges the first two clusters, giving a three-partite graph.
+Consequently the two graphs are respectively `K5`-free and `K4`-free.
+Their combined edge score is exactly the four-cluster polynomial.
+
+The explicit arithmetic maximizing quartet has total size `n`. Relabeling
+the construction by a finite equivalence produces graphs on `Fin n` with
+score `graphBound n`. Combining this with the unrestricted upper bound gives
+`graphBound_isGreatest_graphs`. Empty clusters and `n = 0` are included.
+The source is written; compilation and verification remain pending.
+
+## Module map
+
+| Module | Role |
+| --- | --- |
+| `Definitions` | Ordinary graph edge score and pair-weight matrix |
+| `Transfers`, `Support` | Integer optimization and restriction to positive support |
+| `OptimizerStructure`, `GraphStructure` | Transfer obstructions and complete multipartite intersection |
+| `TriangleReduction`, `BipartiteBound`, `SmallSupport` | Triangle and triangle-free estimates |
+| `IntegerFormula` | Exact integer maximum and attaining quartets |
+| `Extremal` | Unrestricted graph upper bound |
+| `GraphAttainment` | Attaining graphs and the exact graph maximum on every `Fin n` |
+| `Palomar.Challenge`, `Palomar.Solution` | Matched selected statements and proof entry points |
 
 ## Scope
 

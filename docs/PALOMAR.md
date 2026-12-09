@@ -3,7 +3,7 @@
 This repository prepares a Lean development and a Challenge/Solution package.
 It does not claim completed Palomar verification or registration.
 
-## Intended formal claim
+## Selected formal claims
 
 The graph target is the unrestricted two-graph inequality in
 [the proof manuscript](PROOF.md), Section 3: for every finite vertex set and
@@ -17,14 +17,21 @@ every pair of graphs (D,E), with (D) containing no (K_4) and (E) no
 \qquad m_i\in\mathbb N.
 \]
 
-This is a graph statement with a geometric application. A formal proof of it
+The package also selects the exact arithmetic evaluation of this maximum
+and a statement that the formula is the greatest combined edge score over
+actual graph pairs on `Fin n`. The latter includes an attaining pair for
+every natural `n`, obtained from the four-cluster integer construction.
+The graph-attainment source is written; compilation and verification remain
+pending in the [verification record](VERIFICATION.md).
+
+These are graph and arithmetic statements with a geometric application. A formal proof of them
 does not by itself formalize the theorem about connected components of the
 complement of arbitrary Euclidean lollipops. That theorem also needs formal
 proofs of the geometric pair bounds, the four-direction and five-circle
 obstructions, the generic-position reduction, the region-count identity, and
 geometric attainment by arbitrarily many copies. Those bridges are arguments
 in the manuscript and must not be silently treated as Lean theorems or custom
-axioms. The arithmetic evaluation of the maximum is another distinct claim.
+axioms.
 
 ## Files and verification
 

@@ -15,21 +15,32 @@ it does not count as formalizing its proof.
 
 ## The selected formal statements
 
-The Palomar package selects the new combinatorial theorem in Section 3 and
-the arithmetic theorem in Section 5 of `PROOF.md`:
+The Palomar package selects the combinatorial theorem in Section 3,
+the arithmetic theorem in Section 5 of `PROOF.md`, and their attaining
+graph construction:
 
-1. `Lollipop.twoGraph_bound`: for arbitrary finite ordinary simple graphs,
+1. `LollipopChallenge.twoGraph_bound`, supplied by `Lollipop.twoGraph_bound`:
+   for arbitrary finite ordinary simple graphs,
    K4-freeness of D and K5-freeness of E imply the exact bound on
    `|D| + |E| + |D ∩ E|`.
-2. `Lollipop.graphBound_isGreatest`: the explicit four-cluster polynomial
+2. `LollipopChallenge.graphBound_isGreatest`, supplied by
+   `Lollipop.graphBound_isGreatest`: the explicit four-cluster polynomial
    has the claimed greatest value over all nonnegative integer weights
    summing to n, for every natural n.
+3. `LollipopChallenge.graphBound_isGreatest_graphs`, supplied by
+   `Lollipop.graphBound_isGreatest_graphs`: the formula is the greatest
+   combined edge score of actual `K4`-free/`K5`-free graph pairs on `Fin n`,
+   with an attaining pair for every natural n, including zero. Its proof
+   expands the integer quartet into independent vertex clusters.
 
 These statements contain neither the target inequality as a hypothesis nor
 an artificial admissibility condition encoding the answer. Graph edges are
 standard Mathlib adjacency, and the score is an actual edge count. The
 weighted theorem allows every nonnegative integral weighting and has no
 size cutoff.
+
+The graph-attainment source has been added. Its compilation and checker
+results are pending and must be read from the verification record.
 
 The source proof and Lean development use the same support-minimizing
 integer optimization. The Lean arithmetic uses the sum-of-squares identity

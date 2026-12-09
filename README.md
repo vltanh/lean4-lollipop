@@ -1,12 +1,12 @@
 # The lollipop problem
 
 This repository contains a proposed all-n mathematical proof of the unrestricted
-lollipop region formula and a Lean development of its new extremal graph
-theorem and exact integer optimization.
+lollipop region formula and a Lean development of its exact extremal graph
+maximum, including attaining graph pairs and the integer optimization.
 
 For a circle with an outward radial ray, let \(a(n)\) be the maximum number of
 regions made by \(n\) such lollipops, with arbitrary centers, positive radii and
-directions. The manuscript proves the proposed formula
+directions. The manuscript gives a proposed proof of
 
 \[
 a(n)=\left\lfloor\frac{97n^2}{32}\right\rfloor-n+1-\epsilon(n),
@@ -20,11 +20,12 @@ a(n)=\left\lfloor\frac{97n^2}{32}\right\rfloor-n+1-\epsilon(n),
 
 In particular, the formula gives \(a(18)=964\) and \(a(20)=1193\).
 
-## What is new
+## Contribution and prior work
 
 The formula and the four-cluster lower construction were already proposed in
-the literature. The contribution is an unrestricted proof of the missing
-two-graph upper bound. For graphs \(D,E\) on the same \(n\) vertices, with
+the literature. The proposed contribution is an unrestricted proof of the
+two-graph upper bound left open by the inspected sources. Research priority
+for this proof has not been established. For graphs \(D,E\) on the same \(n\) vertices, with
 \(D\) containing no \(K_4\) and \(E\) containing no \(K_5\),
 
 \[
@@ -50,12 +51,16 @@ is used in the proof.
 
 ## Formal scope and verification
 
-The Lean target is the **unconditional all-size two-graph inequality** together
-with the **exact four-cluster integer maximum**. The development uses ordinary
-Mathlib simple graphs and explicit finite integer sums. It does not define the
-answer to be the proposed formula or assume the main graph inequality.
+The Lean targets are the **unconditional all-size two-graph inequality**, the
+**exact four-cluster integer maximum**, and **attaining graph pairs on every
+`Fin n`**. The latter statement makes the formula the greatest edge score
+among actual `K4`-free/`K5`-free graph pairs, including `n = 0`. The development
+uses ordinary Mathlib simple graphs and explicit finite integer sums. It does
+not define the answer to be the proposed formula or assume the main graph
+inequality. The graph-attainment source has been added; its compilation and
+verification are pending.
 
-The manuscript also proves and explains the geometric application. The Lean
+The manuscript also gives the geometric application and its proposed proof. The Lean
 development does **not yet prove** the complete equivalence with connected
 regions of arbitrary Euclidean lollipop arrangements. The geometric pair
 bounds, generic-position argument, Euler region count, and arbitrary-size

@@ -8,7 +8,8 @@ project:
     and E is K5-free, the edge sum |D| + |E| + |D intersection E| is at most
     floor(33 n^2 / 32) minus one for residues 1, 2, 8, 14, and 15 modulo
     16. The four-cluster integer optimization attains exactly that formula
-    for every n. The development uses integer weight transfers and a local
+    for every n, and its cluster construction supplies attaining graph
+    pairs on Fin n. The development uses integer weight transfers and a local
     induced-subgraph argument. The accompanying manuscript derives the
     known lollipop region-count candidate from this graph bound and
     geometric ingredients; the geometric and topological bridges are
@@ -71,9 +72,11 @@ automation:
     do not imply human referee review, kernel checking, or registration.
 
 status:
+  verification_record: docs/VERIFICATION.md
   scope: >-
-    The selected declarations are the unrestricted two-graph upper bound
-    and the exact four-cluster integer maximum. Geometry, perturbation to
+    The selected declarations are the unrestricted two-graph upper bound,
+    the exact four-cluster integer maximum, and the exact graph maximum
+    including attainment on Fin n for every n. Geometry, perturbation to
     general position, planar region counting, and geometric attainment
     remain outside these Lean statements. Verification outcomes are
     recorded separately in the repository audit.
@@ -83,6 +86,10 @@ status:
       comparator_config: Palomar/comparator.json
       literature_dependencies: []
     - declaration: LollipopChallenge.graphBound_isGreatest
+      file: Palomar/Solution.lean
+      comparator_config: Palomar/comparator.json
+      literature_dependencies: []
+    - declaration: LollipopChallenge.graphBound_isGreatest_graphs
       file: Palomar/Solution.lean
       comparator_config: Palomar/comparator.json
       literature_dependencies: []
@@ -115,6 +122,10 @@ alignment:
       lean: LollipopChallenge.graphBound_isGreatest
       module: Palomar.Solution
       note: "Exact four-cluster optimization, including attainment for every n."
+    - source: "docs/PROOF.md, Sections 3 and 5"
+      lean: LollipopChallenge.graphBound_isGreatest_graphs
+      module: Palomar.Solution
+      note: "Exact graph maximum, with an explicit four-cluster realization on Fin n for every n."
 
 acknowledgements: >-
   Lean, Mathlib, and the lollipop literature cited above. The known formula,

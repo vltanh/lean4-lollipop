@@ -18,9 +18,8 @@
     "manifest_copy": "audit/original-mathlib-manifest.json"
   },
   "verification": {
-    "lean_build": "not run by metadata audit",
-    "comparator": "not run",
-    "independent_kernel": "not run",
+    "record": "docs/VERIFICATION.md",
+    "scope": "This file records source provenance. It does not attest to build, Comparator, or kernel outcomes; consult the verification record for observed results at specific revisions.",
     "palomar_registration": "not attempted"
   },
   "literature": [

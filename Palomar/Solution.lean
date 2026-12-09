@@ -1,6 +1,6 @@
 module
 
-public import Lollipop.Extremal
+public import Lollipop.GraphAttainment
 
 /-!
 # Proof entry points for the two-graph Challenge
@@ -54,5 +54,15 @@ theorem graphBound_isGreatest (n : ℕ) :
       (graphBound n) := by
   simpa only [clusterScore, graphBound, correction, Lollipop.clusterScore,
     Lollipop.graphBound, Lollipop.correction] using Lollipop.graphBound_isGreatest n
+
+/-- The exact graph maximum, including attaining graphs on every `Fin n`. -/
+theorem graphBound_isGreatest_graphs (n : ℕ) :
+    IsGreatest
+      {q : ℕ | ∃ D E : SimpleGraph (Fin n),
+        D.CliqueFree 4 ∧ E.CliqueFree 5 ∧ sigma D E = q}
+      (graphBound n) := by
+  simpa only [sigma, graphBound, correction, Lollipop.sigma,
+    Lollipop.graphBound, Lollipop.correction] using
+    Lollipop.graphBound_isGreatest_graphs n
 
 end LollipopChallenge

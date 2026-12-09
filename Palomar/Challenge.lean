@@ -12,7 +12,8 @@ is at most `floor (33 n^2 / 32)` minus an explicit residue correction.
 
 The second statement evaluates the four-type integer optimization exactly.
 One pair of types has coefficient one, and the other five pairs coefficient
-three. Both statements quantify over every size, including zero.
+three. The third statement supplies attaining graph pairs on `Fin n`.
+All statements quantify over every size, including zero.
 
 These are combinatorial and arithmetic claims. The Euclidean statement about
 the number of complementary regions of arbitrary lollipops additionally
@@ -64,6 +65,14 @@ theorem graphBound_isGreatest (n : ℕ) :
     IsGreatest
       {q : ℕ | ∃ a b c d : ℕ,
         a + b + c + d = n ∧ q = clusterScore a b c d}
+      (graphBound n) := by
+  sorry
+
+/-- The exact graph maximum, including attaining graphs on every `Fin n`. -/
+theorem graphBound_isGreatest_graphs (n : ℕ) :
+    IsGreatest
+      {q : ℕ | ∃ D E : SimpleGraph (Fin n),
+        D.CliqueFree 4 ∧ E.CliqueFree 5 ∧ sigma D E = q}
       (graphBound n) := by
   sorry
 

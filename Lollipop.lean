@@ -1,4 +1,4 @@
 module
 
-public import Lollipop.Extremal
+public import Lollipop.GraphAttainment
 public import Lollipop.GeometryStatement
