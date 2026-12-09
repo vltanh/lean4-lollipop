@@ -15,6 +15,7 @@ No geometric assertions are included in the definitions below.
 namespace Lollipop
 
 open Finset
+open scoped Classical
 
 variable {V : Type*}
 
