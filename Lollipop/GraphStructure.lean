@@ -161,8 +161,8 @@ theorem exists_exact_coloring_of_completeMultipartite
   intro x y
   constructor
   · intro hxy heq
-    have hx : ¬ H.Adj (q x).out x := Quotient.mk_out x
-    have hy : ¬ H.Adj (q y).out y := Quotient.mk_out y
+    have hx : ¬ H.Adj (q x).out x := @Quotient.mk_out V hpart.setoid x
+    have hy : ¬ H.Adj (q y).out y := @Quotient.mk_out V hpart.setoid y
     have hout : H.Adj (q x).out (q y).out := by
       by_contra hno
       have hleft : ¬ H.Adj x (q y).out :=

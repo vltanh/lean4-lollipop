@@ -1,0 +1,53 @@
+{
+  "checked_at": "2026-12-09",
+  "policy": {
+    "url": "https://github.com/PalomarRegistry/PalomarPolicy/blob/c01ec5db34b5b9be4a2ae9e610f3d2797665c1ec/CONTRIBUTING.md",
+    "revision": "c01ec5db34b5b9be4a2ae9e610f3d2797665c1ec"
+  },
+  "schema": {
+    "url": "https://github.com/mathlib-initiative/formalization.yaml/blob/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json",
+    "revision": "99c678e569c7c4c0772db297c5ddd5e4c9b6322e",
+    "copy": "audit/formalization-v0.4.schema.json"
+  },
+  "mathlib": {
+    "repository": "https://github.com/leanprover-community/mathlib4",
+    "tag": "v4.36.0",
+    "revision": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+    "lean_toolchain": "leanprover/lean4:v4.36.0",
+    "manifest_url": "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/lake-manifest.json",
+    "manifest_copy": "audit/original-mathlib-manifest.json"
+  },
+  "verification": {
+    "lean_build": "not run by metadata audit",
+    "comparator": "not run",
+    "independent_kernel": "not run",
+    "palomar_registration": "not attempted"
+  },
+  "literature": [
+    {
+      "title": "The Lollipop Problem",
+      "author": "Matthias Paulsen",
+      "url": "https://math.mp42.de/lollipop/"
+    },
+    {
+      "title": "A Two-Graph Refinement of Paulsen's Lollipop Bounds",
+      "authors": [
+        "Siddhartha Mahajan",
+        "Paras Chopra"
+      ],
+      "url": "https://arxiv.org/abs/2606.06064v1",
+      "date": "2026-06-04"
+    },
+    {
+      "title": "Cutting a Pancake with an Exotic Knife",
+      "authors": [
+        "David O. H. Cutler",
+        "Jonas Karlsson",
+        "Neil J. A. Sloane"
+      ],
+      "url": "https://cs.uwaterloo.ca/journals/JIS/VOL29/Sloane/sloane8.pdf",
+      "arxiv_url": "https://arxiv.org/abs/2511.15864v4",
+      "location": "Section 15.3, especially printed page 47"
+    }
+  ]
+}

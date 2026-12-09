@@ -23,7 +23,7 @@ sizes or introducing any real relaxation.
 namespace Lollipop
 
 open Finset
-open scoped BigOperators
+open scoped BigOperators Classical
 
 universe u
 
@@ -96,6 +96,7 @@ theorem energy_two_coloring_identity (D E : SimpleGraph V)
       _ = (∑ x, 2 * m x) * (∑ y, m y) := by
         rw [Finset.sum_mul]
       _ = (2 * (∑ x, m x)) * (∑ y, m y) := by
+        congr 1
         rw [Finset.mul_sum]
       _ = 2 * (∑ x, m x) ^ 2 := by ring
   unfold energy bilinear

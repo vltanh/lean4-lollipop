@@ -67,7 +67,9 @@ private theorem boundedLift_coe (n : ℕ) (m : V → ℤ)
     (hm : admissible n m) :
     (fun i => ((boundedLift n m hm i).val : ℤ)) = m := by
   funext i
-  exact Int.toNat_of_nonneg (hm.1 i)
+  change ((m i).toNat : ℤ) = m i
+  have hmi := hm.1 i
+  omega
 
 /-- Finite maximization, followed by finite minimization of the support size. -/
 theorem exists_optimal_weight (W : V → V → ℤ) (n : ℕ) (m₀ : V → ℤ)
@@ -359,8 +361,8 @@ def unitDirection (a b : V) : V → ℤ := basis b - basis a
 theorem unitDirection_ternary (a b : V) (i : V) :
     unitDirection a b i = -1 ∨ unitDirection a b i = 0 ∨
       unitDirection a b i = 1 := by
-  by_cases hia : i = a <;> by_cases hib : i = b <;>
-    simp [unitDirection, basis, hia, hib]
+  simp only [unitDirection, Pi.sub_apply, basis]
+  split_ifs <;> norm_num
 
 theorem energy_unitDirection {W : V → V → ℤ}
     (hW : ∀ i j, W i j = W j i) (hdiag : ∀ i, W i i = 0) (a b : V) :

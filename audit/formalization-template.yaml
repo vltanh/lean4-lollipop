@@ -1,0 +1,64 @@
+# Template only: replace status fields with observed results before submission.
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+project:
+  name: "The lollipop two-graph bound"
+  description: >-
+    Lean development of the unrestricted two-graph extremal bound associated
+    with the lollipop problem. The manuscript also gives a proposed proof of
+    the Euclidean region-count formula, whose geometric bridges must not be
+    inferred from a formalization of the graph bound alone.
+  authors: ["The-Anh Vu-Le"]
+  responsible_maintainers: ["The-Anh Vu-Le"]
+  license: Apache-2.0
+classification:
+  arxiv: [math.CO, math.MG]
+  msc2020: [05C35, 52C30]
+sources:
+  - title: "The lollipop problem: an all-n proof draft"
+    type: other
+    location: "docs/PROOF.md, Sections 3 and 5"
+    relationship: formalizes
+    note: "User-directed research manuscript; proposed proof, not externally refereed."
+  - title: "A Two-Graph Refinement of Paulsen's Lollipop Bounds"
+    authors: ["Siddhartha Mahajan", "Paras Chopra"]
+    id: "https://arxiv.org/abs/2606.06064v1"
+    type: paper
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Source of the two-graph reduction and finite-case results."
+  - title: "The Lollipop Problem"
+    authors: ["Matthias Paulsen"]
+    id: "https://math.mp42.de/lollipop/"
+    type: web discussion
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Geometric obstructions; these are not automatically formalized by the graph theorem."
+  - title: "Cutting a Pancake with an Exotic Knife"
+    authors: ["David O. H. Cutler", "Jonas Karlsson", "Neil J. A. Sloane"]
+    id: "https://arxiv.org/abs/2511.15864v4"
+    type: paper
+    location: "Section 15.3, printed page 47"
+    relationship: background
+    author_endorsement: not-contacted
+    note: >-
+      Credits the all-n candidate to prior independent work by Tavor Gochman
+      and by Mahajan and Chopra. No novelty claim for the formula or lower
+      construction is made here.
+automation:
+  methods:
+    - method: agent
+      models: ["GPT-6 Astra Pro"]
+      framework: ChatGPT
+      tool_setup: "User-directed mathematical audit, Lean drafting, and source/metadata checks."
+  notes: "Distinct AI reviews are not human review or kernel verification."
+status:
+  scope: "Development template; replace with the exact selected formal declarations and observed verification state."
+fidelity:
+  divergences: >-
+    The graph inequality, its arithmetic evaluation, and the Euclidean
+    region-count theorem are separate claims. The full geometric theorem
+    is not yet formally established by this package.
+review:
+  status: unchecked
+  notes: "Template. No build, Comparator, or independent-kernel success is asserted."

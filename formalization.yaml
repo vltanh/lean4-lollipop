@@ -1,0 +1,122 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+
+project:
+  name: "The unrestricted two-graph lollipop bound"
+  description: >-
+    For finite simple graphs D and E on n common vertices, if D is K4-free
+    and E is K5-free, the edge sum |D| + |E| + |D intersection E| is at most
+    floor(33 n^2 / 32) minus one for residues 1, 2, 8, 14, and 15 modulo
+    16. The four-cluster integer optimization attains exactly that formula
+    for every n. The development uses integer weight transfers and a local
+    induced-subgraph argument. The accompanying manuscript derives the
+    known lollipop region-count candidate from this graph bound and
+    geometric ingredients; the geometric and topological bridges are
+    not included in the selected Lean claims.
+  authors: ["The-Anh Vu-Le"]
+  responsible_maintainers: ["The-Anh Vu-Le"]
+  license: Apache-2.0
+
+classification:
+  arxiv: [math.CO, math.MG]
+  msc2020: [05C35, 52C30]
+
+sources:
+  - title: "The lollipop problem: an all-n proof draft"
+    type: other
+    location: "docs/PROOF.md, Sections 3 and 5"
+    relationship: formalizes
+    note: >-
+      User-directed research manuscript, included in this repository. The
+      proposed new contribution is the unrestricted graph upper bound.
+      Research priority for the proof has not been established.
+  - title: "A Two-Graph Refinement of Paulsen's Lollipop Bounds"
+    authors: ["Siddhartha Mahajan", "Paras Chopra"]
+    id: "https://arxiv.org/abs/2606.06064v1"
+    type: paper
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Two-graph reduction, finite-case bounds, and the four-cluster construction."
+  - title: "The Lollipop Problem"
+    authors: ["Matthias Paulsen"]
+    id: "https://math.mp42.de/lollipop/"
+    type: web discussion
+    relationship: background
+    author_endorsement: not-contacted
+    note: >-
+      Geometric pair obstructions and equal-radii result. No theorem about
+      Euclidean lollipop arrangements is assumed as a Lean axiom here.
+  - title: "Cutting a Pancake with an Exotic Knife"
+    authors: ["David O. H. Cutler", "Jonas Karlsson", "Neil J. A. Sloane"]
+    id: "https://arxiv.org/abs/2511.15864v4"
+    type: paper
+    location: "Section 15.3, printed page 47"
+    relationship: background
+    author_endorsement: not-contacted
+    note: >-
+      Credits the all-n candidate to prior independent work by Tavor
+      Gochman and by Mahajan and Chopra. The formula and lower construction
+      are not claimed as new.
+
+automation:
+  methods:
+    - method: agent
+      models: ["GPT-6 Astra Pro"]
+      framework: ChatGPT
+      tool_setup: >-
+        User-directed mathematical audit, parallel Lean proof development,
+        primary-source retrieval, and metadata/statement review.
+  notes: >-
+    Material AI contributions are disclosed here. Separate agent reviews
+    do not imply human referee review, kernel checking, or registration.
+
+status:
+  scope: >-
+    The selected declarations are the unrestricted two-graph upper bound
+    and the exact four-cluster integer maximum. Geometry, perturbation to
+    general position, planar region counting, and geometric attainment
+    remain outside these Lean statements. Verification outcomes are
+    recorded separately in the repository audit.
+  main_results:
+    - declaration: LollipopChallenge.twoGraph_bound
+      file: Palomar/Solution.lean
+      comparator_config: Palomar/comparator.json
+      literature_dependencies: []
+    - declaration: LollipopChallenge.graphBound_isGreatest
+      file: Palomar/Solution.lean
+      comparator_config: Palomar/comparator.json
+      literature_dependencies: []
+
+fidelity:
+  divergences: >-
+    The graph upper bound is quantified over arbitrary finite simple graph
+    pairs, without geometric realizability assumptions or an upper bound
+    on the number of vertices. The formal proof uses fixed-graph weight
+    optimization, a local neighborhood lemma, a signed-square estimate,
+    and an arithmetic square-defect identity. The full Euclidean region
+    formula is a proposed mathematical result in the manuscript and is
+    not advertised as a proved Lean theorem.
+
+review:
+  status: agent-reviewed
+  notes: >-
+    The mathematical argument, provenance, and selected statement scope
+    were reviewed by separate agents. Compilation, Comparator, and
+    independent-kernel status must be read from the observed verification
+    record; this metadata does not assert a successful result.
+
+alignment:
+  statements:
+    - source: "docs/PROOF.md, Section 3"
+      lean: LollipopChallenge.twoGraph_bound
+      module: Palomar.Solution
+      note: "Unrestricted K4-free/K5-free two-graph upper bound."
+    - source: "docs/PROOF.md, Section 5"
+      lean: LollipopChallenge.graphBound_isGreatest
+      module: Palomar.Solution
+      note: "Exact four-cluster optimization, including attainment for every n."
+
+acknowledgements: >-
+  Lean, Mathlib, and the lollipop literature cited above. The known formula,
+  geometric obstruction framework, and lower construction retain their
+  original attribution.

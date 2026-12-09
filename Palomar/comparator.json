@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Palomar.Challenge",
+  "solution_module": "Palomar.Solution",
+  "theorem_names": [
+    "LollipopChallenge.twoGraph_bound",
+    "LollipopChallenge.graphBound_isGreatest"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

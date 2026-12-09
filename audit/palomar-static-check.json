@@ -1,0 +1,9 @@
+{
+  "metadata_v0_4_schema_valid": true,
+  "shared_definition_block_identical": true,
+  "challenge_lines": 70,
+  "challenge_bytes": 2761,
+  "comparator_config_shape_valid": true,
+  "lean_build": "not asserted by this static check",
+  "comparator": "not run by this static check"
+}
