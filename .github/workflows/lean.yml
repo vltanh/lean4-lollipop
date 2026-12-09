@@ -1,0 +1,27 @@
+name: Lean
+
+on:
+  push:
+    branches: ["proof/all-n-palomar", "main"]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      LEAN_NUM_THREADS: 2
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: leanprover/lean-action@498ce7030982ff0e0cecd98a8f5a7c90615b4e41
+        with:
+          auto-config: "false"
+          build: "true"
+          use-mathlib-cache: "true"
+          leanchecker: "true"
+          leanchecker-args: "Lollipop"
+          axiom-audit: "true"
+          axiom-audit-root: "Lollipop"
