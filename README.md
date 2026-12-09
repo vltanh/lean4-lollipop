@@ -84,8 +84,13 @@ lake exe cache get
 lake build
 lake build Palomar.Solution Palomar.Challenge
 lake env leanchecker Lollipop
-lake comparator Palomar/comparator.json
+lake comparator --config Palomar/comparator.json --paranoid
 ```
+
+The Comparator command uses Linux and `bubblewrap`; the workflow installs
+that sandbox dependency. The `--paranoid` flag runs the independent checkers
+bundled with the pinned Lean release. Their source references are recorded in
+[the toolchain audit](audit/toolchain-checkers.json).
 
 The Challenge intentionally contains statement holes. It is not imported by
 the solution or by the proof library. The proof library is designed to use only

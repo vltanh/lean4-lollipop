@@ -77,7 +77,7 @@ theorem two_roots_force_separation (r s b d x y : ℝ)
   have hsum : x + y - 2 * b = 0 :=
     (mul_eq_zero.mp hfactor).resolve_left (sub_ne_zero.mpr hne)
   have hproduct : d - s ^ 2 = x * y := by
-    nlinarith only [hqx, hsum]
+    linear_combination hqx - x * hsum
   have hp : r ^ 2 < x * y := by
     have h1 := mul_lt_mul_of_pos_right hx (lt_trans hr hy)
     have h2 := mul_lt_mul_of_pos_left hy hr

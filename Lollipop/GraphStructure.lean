@@ -167,7 +167,7 @@ theorem exists_exact_coloring_of_completeMultipartite
       by_contra hno
       have hleft : ¬ H.Adj x (q y).out :=
         hpart.trans x (q x).out (q y).out (fun h => hx h.symm) hno
-      exact hxy (hpart.trans x (q y).out y hleft hy)
+      exact (hpart.trans x (q y).out y hleft hy) hxy
     exact C.valid hout heq
   · intro hne
     by_contra hxy

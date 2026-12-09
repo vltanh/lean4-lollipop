@@ -27,10 +27,10 @@ theorem adj_iff_of_nonadj (H : SimpleGraph V)
   constructor
   · intro hxz
     by_contra hyz
-    exact hxz (hpart.trans x y z hxy hyz)
+    exact (hpart.trans x y z hxy hyz) hxz
   · intro hyz
     by_contra hxz
-    exact hyz (hpart.trans y x z (fun hyx => hxy hyx.symm) hxz)
+    exact (hpart.trans y x z (fun hyx => hxy hyx.symm) hxz) hyz
 
 /-- Every vertex has two mutually adjacent neighbors when a complete
 multipartite graph contains a triangle. -/
@@ -44,14 +44,14 @@ theorem exists_adjacent_neighbor_pair (H : SimpleGraph V)
     · exact ⟨a, b, hab, hxa, hxb⟩
     · have hxc : H.Adj x c := by
         by_contra hxc
-        exact hbc (hpart.trans b x c (fun hbx => hxb hbx.symm) hxc)
+        exact (hpart.trans b x c (fun hbx => hxb hbx.symm) hxc) hbc
       exact ⟨a, c, hac, hxa, hxc⟩
   · have hxb : H.Adj x b := by
       by_contra hxb
-      exact hab (hpart.trans a x b (fun hax => hxa hax.symm) hxb)
+      exact (hpart.trans a x b (fun hax => hxa hax.symm) hxb) hab
     have hxc : H.Adj x c := by
       by_contra hxc
-      exact hac (hpart.trans a x c (fun hax => hxa hax.symm) hxc)
+      exact (hpart.trans a x c (fun hax => hxa hax.symm) hxc) hac
     exact ⟨b, c, hbc, hxb, hxc⟩
 
 /-- Six adjacency tests contradict ordinary `K4`-freeness. -/

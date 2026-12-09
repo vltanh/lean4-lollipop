@@ -10,7 +10,7 @@ public import Mathlib
 The quadratic form is doubled, so every calculation takes place in `ℤ`.
 Weights are optimized on a fixed finite vertex set; the graphs and the matrix
 are never changed. All statements below have proof terms and use no external
-computation. This source has not been compiled in the preparation environment.
+computation. Observed compiler and checker results are recorded in docs/VERIFICATION.md.
 -/
 
 namespace Lollipop

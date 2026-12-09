@@ -140,7 +140,23 @@ private theorem missing_edge_fin_four (D : SimpleGraph (Fin 4))
   apply hD Finset.univ
   refine ⟨?_, by simp⟩
   intro x _ y _ hxy
-  fin_cases x <;> fin_cases y <;> simp_all [D.adj_comm]
+  fin_cases x <;> fin_cases y
+  · exact (hxy rfl).elim
+  · exact h01
+  · exact h02
+  · exact h03
+  · exact h01.symm
+  · exact (hxy rfl).elim
+  · exact h12
+  · exact h13
+  · exact h02.symm
+  · exact h12.symm
+  · exact (hxy rfl).elim
+  · exact h23
+  · exact h03.symm
+  · exact h13.symm
+  · exact h23.symm
+  · exact (hxy rfl).elim
 
 private theorem bound_fin_four (D E : SimpleGraph (Fin 4))
     (hD : D.CliqueFree 4) (m : Fin 4 → ℤ) (hm : ∀ x, 0 ≤ m x)

@@ -1,0 +1,64 @@
+{
+  "checked_at": "2026-12-09",
+  "lean": {
+    "toolchain": "leanprover/lean4:v4.36.0",
+    "repository": "https://github.com/leanprover/lean4",
+    "revision": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9"
+  },
+  "command": "lake comparator --config Palomar/comparator.json --paranoid",
+  "sandbox": {
+    "executable": "bwrap",
+    "package": "bubblewrap",
+    "platform": "Linux",
+    "requires": "Unprivileged user namespaces or the distribution-supported setuid installation."
+  },
+  "primary_sources": {
+    "cli_help": "https://github.com/leanprover/lean4/blob/611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9/src/lake/Lake/CLI/Help.lean",
+    "cli_implementation": "https://github.com/leanprover/lean4/blob/611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9/src/lake/Lake/CLI/Check.lean",
+    "bundled_checker_build_definitions": "https://github.com/leanprover/lean4/blob/611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9/src/CMakeLists.txt"
+  },
+  "bundled_components": [
+    {
+      "name": "leanexport",
+      "source": "Lean toolchain revision above",
+      "purpose": "Exports selected declarations and their dependencies."
+    },
+    {
+      "name": "leanchecker",
+      "source": "Lean toolchain revision above",
+      "purpose": "Default Lean kernel replay."
+    },
+    {
+      "name": "leanchecker-paranoid",
+      "source": "Lean toolchain revision above",
+      "enabled_by": "--paranoid"
+    },
+    {
+      "name": "lean4lean",
+      "repository": "https://github.com/Kha/lean4lean",
+      "build_ref": "lean4-bundle-4.35",
+      "resolved_revision_at_audit": "456abe5015fc8f54ea595561fc39523d7733c93f",
+      "toolchain_patch": "https://github.com/leanprover/lean4/blob/611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9/script/lean4lean-minimal-init.sh",
+      "enabled_by": "--paranoid"
+    },
+    {
+      "name": "nanoda_bin",
+      "repository": "https://github.com/ammkrn/nanoda_lib",
+      "build_ref": "4c544ed4099c8227f07d5de77ad1e69fb0740a27",
+      "enabled_by": "--paranoid"
+    },
+    {
+      "name": "con-leche",
+      "repository": "https://github.com/leanprover/con-leche",
+      "build_ref": "b46cb0e6138d975e657857526839a3c7d8a1df20",
+      "enabled_by": "--paranoid"
+    },
+    {
+      "name": "con-ron",
+      "repository": "https://github.com/leanprover/con-ron",
+      "build_ref": "cb54c9a4e5f604a678b0230f96b8358b9fd73c82",
+      "enabled_by": "--paranoid"
+    }
+  ],
+  "scope": "Records official command behavior and release build references. This file is not an attestation that verification has run or passed. Observed results belong in the verification record."
+}

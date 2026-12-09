@@ -33,8 +33,10 @@ theorem sum_extendWeight (m : V → ℤ) (w : Active m → ℤ) :
     (∑ i : V, extendWeight m w i) = ∑ i : Active m, w i := by
   apply Finset.sum_congr_set {i : V | 0 < m i}
   · intro i hi
+    change 0 < m i at hi
     simp [extendWeight, hi]
   · intro i hi
+    change ¬ 0 < m i at hi
     simp [extendWeight, hi]
 
 theorem extendWeight_self (m : V → ℤ) (hm : ∀ i, 0 ≤ m i) :
@@ -55,16 +57,20 @@ theorem energy_extendWeight (W : V → V → ℤ) (m : V → ℤ)
         ∑ i : Active m, ∑ j : V, W i j * w i * extendWeight m w j := by
       apply Finset.sum_congr_set {i : V | 0 < m i}
       · intro i hi
+        change 0 < m i at hi
         simp [extendWeight, hi]
       · intro i hi
+        change ¬ 0 < m i at hi
         simp [extendWeight, hi]
     _ = ∑ i : Active m, ∑ j : Active m, W i j * w i * w j := by
       apply Finset.sum_congr rfl
       intro i _
       apply Finset.sum_congr_set {j : V | 0 < m j}
       · intro j hj
+        change 0 < m j at hj
         simp [extendWeight, hj]
       · intro j hj
+        change ¬ 0 < m j at hj
         simp [extendWeight, hj]
 
 theorem support_extendWeight (m : V → ℤ) (w : Active m → ℤ) :

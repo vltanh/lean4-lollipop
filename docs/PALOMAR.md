@@ -49,6 +49,30 @@ successful statement comparison, Lean kernel checking, independent kernel
 checking, and editorial review. No such outcome follows from source review or
 schema validation. Repository visibility has not been changed.
 
+## Mechanical verification command
+
+Lean `v4.36.0` includes Comparator and the exporter. On Linux with
+`bubblewrap` installed, from the project root run:
+
+```sh
+lake comparator --config Palomar/comparator.json --paranoid
+```
+
+The ordinary command compares the selected statements, checks the permitted
+axioms, and replays the proof in Lean's kernel. The `--paranoid` flag also
+runs the checkers bundled with that toolchain: the paranoid Lean kernel,
+Lean4Lean, NanoDa, con-leche, and con-ron. It uses `bwrap` for its sandbox
+and requires the committed manifest. A missing prerequisite is a failure
+to start, not successful verification. The workflow runs this command
+after the proof build. Its actual result must be read from the workflow
+record.
+
+These commands were checked against the
+[v4.36.0 CLI help](https://github.com/leanprover/lean4/blob/v4.36.0/src/lake/Lake/CLI/Help.lean)
+and [implementation](https://github.com/leanprover/lean4/blob/v4.36.0/src/lake/Lake/CLI/Check.lean).
+The former standalone Comparator repository is deprecated in favor of the
+core command.
+
 ## Metadata
 
 The root metadata must accurately describe the selected declarations and any
