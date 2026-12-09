@@ -105,9 +105,9 @@ theorem energy_ones_eq_twice_sigma (D E : SimpleGraph V) :
     energy (pairWeight D E) (fun _ : V => 1) = 2 * (sigma D E : ℤ) := by
   unfold energy bilinear pairWeight
   simp only [mul_one, Finset.sum_add_distrib]
-  have hI := sum_adjacency_indicator (D ⊓ E)
-  change (∑ i : V, ∑ j : V, if D.Adj i j ∧ E.Adj i j then (1 : ℤ) else 0) =
-    2 * ((D ⊓ E).edgeFinset.card : ℤ) at hI
+  have hI : (∑ i : V, ∑ j : V, if D.Adj i j ∧ E.Adj i j then (1 : ℤ) else 0) =
+      2 * ((D ⊓ E).edgeFinset.card : ℤ) := by
+    simpa only [SimpleGraph.inf_adj] using sum_adjacency_indicator (D ⊓ E)
   rw [sum_adjacency_indicator D, sum_adjacency_indicator E, hI]
   simp only [sigma, Nat.cast_add]
   ring
