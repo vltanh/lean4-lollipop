@@ -96,6 +96,29 @@ uses the optimal integer cluster sizes. Its
 conclusion supplies an actual arrangement with finite pair intersections,
 no triple intersections, and exactly the optimal total crossing count.
 
+## Computing an optimal arrangement
+
+Build the [C++ generator](../scripts/optimal_configuration.cpp) with a
+C++17 compiler and GMP development headers. Give it the desired family
+size. The output is JSON with the maximum region count, the cluster
+sizes, and each lollipop's exact center, radius, and unit direction.
+Rational numbers in the coordinates are strings in integer or fraction form.
+
+```sh
+g++ -std=c++17 -O2 scripts/optimal_configuration.cpp -lgmpxx -lgmp -o optimal_configuration
+./optimal_configuration 20
+```
+
+The generator chooses the optimal sizes from the residue table. For the
+pivot construction it uses the rational rotation with cosine
+$(1-t^2)/(1+t^2)$ and sine $2t/(1+t^2)$. Each candidate is checked against
+the other base positions and the copies chosen so far. Compatibility
+with the base positions ensures the strict inequalities hold for every
+sufficiently small parameter in the next cluster. Each prior pair
+intersection excludes finitely many parameters. The generator stores
+those points in the form $p+q\sqrt d$ with rational data, so checking
+whether a candidate contains one uses exact arithmetic.
+
 ## Overlaps in the upper bound
 
 The upper bound does not require moving an arbitrary input arrangement

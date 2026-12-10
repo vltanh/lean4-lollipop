@@ -13,6 +13,9 @@ positive radii, centers, and directions. [Manuscript (PDF)](docs/paper/main.pdf)
 points, and every other pair meets at seven. Nearby copies of each base
 lollipop give the four clusters.*
 
+The C++ generator computes exact coordinates for an attaining arrangement
+at a requested size. [Build and usage](docs/GEOMETRIC_CONSTRUCTION.md#computing-an-optimal-arrangement)
+
 ## The maximum
 
 For every natural number $n$, the greatest possible number of regions is
