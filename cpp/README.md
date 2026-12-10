@@ -1,0 +1,79 @@
+# C++ lollipop arrangement generator
+
+Give the generator a nonnegative integer `N`. It returns an arrangement
+of `N` lollipops that attains the maximum number of complementary regions.
+
+## Build and run
+
+Use a C++17 compiler, Make, and the GMP development library with its C++
+bindings. Run the commands from the repository root. The executable runs
+independently of Lean.
+
+```sh
+make -C cpp
+cpp/optimal_configuration 4
+cpp/optimal_configuration 20 > arrangement.json
+```
+
+A successful run writes JSON to standard output and exits with status `0`.
+An invalid input or construction error is reported on standard error with
+exit status `1`. [C++ source](optimal_configuration.cpp)
+
+## Reading the output
+
+| Field | Meaning |
+| --- | --- |
+| `regions` | The maximum number of connected components of the complement |
+| `cluster_sizes` | The sizes of clusters 0 through 3, in order |
+| `lollipops` | The carriers in the arrangement, grouped by cluster |
+
+Each lollipop record gives its `cluster`, `center`, `radius`, and unit
+`direction`. The center and direction are pairs of exact rational
+strings, and the radius is an exact rational string. A value such as
+`"-31/4"` denotes a fraction. With center $c$, radius $r$, and direction
+$u$, draw the circle of radius $r$ about $c$ and the ray $c+tu$ for
+$t\ge r$. The ray begins at $c+ru$. [Geometric construction](../docs/GEOMETRIC_CONSTRUCTION.md)
+
+## Four lollipops
+
+There is one lollipop per cluster. The purple stem misses the blue
+circle, so that pair meets at five points. Every other pair meets at
+seven points. Euler's formula gives 45 regions.
+
+![Four circles with outward rays. The purple ray misses the blue circle.](../docs/figures/optimal-four.png)
+
+```sh
+cpp/optimal_configuration 4
+```
+
+[Exact JSON output](examples/four.json)
+
+## Twenty lollipops
+
+The generator uses cluster sizes $(4,4,6,6)$. In the full view, copies within a
+cluster are almost coincident at the scale of the page. The right panel
+magnifies the marked intersection of the blue and green circles. Each
+blue arc crosses each green arc in the detail. This arrangement gives
+1,193 regions.
+
+![The full twenty-lollipop arrangement and an enlargement that resolves the four blue arcs crossing the six green arcs.](../docs/figures/optimal-twenty.png)
+
+```sh
+cpp/optimal_configuration 20
+```
+
+[Exact JSON output](examples/twenty.json)
+
+## Regenerate the illustrations
+
+Use Python with Pycairo. The figure script reads the example JSON files
+and draws the circles and rays at their stored coordinates.
+
+```sh
+make -C cpp
+cpp/optimal_configuration 4 > cpp/examples/four.json
+cpp/optimal_configuration 20 > cpp/examples/twenty.json
+python3 docs/figures/optimal-arrangements.py
+```
+
+[Figure source](../docs/figures/optimal-arrangements.py)

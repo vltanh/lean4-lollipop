@@ -1,6 +1,6 @@
 # The lollipop problem, in Lean 4
 
-[![Lean Action CI](https://github.com/vltanh/lean4-lollipop/actions/workflows/lean_action_ci.yml/badge.svg?branch=main)](https://github.com/vltanh/lean4-lollipop/actions/workflows/lean_action_ci.yml?query=branch%3Amain)
+[![Lean Action CI](https://github.com/vltanh/lean4-lollipop/actions/workflows/lean_action_ci.yml/badge.svg?branch=main&event=push)](https://github.com/vltanh/lean4-lollipop/actions/workflows/lean_action_ci.yml?query=branch%3Amain+event%3Apush)
 
 Draw a circle in the plane and extend an outward ray from one point on its
 circumference. How many regions can a family of these lollipops cut out?
@@ -13,8 +13,17 @@ positive radii, centers, and directions. [Manuscript (PDF)](docs/paper/main.pdf)
 points, and every other pair meets at seven. Nearby copies of each base
 lollipop give the four clusters.*
 
-The C++ generator computes exact coordinates for an attaining arrangement
-at a requested size. [Build and usage](docs/GEOMETRIC_CONSTRUCTION.md#computing-an-optimal-arrangement)
+## Try the C++ generator
+
+```sh
+make -C cpp
+cpp/optimal_configuration 4
+```
+
+Give the program a family size to get the maximum region count and exact
+coordinates for an arrangement that attains it. [Build requirements and output format](cpp/README.md)
+
+[Four lollipops](cpp/README.md#four-lollipops) · [Twenty lollipops with a magnified crossing](cpp/README.md#twenty-lollipops)
 
 ## The maximum
 
@@ -122,6 +131,7 @@ Palomar/           Challenge, Solution, Comparator configuration, and metadata
 PaperLib/          Vendored planar-drawing and Euler formula modules
 docs/              Proof guide, verification, literature, and credits
 docs/paper/        Manuscript PDF and LaTeX source
+cpp/               C++ generator, usage guide, and example arrangements
 scripts/           Axiom audit and shared-definition check
 ```
 
