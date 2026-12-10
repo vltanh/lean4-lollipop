@@ -20,7 +20,7 @@ open Set Function
 open scoped Classical unitInterval
 
 /-- Fiber counting for a finite map whose fibers all have two elements. -/
-theorem card_eq_two_mul_of_fibers {α β : Type*} [Fintype β]
+theorem card_eq_two_mul_of_fibers {α β : Type*} [Finite α] [Fintype β]
     (f : α → β) (hf : ∀ b, Nat.card {a : α // f a = b} = 2) :
     Nat.card α = 2 * Fintype.card β := by
   have h := Nat.card_congr (Equiv.sigmaFiberEquiv f)

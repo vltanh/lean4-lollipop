@@ -23,7 +23,7 @@ def invertPoint (p : ℂ) (q : Point) : ℂ := (pointComplex q - p)⁻¹
 
 theorem invertPoint_injective (p : ℂ) : Injective (invertPoint p) := by
   intro x y h
-  exact pointComplex.injective (sub_right_injective (inv_injective h))
+  exact pointComplex.injective (sub_left_injective (inv_injective h))
 
 def complexArrangement {n : ℕ} (A : Fin n → Lollipop) : Set ℂ :=
   pointComplex '' arrangement A

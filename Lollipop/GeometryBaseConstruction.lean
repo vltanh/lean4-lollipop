@@ -80,8 +80,9 @@ theorem base_anchors_avoid (i j : Fin 4) (hij : i ≠ j) :
     · norm_num [baseLollipop, radialPoint, sqDist] at hc
     · have hx := congrArg Prod.fst hp
       have hy := congrArg Prod.snd hp
-      norm_num [baseLollipop, radialPoint] at hx hy ht
-      linarith
+      norm_num [baseLollipop, radialPoint] at hx <;>
+        norm_num [baseLollipop, radialPoint] at hy <;>
+        norm_num [baseLollipop, radialPoint] at ht <;> linarith
 
 theorem base_rayCircle_two (i j : Fin 4) (hij : i ≠ j)
     (hexception : ¬ (i = 1 ∧ j = 0)) :

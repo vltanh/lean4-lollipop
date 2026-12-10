@@ -215,7 +215,8 @@ theorem subdivision_simple : Injective N.subdivision.endpoints := by
       · exact (N.source_ne_target e he.symm).elim
       · rfl
     exact congrArg (fun b => (e, b)) hbc
-  · exact Sum.noConfusion hs
+  · change (Sum.inl (N.halfEndpoint e b) : V ⊕ E) = Sum.inr f at hs
+    cases hs
 
 theorem subdivision_support : N.subdivision.support = N.support := by
   ext z
@@ -289,7 +290,8 @@ theorem subdivision_connected (h : N.graph.Connected) : N.subdivision.graph.Conn
     | inr e =>
       exact (N.subdivision_reachable (h v (N.source e))).trans
         (N.subdivision_adj_false e).reachable
-  exact ⟨fun a b => (hreach a).symm.trans (hreach b), ⟨Sum.inl v⟩⟩
+  exact @SimpleGraph.Connected.mk _ N.subdivision.graph
+    (fun a b => (hreach a).symm.trans (hreach b)) ⟨Sum.inl v⟩
 
 /-- The continuous-plane Euler formula for arbitrary finite embedded arcs,
 with parallel arcs allowed. -/

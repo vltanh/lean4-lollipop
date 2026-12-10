@@ -23,14 +23,14 @@ connected-component quotient of the covered subspace. -/
 theorem finite_components_of_connected_cover {X ι : Type*} [TopologicalSpace X] [Finite ι]
     (S : Set X) (C : ι → Set X) (hC : ∀ i, IsConnected (C i))
     (hcover : S = ⋃ i, C i) :
-    Finite (ConnectedComponents S) ∧ Nat.card (ConnectedComponents S) ≤ Nat.card ι := by
+    Finite (ConnectedComponents (↥S)) ∧ Nat.card (ConnectedComponents (↥S)) ≤ Nat.card ι := by
   classical
   have hsub (i : ι) : C i ⊆ S := by
     rw [hcover]
     exact Set.subset_iUnion C i
   let p (i : ι) : X := (hC i).1.choose
   have hp (i : ι) : p i ∈ C i := (hC i).1.choose_spec
-  let label : ι → ConnectedComponents S := fun i =>
+  let label : ι → ConnectedComponents (↥S) := fun i =>
     ConnectedComponents.mk ⟨p i, hsub i (hp i)⟩
   have hsurj : Function.Surjective label := by
     intro q
@@ -52,7 +52,7 @@ theorem finite_components_of_connected_cover {X ι : Type*} [TopologicalSpace X]
 theorem finite_components_of_preconnected_cover {X ι : Type*} [TopologicalSpace X] [Finite ι]
     (S : Set X) (C : ι → Set X) (hC : ∀ i, IsPreconnected (C i))
     (hcover : S = ⋃ i, C i) :
-    Finite (ConnectedComponents S) ∧ Nat.card (ConnectedComponents S) ≤ Nat.card ι := by
+    Finite (ConnectedComponents (↥S)) ∧ Nat.card (ConnectedComponents (↥S)) ≤ Nat.card ι := by
   classical
   let J := {i : ι // (C i).Nonempty}
   have hcover' : S = ⋃ j : J, C j.val := by
@@ -75,8 +75,8 @@ theorem finite_components_of_preconnected_cover {X ι : Type*} [TopologicalSpace
 concrete finite bound on the connected-component quotient. -/
 theorem finite_components_finite_union_preconnected {X : Type*} [TopologicalSpace X]
     (F C : Set X) (hF : F.Finite) (hC : IsPreconnected C) :
-    Finite (ConnectedComponents (F ∪ C)) ∧
-      Nat.card (ConnectedComponents (F ∪ C)) ≤ F.ncard + if C.Nonempty then 1 else 0 := by
+    Finite (ConnectedComponents (↥(F ∪ C))) ∧
+      Nat.card (ConnectedComponents (↥(F ∪ C))) ≤ F.ncard + if C.Nonempty then 1 else 0 := by
   classical
   letI : Finite F := hF.to_subtype
   by_cases hc : C.Nonempty
@@ -143,7 +143,8 @@ theorem circle_connected (A : Lollipop) : IsConnected (circle A) := by
         simpa only [Metric.mem_sphere, dist_eq_norm] using hz
       change sqDist (f z) A.center = A.radius ^ 2
       have hsq := congrArg (fun r : ℝ => r ^ 2) hz'
-      simpa [Complex.sq_norm, Complex.normSq_apply, c, f, sqDist, pow_two] using hsq
+      rw [Complex.sq_norm] at hsq
+      simpa [Complex.normSq_apply, c, f, sqDist, pow_two] using hsq
     · intro hp
       let z : ℂ := ⟨p.1, p.2⟩
       refine ⟨z, ?_, rfl⟩
@@ -151,8 +152,9 @@ theorem circle_connected (A : Lollipop) : IsConnected (circle A) := by
       rw [dist_eq_norm]
       apply (sq_eq_sq₀ (norm_nonneg _) A.radius_pos.le).mp
       change sqDist p A.center = A.radius ^ 2 at hp
-      simpa [Complex.sq_norm, Complex.normSq_apply, c, z, sqDist, pow_two] using hp
-  have hcont : Continuous f := Complex.continuous_re.prod_mk Complex.continuous_im
+      rw [Complex.sq_norm]
+      simpa [Complex.normSq_apply, c, z, sqDist, pow_two] using hp
+  have hcont : Continuous f := Complex.continuous_re.prodMk Complex.continuous_im
   have hconn := isConnected_sphere (by simp : 1 < Module.rank ℝ ℂ) c A.radius_pos.le
   rw [← heq]
   exact hconn.image f hcont.continuousOn
@@ -302,7 +304,7 @@ theorem pairPieceCount_le_pairWeight {V : Type*} (A : V → Lollipop) (i j : V)
         if_neg (show ¬ ((stemGraph A).Adj i j ∧ (closedCircleGraph A).Adj i j) from fun h' => hD h'.1)]
       omega
 
-abbrev PairComponents (A B : Lollipop) := ConnectedComponents (carrier A ∩ carrier B)
+abbrev PairComponents (A B : Lollipop) := ConnectedComponents (↥(carrier A ∩ carrier B))
 
 theorem pairComponents_le_pieces (A B : Lollipop) (hcc : (circle A ∩ circle B).Finite) :
     Finite (PairComponents A B) ∧ Nat.card (PairComponents A B) ≤ pairPieceCount A B := by
@@ -324,10 +326,10 @@ theorem pairComponents_le_pieces (A B : Lollipop) (hcc : (circle A ∩ circle B)
     dsimp [F]
     omega
   constructor
-  · change Finite (ConnectedComponents (carrier A ∩ carrier B))
+  · change Finite (ConnectedComponents (↥(carrier A ∩ carrier B)))
     rw [hdecomp]
     exact hbound.1
-  · change Nat.card (ConnectedComponents (carrier A ∩ carrier B)) ≤ pairPieceCount A B
+  · change Nat.card (ConnectedComponents (↥(carrier A ∩ carrier B))) ≤ pairPieceCount A B
     rw [hdecomp]
     unfold pairPieceCount stemOverlapIndicator
     exact hbound.2.trans (Nat.add_le_add_right hFcard _)
@@ -340,7 +342,7 @@ theorem coincident_pairComponents_le_two (A B : Lollipop) (heq : circle A = circ
   have hb : openStem B ∩ circle A = ∅ := by rw [heq]; exact openStem_inter_own_circle_empty B
   have hdecomp : carrier A ∩ carrier B = circle A ∪ C := by
     rw [carrier_inter_open_decomposition, ha, hb, ← heq]
-    simp only [Set.inter_self, Set.union_empty, Set.empty_union]
+    simp only [Set.inter_self, Set.union_empty, Set.empty_union, C]
   let cover : Bool → Set Point := fun b => if b then circle A else C
   have hpre (b : Bool) : IsPreconnected (cover b) := by
     cases b
@@ -381,17 +383,17 @@ theorem pairComponents_bound {V : Type*} (A : V → Lollipop) (i j : V) :
 Each piece is the image of a genuine connected component, not an assumed
 topological or cardinal certificate. -/
 theorem exists_finite_preconnected_component_cover {X : Type*} [TopologicalSpace X]
-    (S : Set X) [Finite (ConnectedComponents S)] :
-    ∃ C : Fin (Nat.card (ConnectedComponents S)) → Set X,
+    (S : Set X) [Finite (ConnectedComponents (↥S))] :
+    ∃ C : Fin (Nat.card (ConnectedComponents (↥S))) → Set X,
       (∀ i, IsPreconnected (C i)) ∧ (∀ i, (C i).Nonempty) ∧ (⋃ i, C i) = S := by
   classical
-  letI : Fintype (ConnectedComponents S) := Fintype.ofFinite _
-  let e : Fin (Nat.card (ConnectedComponents S)) ≃ ConnectedComponents S :=
+  letI : Fintype (ConnectedComponents (↥S)) := Fintype.ofFinite _
+  let e : Fin (Nat.card (ConnectedComponents (↥S))) ≃ ConnectedComponents (↥S) :=
     (Fintype.equivFinOfCardEq (Nat.card_eq_fintype_card.symm)).symm
-  let p (q : ConnectedComponents S) : S := (ConnectedComponents.surjective_coe q).choose
-  have hp (q : ConnectedComponents S) : ConnectedComponents.mk (p q) = q :=
+  let p (q : ConnectedComponents (↥S)) : S := (ConnectedComponents.surjective_coe q).choose
+  have hp (q : ConnectedComponents (↥S)) : ConnectedComponents.mk (p q) = q :=
     (ConnectedComponents.surjective_coe q).choose_spec
-  let C (i : Fin (Nat.card (ConnectedComponents S))) : Set X :=
+  let C (i : Fin (Nat.card (ConnectedComponents (↥S)))) : Set X :=
     Subtype.val '' connectedComponent (p (e i))
   refine ⟨C, ?_, ?_, ?_⟩
   · intro i
@@ -406,7 +408,7 @@ theorem exists_finite_preconnected_component_cover {X : Type*} [TopologicalSpace
       exact y.property
     · intro hx
       let y : S := ⟨x, hx⟩
-      let q : ConnectedComponents S := ConnectedComponents.mk y
+      let q : ConnectedComponents (↥S) := ConnectedComponents.mk y
       refine Set.mem_iUnion.mpr ⟨e.symm q, ?_⟩
       change x ∈ Subtype.val '' connectedComponent (p (e (e.symm q)))
       rw [e.apply_symm_apply]

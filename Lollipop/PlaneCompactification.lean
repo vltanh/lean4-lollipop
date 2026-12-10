@@ -62,10 +62,9 @@ theorem punctureComponentsMap_bijective {U : Set ℂ} (hU : IsOpen U) (p : ℂ) 
       TauCeti.isPreconnected_sdiff_of_isOpen_of_isDiscrete_of_one_lt_rank
         (E := ℂ) hdim hU.connectedComponentIn isPreconnected_connectedComponentIn
         isClosed_singleton (subsingleton_singleton.isDiscrete)
-    apply hC.connectedComponents_mk_eq
-    · exact fun z hz => ⟨connectedComponentIn_subset U y.val hz.1, hz.2⟩
-    · exact ⟨hxy, x.property.2⟩
-    · exact ⟨mem_connectedComponentIn y.property.1, y.property.2⟩
+    exact hC.connectedComponents_mk_eq (s := U \ {p})
+      (fun z hz => ⟨connectedComponentIn_subset U y.val hz.1, hz.2⟩)
+      ⟨hxy, x.property.2⟩ ⟨mem_connectedComponentIn y.property.1, y.property.2⟩
   · intro c
     obtain ⟨y, rfl⟩ := ConnectedComponents.surjective_coe c
     have hCopen : IsOpen (connectedComponentIn U y.val) := hU.connectedComponentIn
@@ -95,7 +94,7 @@ noncomputable def inversionComplement (p : ℂ) (K : Set ℂ) :
     intro hz
     rcases hz with hz | ⟨w, hw, hwz⟩
     · exact sub_ne_zero.mpr z.property.2 (inv_eq_zero.mp hz)
-    · have hwz' : w = z.val := sub_right_injective (inv_injective hwz)
+    · have hwz' : w = z.val := sub_left_injective (inv_injective hwz)
       exact z.property.1 (hwz' ▸ hw)⟩
   invFun z := ⟨p + z.val⁻¹, by
     constructor
@@ -105,6 +104,7 @@ noncomputable def inversionComplement (p : ℂ) (K : Set ℂ) :
       refine ⟨p + z.val⁻¹, hzK, ?_⟩
       simp
     · intro hzp
+      change p + z.val⁻¹ = p at hzp
       have hz0 : z.val = 0 := inv_eq_zero.mp (by linear_combination hzp)
       exact z.property (Or.inl hz0)⟩
   left_inv z := by
@@ -115,7 +115,7 @@ noncomputable def inversionComplement (p : ℂ) (K : Set ℂ) :
     simp
   continuous_toFun := by
     apply Continuous.subtype_mk
-    apply (continuous_subtype_val.sub_const p).inv₀
+    apply (continuous_subtype_val.sub continuous_const).inv₀
     intro z
     exact sub_ne_zero.mpr z.property.2
   continuous_invFun := by

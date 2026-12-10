@@ -165,7 +165,7 @@ def invertedSemicirclePath (A : Lollipop) (p : ℂ) (hp : p ∉ complexCarrier A
       ((pointComplex (radialPoint A (-A.radius)) - p)⁻¹) where
   toFun t := (semicirclePath A sign t - p)⁻¹
   continuous_toFun := by
-    apply ((semicirclePath A sign).continuous.sub_const p).inv₀
+    apply ((semicirclePath A sign).continuous.sub continuous_const).inv₀
     intro t ht
     apply hp
     exact ⟨semicirclePoint A sign t,
@@ -178,7 +178,7 @@ theorem invertedSemicirclePath_injective (A : Lollipop) (p : ℂ)
     Injective (invertedSemicirclePath A p hp sign hsign) := by
   intro s t h
   apply semicirclePath_injective A sign
-  exact sub_right_injective (inv_injective h)
+  exact sub_left_injective (inv_injective h)
 
 theorem direction_complex_ne_zero (A : Lollipop) : pointComplex A.direction ≠ 0 := by
   intro h

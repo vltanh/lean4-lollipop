@@ -12,5 +12,12 @@ public import Lollipop.GeometryMaximum
 public import Lollipop.GeometryFiniteTotalCrossings
 public import Lollipop.GeometryClosedCircleObstruction
 public import Lollipop.GeometryPairComponents
+public import Lollipop.PlaneIntervalComponents
 public import Lollipop.PlaneArcCounting
 public import Lollipop.PlaneArcInsertion
+public import Lollipop.PlaneArcIntervalInsertion
+public import Lollipop.GeometryCompactifiedSets
+public import Lollipop.GeometryPairInduction
+public import Lollipop.GeometryRegionInduction
+public import Lollipop.GeometryArcIntersectionFiniteness
+public import Lollipop.PlaneComponentGluing

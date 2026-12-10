@@ -182,19 +182,19 @@ theorem compactifiedCuts_connected {n : ℕ} (hn : 0 < n)
     change (if j = 2 then 0 else _) = _
     rw [if_neg hj]
     rfl
-  apply SimpleGraph.connected_iff_exists_forall_reachable.mpr
-  refine ⟨o, ?_⟩
-  intro v
-  obtain ⟨⟨⟨i, j⟩, k⟩, hk⟩ := v.property
-  have hv : C.vertex (i, j) k = v := Subtype.ext hk
-  rw [← hv]
-  by_cases hj : j = 2
-  · subst j
-    rw [← hray i]
-    exact C.reachable_on_arc (i, 2) 0 k
-  · have h₁ := C.reachable_on_arc (i, 2) 0 (Fin.last (C.size (i, 2)))
-    have h₂ := C.reachable_on_arc (i, j) 0 k
-    rw [hray i, ← hanchor i j hj] at h₁
-    exact h₁.trans h₂
+  have hreach (v : C.Vertex) : C.network.graph.Reachable o v := by
+    obtain ⟨⟨⟨i, j⟩, k⟩, hk⟩ := v.property
+    have hv : C.vertex (i, j) k = v := Subtype.ext hk
+    rw [← hv]
+    by_cases hj : j = 2
+    · subst j
+      rw [← hray i]
+      exact C.reachable_on_arc (i, 2) 0 k
+    · have h₁ := C.reachable_on_arc (i, 2) 0 (Fin.last (C.size (i, 2)))
+      have h₂ := C.reachable_on_arc (i, j) 0 k
+      rw [hray i, ← hanchor i j hj] at h₁
+      exact h₁.trans h₂
+  exact @SimpleGraph.Connected.mk _ C.network.graph
+    (fun a b => (hreach a).symm.trans (hreach b)) ⟨o⟩
 
 end Lollipop.Geometry

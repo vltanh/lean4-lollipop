@@ -51,7 +51,7 @@ theorem stemDet_swap (A B : Lollipop) : stemDet B A = -stemDet A B := by
   ring
 
 theorem StrictStemCrossing.symm {A B : Lollipop}
-    (h : StrictStemCrossing A B) : StrictStemCrossing B A := h.symm
+    (h : StrictStemCrossing A B) : StrictStemCrossing B A := ⟨h.2, h.1⟩
 
 theorem StrictStemCrossing.det_ne {A B : Lollipop}
     (h : StrictStemCrossing A B) : stemDet A B ≠ 0 := by
@@ -68,7 +68,9 @@ theorem StrictStemCrossing.parameter_gt {A B : Lollipop}
 
 theorem stemRayParameter_common_point (A B : Lollipop) (hd : stemDet A B ≠ 0) :
     radialPoint A (stemRayParameter A B) = radialPoint B (stemRayParameter B A) := by
-  have hd' : stemDet B A ≠ 0 := by simpa only [stemDet_swap, neg_ne_zero] using hd
+  have hd' : stemDet B A ≠ 0 := by
+    rw [stemDet_swap A B]
+    exact neg_ne_zero.mpr hd
   apply Prod.ext
   all_goals
     dsimp [radialPoint, stemRayParameter]
@@ -132,7 +134,7 @@ theorem isOpen_sevenPairCondition :
   all_goals
     apply isOpen_lt
     all_goals
-      dsimp [sqDist, projectedCenter, radialPoint, rayDiscriminant,
+      try dsimp [sqDist, projectedCenter, radialPoint, rayDiscriminant,
         stemNumerator, stemDet]
       fun_prop
 
@@ -145,7 +147,7 @@ theorem isOpen_fivePairCondition :
   all_goals
     apply isOpen_lt
     all_goals
-      dsimp [sqDist, projectedCenter, radialPoint, rayDiscriminant,
+      try dsimp [sqDist, projectedCenter, radialPoint, rayDiscriminant,
         stemNumerator, stemDet]
       fun_prop
 

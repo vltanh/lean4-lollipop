@@ -24,7 +24,8 @@ theorem exists_point_notMem_arrangement {n : ℕ} (A : Fin n → Lollipop) :
   have hy (i : Fin n) : (A i).center.2 + (A i).radius < y := by
     have hs : |((A i).center.2)| + (A i).radius ≤
         ∑ j : Fin n, (|((A j).center.2)| + (A j).radius) :=
-      Finset.single_le_sum (fun j _ => add_nonneg (abs_nonneg _) (le_of_lt (A j).radius_pos))
+      Finset.single_le_sum (f := fun j : Fin n => |((A j).center.2)| + (A j).radius)
+        (fun j _ => add_nonneg (abs_nonneg _) (le_of_lt (A j).radius_pos))
         (Finset.mem_univ i)
     dsimp [y]
     linarith [le_abs_self ((A i).center.2)]
@@ -33,7 +34,8 @@ theorem exists_point_notMem_arrangement {n : ℕ} (A : Fin n → Lollipop) :
   let x : ℝ := 1 + ∑ i, |lineX i|
   have hx (i : Fin n) : lineX i < x := by
     have hs : |lineX i| ≤ ∑ j : Fin n, |lineX j| :=
-      Finset.single_le_sum (fun _ _ => abs_nonneg _) (Finset.mem_univ i)
+      Finset.single_le_sum (f := fun j : Fin n => |lineX j|)
+        (fun _ _ => abs_nonneg _) (Finset.mem_univ i)
     dsimp [x]
     linarith [le_abs_self (lineX i)]
   refine ⟨(x, y), ?_⟩

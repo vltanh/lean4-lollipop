@@ -103,8 +103,8 @@ theorem vertex_card (hn : 0 < n) :
       Nat.card {v : C.Vertex // v ≠ infinityVertex A p hp C hn} + 1 := by
     rw [← Finite.card_option]
     exact Nat.card_congr (Equiv.optionSubtypeNe (infinityVertex A p hp C hn)).symm
-  rw [Nat.card_congr (ordinaryEquivNe A p hp C hn), Nat.card_eq_fintype_card] at h
-  exact h
+  rw [Nat.card_congr (ordinaryEquivNe A p hp C hn)] at h
+  simpa only [Nat.card_eq_fintype_card] using h
 
 theorem sum_vertices (hn : 0 < n) (f : C.Vertex → ℕ) :
     (∑ v : C.Vertex, f v) = f (infinityVertex A p hp C hn) +
