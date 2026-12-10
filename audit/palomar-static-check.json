@@ -11,5 +11,9 @@
   ],
   "comparator_config_shape_valid": true,
   "lean_build": "not asserted by this static check",
-  "comparator": "not run by this static check"
+  "comparator": "not run by this static check",
+  "proof_file_count": 20,
+  "max_proof_file_lines": 458,
+  "proof_placeholder_scan_clear": true,
+  "all_proof_files_use_module_system": true
 }

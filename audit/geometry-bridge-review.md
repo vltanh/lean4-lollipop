@@ -80,20 +80,44 @@ the drawing-to-genus-zero-map gap in [crossing-lemma-route-fork.md](https://gith
 Neither result can be imported as an axiom-clean replacement for the missing
 geometric bridge.
 
+## Geometric formalization now compiled in this repository
+
+The complete project compiled at commit
+`e43a5ff4bc307a9ef2bce8a14f916a7190295421` in
+[CI run 8](https://github.com/vltanh/lean4-lollipop/actions/runs/48437104998).
+This includes the following additions:
+
+- `GeometryStatement` defines actual lollipops in the real plane, their union,
+  complementary connected components, and the full `GeometricClaim`. That
+  final proposition remains unproved. The module proves the ray--circle
+  quadratic identity, the finite two-intersection bound, and the separation
+  inequality forced by two outward hits.
+- `GeometryStemObstruction` proves that the graph defined by negative scalar
+  products of actual stem directions is `K4`-free.
+- `GeometryObstructions`, `GeometryCircleVectors`, and
+  `GeometryCircleObstruction` prove the five-vector obstruction, construct
+  the normalized vectors of actual circles, and prove the resulting circle
+  graph is `K5`-free.
+- `GeometryGraphBound` applies the unrestricted graph theorem to these actual
+  graphs for every finite family, without assumed clique-freeness.
+
+The axiom audit and Comparator checks remain pending. These geometry modules
+are outside the three selected Comparator declarations; successful
+compilation is not a claim of independent-kernel verification for them.
+
 ## Concrete remaining work for a full geometric formalization
 
-1. Define actual lollipops as subsets of the Euclidean plane, and define the
-   region count through the connected components of the complement of their
-   finite union.
+1. Prove the complete pair-crossing bound relating actual circle and ray
+   intersections to the two geometric graph indicators. The compiled
+   ray--circle lemmas and clique obstructions supply parts of this argument,
+   but do not by themselves supply the full pair-count table.
 2. Prove the generic-position reduction without decreasing the region count.
    Merely assuming that all tangencies, overlaps, and triple crossings are absent
    would restrict the original statement.
 3. Construct the framed finite embedded graph and prove its face/component
    correspondence and Euler count, or prove an equivalent crosscut-insertion
    induction using the external Jordan theorem.
-4. Verify the circle/ray pair bounds and the forced close/intriguing pairs for
-   actual Euclidean data, rather than assuming a pair-count table.
-5. Verify a four-lollipop base arrangement, the local duplication operation,
+4. Verify a four-lollipop base arrangement, the local duplication operation,
    stability of all other transverse pair counts, and the induction producing
    arbitrary finite cluster multiplicities.
 

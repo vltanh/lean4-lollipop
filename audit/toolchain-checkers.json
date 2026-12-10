@@ -60,5 +60,12 @@
       "enabled_by": "--paranoid"
     }
   ],
-  "scope": "Records official command behavior and release build references. This file is not an attestation that verification has run or passed. Observed results belong in the verification record."
+  "scope": "Records official command behavior and release build references. This file is not an attestation that verification has run or passed. Observed results belong in the verification record.",
+  "ci_axiom_audit": {
+    "repository": "https://github.com/leanprover-community/axiom-audit",
+    "tag": "v0.1.2",
+    "revision": "46024e005996495c65ef609368e11ab39c4222e3",
+    "pinned_by_action": "498ce7030982ff0e0cecd98a8f5a7c90615b4e41",
+    "primary_source": "https://github.com/leanprover/lean-action/blob/498ce7030982ff0e0cecd98a8f5a7c90615b4e41/scripts/run_axiom_audit.sh"
+  }
 }

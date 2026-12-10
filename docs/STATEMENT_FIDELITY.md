@@ -39,8 +39,11 @@ standard Mathlib adjacency, and the score is an actual edge count. The
 weighted theorem allows every nonnegative integral weighting and has no
 size cutoff.
 
-The graph-attainment source has been added. Its compilation and checker
-results are pending and must be read from the verification record.
+The complete project, including these three proof entry points, compiled at
+commit `e43a5ff4bc307a9ef2bce8a14f916a7190295421` in
+[CI run 8](https://github.com/vltanh/lean4-lollipop/actions/runs/48437104998).
+Axiom audit and Comparator verification remain pending; compilation does
+not establish those separate outcomes.
 
 The source proof and Lean development use the same support-minimizing
 integer optimization. The Lean arithmetic uses the sum-of-squares identity
@@ -51,23 +54,19 @@ argument is an equivalent evaluation of the same finite integer maximum.
 
 `GeometryStatement.lean` includes the ray--circle quadratic identity,
 finiteness and the bound of two on actual ray--circle intersections, and the
-separation inequality forced by two outward hits. These declarations compiled
-in [development CI run 5](https://github.com/vltanh/lean4-lollipop/actions/runs/48434142429);
-the whole-project and independent checks are still
-tracked separately.
+separation inequality forced by two outward hits.
 
-New sources `GeometryStemObstruction`, `GeometryObstructions`,
-`GeometryCircleVectors`, and `GeometryCircleObstruction` give proposed formal
+The modules `GeometryStemObstruction`, `GeometryObstructions`,
+`GeometryCircleVectors`, and `GeometryCircleObstruction` give formal
 proofs of the four-stem and five-circle obstructions using actual directions,
 centers, and radii. `GeometryGraphBound` then bounds the score of their two
-graphs for every finite lollipop family. These additions are awaiting
-compilation and verification. They are not selected Comparator statements.
+graphs for every finite lollipop family. All these modules compiled in the
+complete CI run 8 build. They are not selected Comparator statements, and
+no independent-kernel result for them is claimed.
 
 To promote the graph formalization to an unconditional formal theorem about
 the original geometric problem, the following must be proved in Lean:
 
-- Verification of the newly written four-stem and five-circle obstruction
-  modules and their graph-score application.
 - The complete geometric pair-crossing bound relating actual intersections
   to the stem and circle graph indicators.
 - A general-position reduction valid for the extremal region question.

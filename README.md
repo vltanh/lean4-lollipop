@@ -57,8 +57,11 @@ The Lean targets are the **unconditional all-size two-graph inequality**, the
 among actual `K4`-free/`K5`-free graph pairs, including `n = 0`. The development
 uses ordinary Mathlib simple graphs and explicit finite integer sums. It does
 not define the answer to be the proposed formula or assume the main graph
-inequality. The graph-attainment source has been added; its compilation and
-verification are pending.
+inequality. The complete project, including graph attainment and both
+Palomar entry points, compiled successfully at commit
+`e43a5ff4bc307a9ef2bce8a14f916a7190295421` in
+[CI run 8](https://github.com/vltanh/lean4-lollipop/actions/runs/48437104998).
+Axiom audit and Comparator verification remain pending.
 
 The manuscript also gives the geometric application and its proposed proof. The Lean
 development does **not yet prove** the complete equivalence with connected
@@ -68,10 +71,10 @@ geometric attainment are therefore outside the selected Palomar graph
 statement. See [the scope record](docs/STATEMENT_FIDELITY.md).
 
 The geometry source now includes real-plane ray--circle intersection bounds
-and proposed proofs that the actual stem and circle obstruction graphs are
+and compiled proofs that the actual stem and circle obstruction graphs are
 `K4`-free and `K5`-free. A further module applies the graph inequality to
-these graphs for every finite lollipop family. The new obstruction modules
-are awaiting compilation; this graph-score statement still needs the
+these graphs for every finite lollipop family. These modules compiled in the
+same complete build; the graph-score statement still needs the
 crossing and region-count bridges to establish the geometric maximum.
 
 The verification result for the submitted revision is recorded in
@@ -93,9 +96,7 @@ The project pins Lean `v4.36.0` and Mathlib commit
 
 ```sh
 lake exe cache get
-lake build
-lake build Palomar.Solution Palomar.Challenge
-lake env leanchecker Lollipop
+lake build Lollipop Palomar.Solution Palomar.Challenge
 lake comparator --config Palomar/comparator.json --paranoid
 ```
 
@@ -103,6 +104,10 @@ The Comparator command uses Linux and `bubblewrap`; the workflow installs
 that sandbox dependency. The `--paranoid` flag runs the independent checkers
 bundled with the pinned Lean release. Their source references are recorded in
 [the toolchain audit](audit/toolchain-checkers.json).
+The workflow runs the axiom audit separately from compilation and the
+Comparator checks. A failed whole-library Leanchecker replay in CI run 8
+does not count as successful independent verification; see the verification
+record for its observed resource warning and exit status.
 
 The Challenge intentionally contains statement holes. It is not imported by
 the solution or by the proof library. The proof library is designed to use only

@@ -19,6 +19,11 @@ jobs:
     env:
       LEAN_NUM_THREADS: 2
     steps:
+      - name: Free space on the disposable runner
+        run: |
+          sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc
+          sudo apt-get clean
+          df -h /
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
       - name: Prepare and cache dependencies
         uses: leanprover/lean-action@498ce7030982ff0e0cecd98a8f5a7c90615b4e41
@@ -26,7 +31,7 @@ jobs:
           auto-config: "false"
           build: "false"
           use-mathlib-cache: "true"
-      - name: Build proofs and audit their axioms
+      - name: Compile the proof library and Palomar entry points
         uses: leanprover/lean-action@498ce7030982ff0e0cecd98a8f5a7c90615b4e41
         with:
           auto-config: "false"
@@ -34,13 +39,21 @@ jobs:
           build-args: "Lollipop Palomar.Solution Palomar.Challenge"
           use-mathlib-cache: "false"
           use-github-cache: "false"
-          leanchecker: "true"
-          leanchecker-args: "Lollipop Palomar.Solution"
+      - name: Audit the proof-library axioms
+        uses: leanprover/lean-action@498ce7030982ff0e0cecd98a8f5a7c90615b4e41
+        with:
+          auto-config: "false"
+          build: "false"
+          use-mathlib-cache: "false"
+          use-github-cache: "false"
           axiom-audit: "true"
           axiom-audit-root: "Lollipop"
+          axiom-audit-allow: "propext,Classical.choice,Quot.sound"
       - name: Install the Comparator sandbox
         run: |
           sudo apt-get update
           sudo apt-get install --yes bubblewrap
       - name: Compare the statements and run independent kernels
-        run: lake comparator --config Palomar/comparator.json --paranoid
+        run: |
+          ulimit -c 0
+          lake comparator --config Palomar/comparator.json --paranoid

@@ -21,21 +21,24 @@ The package also selects the exact arithmetic evaluation of this maximum
 and a statement that the formula is the greatest combined edge score over
 actual graph pairs on `Fin n`. The latter includes an attaining pair for
 every natural `n`, obtained from the four-cluster integer construction.
-The graph-attainment source is written; compilation and verification remain
-pending in the [verification record](VERIFICATION.md).
+All three selected proof entry points and the complete project compiled at
+commit `e43a5ff4bc307a9ef2bce8a14f916a7190295421` in
+[CI run 8](https://github.com/vltanh/lean4-lollipop/actions/runs/48437104998).
+Axiom audit and Comparator verification remain pending in the
+[verification record](VERIFICATION.md).
 
 These are graph and arithmetic statements with a geometric application. A formal proof of them
 does not by itself formalize the theorem about connected components of the
 complement of arbitrary Euclidean lollipops. That theorem also needs formal
-proofs of the geometric pair bounds, the four-direction and five-circle
-obstructions, the generic-position reduction, the region-count identity, and
+proofs of the complete geometric pair-crossing bound,
+the generic-position reduction, the region-count identity, and
 geometric attainment by arbitrarily many copies. Those bridges are arguments
 in the manuscript and must not be silently treated as Lean theorems or custom
 axioms.
 
-The repository also contains new proof sources for the actual four-stem and
-five-circle obstruction graphs and their graph-score bound. These sources
-are awaiting compilation and checking and do not change the three selected
+The repository also contains compiled proofs for the actual four-stem and
+five-circle obstruction graphs and their graph-score bound. These modules
+were included in the same successful build and do not change the three selected
 graph/arithmetic declarations. The remaining region-count scope is recorded
 in [STATEMENT_FIDELITY.md](STATEMENT_FIDELITY.md).
 
@@ -51,7 +54,7 @@ not import project-specific proof files. Only `propext`, `Quot.sound`, and
 Solution proofs cannot depend on `sorryAx`, `Lean.ofReduceBool`, or custom
 axioms.
 
-The proposed environment is Lean `v4.36.0` with Mathlib
+The pinned environment is Lean `v4.36.0` with Mathlib
 `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`. The original Mathlib manifest and
 the upstream metadata schema are retained under `audit/`; their provenance is
 in [SOURCES.json](../audit/SOURCES.json). This records the selected versions,

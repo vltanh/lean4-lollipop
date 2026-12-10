@@ -13,25 +13,40 @@ establish that a check passed.
   cache, builds the proof library and Palomar entry points, and runs the
   configured checks.
 
-## Development checks observed
+## Complete Lean build observed
 
-At development commit `5dcbbb53f7f0036bc41de931ec33e47eff824c30`,
-[CI run 2](https://github.com/vltanh/lean4-lollipop/actions/runs/48431296799)
-successfully compiled `Lollipop.IntegerFormula` and `Lollipop.Definitions`.
-It found two elaboration issues in the other foundation modules: quotient
-setoid inference and a coordinate case split. Both were repaired in the next
-development revision. That failed run is not presented as whole-project
-verification.
+The entire project compiled successfully at commit
+[`e43a5ff4bc307a9ef2bce8a14f916a7190295421`](https://github.com/vltanh/lean4-lollipop/commit/e43a5ff4bc307a9ef2bce8a14f916a7190295421)
+in [CI run 48437104998](https://github.com/vltanh/lean4-lollipop/actions/runs/48437104998).
+The successful command was:
 
-The complete graph proof, support restriction, geometric definitions,
-Palomar statements and solution are under verification on the PR branch.
-The graph-attainment construction and third selected theorem have also
-been added; their compilation and verification are pending.
-The new four-stem and five-circle obstruction sources, circle embedding,
-and graph-score application to actual geometric families are likewise
-awaiting compilation and verification.
-No completed whole-project, Comparator, or independent-kernel result is
-asserted by this development record yet.
+```sh
+lake build Lollipop Palomar.Solution Palomar.Challenge
+```
+
+This includes the unrestricted graph bound, exact arithmetic, attaining
+graph pairs on every `Fin n`, ray-circle intersection lemmas, four-stem and
+five-circle obstructions, and the obstruction-score bound for actual
+Euclidean families. All three Palomar solution entry points compiled.
+The Challenge's deliberate statement holes produced the expected warnings;
+the Challenge is not imported by the proof library or Solution.
+
+| Check in that run | Observed result |
+|---|---|
+| Complete Lean build | Passed |
+| Additional whole-library `leanchecker` replay | Exited 139 after about 509 seconds; the runner also warned that only 46 MB of disk space remained |
+| Axiom audit | Skipped after that process failure |
+| Comparator and independent kernels | Skipped after that process failure |
+
+The replay failure is not reported as a successful check or as a mathematical
+proof rejection. Its cause has not been established. The next workflow
+separates compilation from the axiom audit, frees unused SDK space on the
+disposable runner, and runs the required Comparator with `--paranoid`.
+That command retains fresh Lean-kernel replay and the independent checkers
+for all selected claims. The additional whole-library replay is omitted.
+
+No successful axiom-audit, Comparator, or independent-kernel result is
+asserted by this record yet.
 
 ## Static checks
 

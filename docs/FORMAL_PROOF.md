@@ -2,8 +2,11 @@
 
 The selected Lean claims are the unrestricted two-graph upper bound, the
 exact four-cluster integer maximum, and the exact maximum over graph pairs
-on every `Fin n`. The proof sources follow this route;
-their mechanical verification status is recorded separately.
+on every `Fin n`. The complete project compiled at commit
+`e43a5ff4bc307a9ef2bce8a14f916a7190295421` in
+[CI run 8](https://github.com/vltanh/lean4-lollipop/actions/runs/48437104998).
+Axiom audit and Comparator verification remain pending. The compiled proofs
+follow this route.
 
 ## 1. Integer optimization on fixed graphs
 
@@ -104,7 +107,8 @@ The explicit arithmetic maximizing quartet has total size `n`. Relabeling
 the construction by a finite equivalence produces graphs on `Fin n` with
 score `graphBound n`. Combining this with the unrestricted upper bound gives
 `graphBound_isGreatest_graphs`. Empty clusters and `n = 0` are included.
-The source is written; compilation and verification remain pending.
+This construction and its selected proof entry point compiled in the
+complete build recorded above.
 
 ## 5. Applying the graph bound to geometric obstruction graphs
 
@@ -122,7 +126,7 @@ for `K4`-freeness and `K5`-freeness of the actual graphs.
 
 `Lollipop.Geometry.geometric_obstruction_score_le` applies the unrestricted
 graph theorem without clique-freeness or general-position hypotheses on the
-family. These new sources await compilation and checking. Their conclusion
+family. These sources compiled in the same complete build. Their conclusion
 bounds the obstruction-graph score; crossing counts and complementary
 regions still require the separate geometric bridges below.
 
@@ -138,10 +142,10 @@ regions still require the separate geometric bridges below.
 | `Extremal` | Unrestricted graph upper bound |
 | `GraphAttainment` | Attaining graphs and the exact graph maximum on every `Fin n` |
 | `GeometryStatement` | Real-plane model, full unproved region claim, and ray--circle lemmas |
-| `GeometryObstructions` | Abstract five-vector obstruction in dimension at most four; checking pending |
-| `GeometryCircleVectors`, `GeometryCircleObstruction` | Circle embedding and actual `K5`-free circle graph; checking pending |
-| `GeometryStemObstruction` | Actual `K4`-free stem graph; checking pending |
-| `GeometryGraphBound` | Graph-score bound for every actual lollipop family; checking pending |
+| `GeometryObstructions` | Abstract five-vector obstruction in dimension at most four |
+| `GeometryCircleVectors`, `GeometryCircleObstruction` | Circle embedding and actual `K5`-free circle graph |
+| `GeometryStemObstruction` | Actual `K4`-free stem graph |
+| `GeometryGraphBound` | Graph-score bound for every actual lollipop family |
 | `Palomar.Challenge`, `Palomar.Solution` | Matched selected statements and proof entry points |
 
 ## Scope
@@ -152,5 +156,5 @@ state the full connected-region problem, but do not yet prove that problem.
 The total pair-crossing bound, generic perturbation, Euler region identity,
 and geometric cluster construction remain separate arguments in the
 manuscript. They are not additional Lean axioms or hidden hypotheses of the
-selected graph theorems. The new obstruction sources also remain pending
-mechanical verification.
+selected graph theorems. Successful compilation is recorded separately from
+the still-pending axiom audit and Comparator verification.
