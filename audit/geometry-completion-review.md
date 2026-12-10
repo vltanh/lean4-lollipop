@@ -63,7 +63,7 @@ network vertices, and all rays share the compactification point. The
 construction is combined with an attaining integer quartet for every
 natural `n`.
 
-## Source scan and remaining gate
+## Source scan and verification record
 
 A scan of the repository's proof sources found no `sorry`, `admit`, custom `axiom`,
 `native_decide`, `unsafe`, or `implemented_by` proof declarations. The four
@@ -72,6 +72,11 @@ which the Solution does not import. This textual scan is weaker than an
 axiom audit of compiled declarations.
 
 The review found no unproved geometric or topological premise hidden in the
-final statement. Full compilation, the configured axiom audit, and all four
-Comparator/checker entry points remain the verification gate for this new
-source revision.
+final statement. Separately, the complete Lean build, the 1,436-declaration
+proof-library axiom audit, and the four-statement Comparator with
+`--paranoid` passed at commit `2eee33f2fd181434b179223fc9eb0ce5d131d0d7` in
+[workflow run 48459643346](https://github.com/vltanh/lean4-lollipop/actions/runs/48459643346).
+Lean default, Lean paranoid, Lean4Lean, NanoDa, con-leche, and con-ron
+accepted the exported solution. These observed results belong to the
+[verification record](../docs/VERIFICATION.md), rather than this internal
+source review.

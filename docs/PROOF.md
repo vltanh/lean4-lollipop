@@ -1,8 +1,8 @@
-# The lollipop problem: an all-n proof draft
+# The lollipop problem: an all-n proof
 
-**9 December 2026. Status: complete proposed mathematical proof, independently checked within this research session; not externally refereed or formally verified.**
+**9 December 2026. Status: complete Lean formalization of the unrestricted geometric theorem. The full build, axiom audit, four-statement Comparator, and all configured kernel checks passed. See [VERIFICATION.md](VERIFICATION.md). This manuscript has not been externally refereed.**
 
-The formula below was already proposed in the literature. The contribution here is a proposed proof of the unrestricted upper bound. No priority is claimed for the formula, the four-cluster lower construction, or the geometric reduction.
+The formula below was already proposed in the literature. The contribution here is a proof of the unrestricted upper bound. No priority is claimed for the formula, the four-cluster lower construction, or the geometric reduction. Research priority for the new proof has not been established.
 
 ## 1. Statement and sources
 
@@ -12,7 +12,7 @@ $$
 \epsilon(n)=\begin{cases}1,&n\bmod 16\in\{1,2,8,14,15\},\\0,&\text{otherwise}.\end{cases}
 $$
 
-**Proposed theorem.** For every integer n>=0,
+**Theorem.** For every integer n>=0,
 
 $$
 \boxed{a(n)=\left\lfloor\frac{97n^2}{32}\right\rfloor-n+1-\epsilon(n).}
@@ -304,7 +304,7 @@ Within each parity class the last term is fixed, so choose the nearest integer o
 |14|201|1|
 |15|231|1|
 
-For n>=3 the center 3n/8 is more than one unit from both endpoints 0,n, so a nearest integer of each parity lies in the allowed interval. The cases n=0,1,2 follow by direct inspection; in particular, at n=0 the even choice s=0 wins over the unrestricted odd choices. The translation therefore proves the same correction for every n>=0. Hence B(n)=floor(33n²/32)-epsilon(n). Substitution yields the proposed formula for a(n).
+For n>=3 the center 3n/8 is more than one unit from both endpoints 0,n, so a nearest integer of each parity lies in the allowed interval. The cases n=0,1,2 follow by direct inspection; in particular, at n=0 the even choice s=0 wins over the unrestricted odd choices. The translation therefore proves the same correction for every n>=0. Hence B(n)=floor(33n²/32)-epsilon(n). Substitution yields the stated formula for a(n).
 
 ## 6. Direct proofs of the geometric facts
 
@@ -361,4 +361,4 @@ The mathematical argument uses exact integer weights and has no unresolved large
 
 The Lean proof uses no external computational certificates or scripts. Its only finite arithmetic split is over the 16 residues modulo 16; the graph argument applies to arbitrary finite vertex sets. Claims of diagnostic computations in an earlier manuscript are not used as verification evidence here. The observed evidence is recorded in [VERIFICATION.md](VERIFICATION.md).
 
-This remains a proposed research proof of the original geometric statement; external referee and journal acceptance have not been established. The Lean development of the unrestricted two-graph theorem and exact arithmetic is described in [FORMAL_PROOF.md](FORMAL_PROOF.md), with observed build and checker outcomes in [VERIFICATION.md](VERIFICATION.md). The full geometric connected-region theorem is assembled in `Lollipop.GeometrySolution`; its statement alignment and current verification status are recorded in [STATEMENT_FIDELITY.md](STATEMENT_FIDELITY.md) and [VERIFICATION.md](VERIFICATION.md). The already-known formula and construction must be credited separately from the proof above. The literature check establishes the gap in the sources inspected; it cannot establish absolute priority over every unpublished or unindexed work.
+The complete formalization of the original geometric statement is described in [FORMAL_PROOF.md](FORMAL_PROOF.md), including the graph bound, geometric pair components, unrestricted region upper bound, and actual attainment. The full theorem is `Lollipop.Geometry.geometricClaim`; its statement alignment appears in [STATEMENT_FIDELITY.md](STATEMENT_FIDELITY.md), and observed build and checker results appear in [VERIFICATION.md](VERIFICATION.md). External referee and journal acceptance have not been established. The already-known formula and construction must be credited separately from the proof above. The literature check establishes the gap in the sources inspected; it cannot establish absolute priority over every unpublished or unindexed work.

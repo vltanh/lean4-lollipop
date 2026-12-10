@@ -1,7 +1,17 @@
-# Independent mathematical review
+# Internal mathematical review
 
 Date: 9 December 2026. Scope: the mathematical argument in `docs/PROOF.md`.
 This is an internal independent review, not external refereeing or Lean compilation.
+
+This record preserves the earlier mathematical review. The completed Lean
+development now also supplies the direct treatment of degenerate
+arrangements and actual geometric attainment described in
+[FORMAL_PROOF.md](../docs/FORMAL_PROOF.md). Its full build, 1,436-declaration
+proof-library axiom audit, and four-statement Comparator with all configured
+kernel checks passed at commit `2eee33f2fd181434b179223fc9eb0ce5d131d0d7` in
+[workflow run 48459643346](https://github.com/vltanh/lean4-lollipop/actions/runs/48459643346).
+The [verification record](../docs/VERIFICATION.md) records the observed
+outcomes separately from this internal mathematical review.
 
 ## Finding
 
@@ -66,9 +76,13 @@ The unrestricted two-graph inequality is the new combinatorial step in this
 proposed proof. The formula and lower construction are already in the cited
 literature. No absolute priority claim is established by this review.
 
-A faithful Lean theorem about the maximum number of planar complementary regions
-must formalize, or import already proved versions of, the generic-position
-reduction, Euler region count, geometric pair bounds, and arbitrary-size geometric
-attainability. Assuming such bridges proves a conditional geometric corollary,
-not an unconditional formal solution of the original geometric statement. A
-separate unconditional two-graph theorem should be identified by its actual scope.
+The review originally required the geometric pair bounds, actual region
+counting, and arbitrary-size attainability to be supplied before claiming
+the full formal theorem. The completed development proves all these bridges.
+Its unrestricted upper bound uses connected components of pair intersections
+and compact arc insertion, so it handles coincident circles and overlapping
+stems directly. The lower construction has a proved embedded-network Euler
+count. No general-position reduction or assumed region identity remains in
+the final maximum theorem. The detailed source audit is
+[geometry-completion-review.md](geometry-completion-review.md); this review
+record itself is not a kernel certificate or external referee report.

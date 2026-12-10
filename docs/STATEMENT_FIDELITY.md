@@ -61,7 +61,7 @@ Challenge placeholders are statements of record, not proof dependencies.
 
 ## How the geometric premises are discharged
 
-The full proof source is assembled in `Lollipop/GeometrySolution.lean`.
+The full theorem is proved in `Lollipop/GeometrySolution.lean`.
 Its final declarations `hasRegionMaximum` and `geometricClaim` have no
 topological, crossing-count, or realizability hypotheses.
 
@@ -98,10 +98,15 @@ maximum theorem supplies this evidence in both clauses.
 
 ## Verification status
 
-**The complete geometric proof source and fourth entry point are written;
-their full build, axiom audit, and Comparator verification are pending.**
-This source-level alignment review does not report them as kernel-checked.
-The current observed results belong in [VERIFICATION.md](VERIFICATION.md).
+**The complete geometric proof and all four Solution entry points passed
+the full Lean build, the 1,436-declaration proof-library axiom audit, and
+Comparator with `--paranoid`** at commit
+[`2eee33f2fd181434b179223fc9eb0ce5d131d0d7`](https://github.com/vltanh/lean4-lollipop/commit/2eee33f2fd181434b179223fc9eb0ce5d131d0d7),
+in [workflow run 48459643346](https://github.com/vltanh/lean4-lollipop/actions/runs/48459643346).
+Lean default, Lean paranoid, Lean4Lean, NanoDa, con-leche, and con-ron
+accepted the complete exported solution. Only `propext`, `Classical.choice`,
+and `Quot.sound` were permitted. The exact checker results and source
+fingerprints are recorded in [VERIFICATION.md](VERIFICATION.md).
 
 Historically, commit
 [`b50eefd60a34be748949fa3859489d24e291c538`](https://github.com/vltanh/lean4-lollipop/commit/b50eefd60a34be748949fa3859489d24e291c538)

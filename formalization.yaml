@@ -8,8 +8,8 @@ project:
     zero otherwise. The statement counts actual connected components, asserts their finiteness,
     and includes coincident circles, overlapping rays, tangencies, triple points, and n=0.
     Supporting results establish the unrestricted K4-free/K5-free two-graph bound and its
-    exact integer and graph maxima. The full source is assembled; current compilation and
-    independent-checker status is recorded separately.
+    exact integer and graph maxima. Observed compilation, axiom-audit, statement-comparison,
+    and independent-kernel results are recorded in the verification record.
   authors:
   - The-Anh Vu-Le
   responsible_maintainers:
@@ -75,9 +75,10 @@ status:
   verification_record: docs/VERIFICATION.md
   scope: Four selected declarations include the original unrestricted Euclidean region maximum,
     with explicit finiteness and attainment, plus the exact graph and integer results. All
-    local insertion, graph, incidence, and construction premises are discharged. Full-source
-    verification remains in progress; the historical three-result graph verification does
-    not certify the new geometry.
+    local insertion, graph, incidence, and construction premises are discharged. The complete
+    build, proof-library axiom audit, four-statement Comparator, and all six configured
+    kernel-checking modes passed at commit 2eee33f2fd181434b179223fc9eb0ce5d131d0d7
+    in workflow 48459643346. The exact evidence and source fingerprints are recorded separately.
   main_results:
   - declaration: LollipopChallenge.twoGraph_bound
     file: Palomar/Solution.lean
@@ -107,11 +108,11 @@ review:
   status: agent-reviewed
   notes: Separate source reviews checked statement fidelity, the unrestricted pair allowance,
     compactification and component gluing, the all-size geometric construction, and arithmetic.
-    The earlier graph-only commit b50eefd60a34be748949fa3859489d24e291c538 passed compilation,
-    a 416-declaration axiom audit, and all configured Comparator kernels in workflow 48439806128.
-    This historical result does not certify the new full source. Complete verification is
-    in progress; see docs/VERIFICATION.md for observed evidence. No human referee approval
-    or Palomar registration is claimed.
+    The full geometric proof passed compilation, the 1436-declaration axiom audit, all four
+    Comparator statements, and all six configured kernel-checking modes at commit
+    2eee33f2fd181434b179223fc9eb0ce5d131d0d7 in workflow 48459643346. See docs/VERIFICATION.md
+    for observed evidence and the separate historical graph-only record. No human referee
+    approval or Palomar registration is claimed.
 alignment:
   statements:
   - source: docs/PROOF.md, Section 3

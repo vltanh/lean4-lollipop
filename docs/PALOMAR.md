@@ -1,11 +1,13 @@
 # Palomar preparation and scope
 
-The current Challenge/Solution package selects four statements, including
-the full unrestricted Euclidean lollipop region maximum. Verification of
-this expanded package is pending. The earlier three-statement
-graph/arithmetic package passed the configured mechanical checks at the
-baseline revision recorded below. Palomar registration and external
-editorial approval are not claimed.
+The Challenge/Solution package selects four statements, including the full
+unrestricted Euclidean lollipop region maximum. The expanded package passed
+the complete Lean build, the 1,436-declaration proof-library axiom audit,
+and the four-statement Comparator with all configured kernels at commit
+[`2eee33f2fd181434b179223fc9eb0ce5d131d0d7`](https://github.com/vltanh/lean4-lollipop/commit/2eee33f2fd181434b179223fc9eb0ce5d131d0d7),
+in [workflow run 48459643346](https://github.com/vltanh/lean4-lollipop/actions/runs/48459643346).
+The exact outcomes appear in [VERIFICATION.md](VERIFICATION.md). Palomar
+registration and external editorial approval are separate and are not claimed.
 
 ## Selected formal claims
 
@@ -59,8 +61,9 @@ library and are repeated verbatim in the
 [Solution](../Palomar/Solution.lean). The Solution does not import the
 Challenge's deliberate theorem placeholders. The proof developments supply
 the pair-component bound, compact arc insertion with overlaps, actual
-region counting, and explicit geometric attainment; their assembled
-four-statement export still requires successful verification.
+region counting, and explicit geometric attainment. All four Solution entry
+points compiled and passed statement comparison, the permitted-axiom check,
+and every configured kernel check on their exported dependency closure.
 
 ## Previously verified baseline
 
@@ -69,13 +72,12 @@ At commit `b50eefd60a34be748949fa3859489d24e291c538`,
 passed complete compilation, the axiom audit of 416 declarations under
 `Lollipop`, and Comparator with `--paranoid` for all three selected theorem
 names. Lean default, Lean paranoid, Lean4Lean, NanoDa, con-leche, and con-ron
-accepted the exported solution. The [verification record](VERIFICATION.md)
-records the exact scope and results. Those results cover only the three
-graph/arithmetic declarations selected at that revision. They do not
-certify the newly selected Euclidean statement or the expanded dependency
-graph. Individual geometry modules have since compiled during development;
-that is not a successful complete build, axiom audit, or four-statement
-Comparator run. See also [STATEMENT_FIDELITY.md](STATEMENT_FIDELITY.md).
+accepted the exported solution. These historical results cover only the
+three graph/arithmetic declarations selected at that revision. Their
+[structured record](../audit/verification-graph-baseline.json) is retained
+separately from the full geometric development's
+[verification record](VERIFICATION.md). See also
+[STATEMENT_FIDELITY.md](STATEMENT_FIDELITY.md).
 
 ## Files and verification
 
@@ -114,8 +116,8 @@ The committed Lake manifest pins transitive dependencies. The original
 Mathlib manifest and upstream metadata schema are retained under `audit/`;
 their provenance, including both added topology sources, is in
 [SOURCES.json](../audit/SOURCES.json). These records identify source
-versions; they do not attest to successful verification of the expanded
-project.
+versions. Observed build and checker results are recorded separately in
+[VERIFICATION.md](VERIFICATION.md).
 
 Actual registration requires a public repository, an immutable commit, and
 successful statement comparison, Lean kernel checking, independent kernel
@@ -137,11 +139,11 @@ runs the checkers bundled with that toolchain: the paranoid Lean kernel,
 Lean4Lean, NanoDa, con-leche, and con-ron. It uses `bwrap` for its sandbox
 and requires the committed manifest. A missing prerequisite is a failure
 to start, not successful verification. The workflow runs this command
-after the proof build and axiom audit. It passed for the recorded baseline
-with its three selected graph/arithmetic declarations. The current
-configuration additionally selects the full Euclidean region theorem;
-success must be recorded separately for all four declarations and their
-complete exported dependency closure.
+after the proof build and axiom audit. All gates passed for the complete
+geometric development at the revision recorded above. Lean default, Lean
+paranoid, Lean4Lean, NanoDa, con-leche, and con-ron accepted the four-statement
+export. Lean4Lean reported 86,720 declarations; con-leche and con-ron each
+reported 86,719 in verified mode. The run ended with `Your solution is okay!`.
 
 These commands were checked against the
 [v4.36.0 CLI help](https://github.com/leanprover/lean4/blob/v4.36.0/src/lake/Lake/CLI/Help.lean)

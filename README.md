@@ -1,13 +1,13 @@
 # The lollipop problem
 
-This repository contains an all-n mathematical proof and Lean proof source for
-the unrestricted lollipop region maximum. The development includes the exact
+This repository contains an all-n mathematical proof and a complete Lean
+formalization of the unrestricted lollipop region maximum. The development includes the exact
 extremal graph bound, all geometric pair bounds, actual planar connected
 components, degenerate arrangements, and attaining Euclidean constructions.
 
 For a circle with an outward radial ray, let $a(n)$ be the maximum number of
 regions made by $n$ such lollipops, with arbitrary centers, positive radii and
-directions. The manuscript gives a proposed proof of
+directions. The formalization proves, for every natural $n$,
 
 $$
 a(n)=\left\lfloor\frac{97n^2}{32}\right\rfloor-n+1-\epsilon(n),
@@ -72,13 +72,16 @@ components. The [Solution](Palomar/Solution.lean) supplies that theorem together
 with the three graph and arithmetic results. No geometric realization,
 region-count identity, or perturbation principle is assumed as an axiom.
 
-**Verification is in progress for the complete geometric source.** Earlier
-commit `b50eefd60a34be748949fa3859489d24e291c538`
-[passed the full build and independent checks for the three graph claims](https://github.com/vltanh/lean4-lollipop/actions/runs/48439806128).
-Later compilation has accepted the core pair bounds, obstruction lemmas,
-finiteness theorem, and pivot cloning construction. The assembled geometric
-theorem still requires a successful complete build, axiom audit, and Comparator
-run. Source completeness alone is not recorded as kernel verification.
+**The complete geometric development passed the full Lean build, the
+1,436-declaration proof-library axiom audit, and Comparator with all
+configured kernel checks** at commit
+[`2eee33f2fd181434b179223fc9eb0ce5d131d0d7`](https://github.com/vltanh/lean4-lollipop/commit/2eee33f2fd181434b179223fc9eb0ce5d131d0d7),
+in [workflow run 48459643346](https://github.com/vltanh/lean4-lollipop/actions/runs/48459643346).
+All four selected statements, including the full geometric maximum, were
+accepted by Lean default, Lean paranoid, Lean4Lean, NanoDa, con-leche, and
+con-ron. The earlier
+[graph-only baseline](audit/verification-graph-baseline.json) is retained
+as a separate historical record.
 
 The exact evidence is recorded in [VERIFICATION.md](docs/VERIFICATION.md),
 with [statement alignment](docs/STATEMENT_FIDELITY.md) and the
@@ -116,8 +119,9 @@ Comparator checks. The [verification record](docs/VERIFICATION.md) gives
 the exact checked revision, coverage, and observed results.
 
 The Challenge intentionally contains statement holes. It is not imported by
-the solution or by the proof library. The proof library passed the allowlist
-audit for `propext`, `Classical.choice`, and `Quot.sound`.
+the solution or by the proof library. The complete proof library passed the
+allowlist audit for `propext`, `Classical.choice`, and `Quot.sound` in the
+revision recorded above.
 
 ## Credit and license
 

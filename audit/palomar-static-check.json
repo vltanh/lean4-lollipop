@@ -1,6 +1,6 @@
 {
   "checked_on": "2026-12-09",
-  "purpose": "Static source contract only; not a compilation or kernel-verification result.",
+  "purpose": "Static source contract; build, axiom-audit, and Comparator fields refer to the separately observed verification record.",
   "challenge_lines": 113,
   "challenge_bytes": 4535,
   "challenge_imports": [
@@ -13,11 +13,18 @@
     "LollipopChallenge.graphBound_isGreatest_graphs",
     "LollipopChallenge.regionFormula_isEuclideanMaximum"
   ],
-  "lean_file_count": 71,
+  "lean_file_count": 74,
   "max_lean_file_lines": 1344,
   "all_lean_files_use_module_system": true,
   "all_lean_files_within_10000_lines": true,
   "schema_validation": "passed pinned v0.4 schema",
-  "full_geometric_build": "pending",
-  "full_geometric_comparator": "pending"
+  "full_geometric_build": "passed: 2eee33f2fd181434b179223fc9eb0ce5d131d0d7",
+  "full_geometric_comparator": "passed",
+  "full_geometric_axiom_audit": "passed",
+  "solution_prohibited_token_scan": "passed",
+  "challenge_intentional_holes": 4,
+  "vendored_PaperLib_blob_hashes": "7 exact matches",
+  "all_six_kernel_modes": "accepted",
+  "verification_record": "audit/verification-results.json",
+  "workflow_run": "https://github.com/vltanh/lean4-lollipop/actions/runs/48459643346"
 }

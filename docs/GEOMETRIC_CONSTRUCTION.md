@@ -4,12 +4,15 @@ The lower bound uses explicit Euclidean lollipops and a finite avoidance
 argument. No realizability assumption is part of the final attainment
 theorem.
 
-Verification checkpoint: CI20 checked the assembled
-`GeometryAttainment.lean` and `PlaneArcIntervalInsertion.lean`, including
-their construction and arc insertion dependencies. The complete geometric
-region theorem and four-statement Comparator export still await the
-remaining integration checks. This checkpoint should be updated when those
-checks finish.
+Verification checkpoint: [CI26](https://github.com/vltanh/lean4-lollipop/actions/runs/48459643346)
+at commit `2eee33f2fd181434b179223fc9eb0ce5d131d0d7` passed the complete
+Lean build and proof-library axiom audit: all 1,436 audited declarations
+use only `propext`, `Classical.choice`, and `Quot.sound`. Comparator accepted
+all four selected statements, and all six configured kernel-checking modes
+passed: Lean paranoid, lean4lean, nanoda, con-leche, con-ron, and Lean default.
+This verifies the actual Euclidean maximum theorem, the construction and
+unrestricted arc insertion proofs below, and all four Palomar solution
+statements.
 
 For a lollipop with center `c`, positive radius `r`, and unit vector `u`,
 the circle is `|p-c|² = r²`, and the stem is `c + t u` for `t ≥ r`.

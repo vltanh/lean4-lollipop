@@ -1,13 +1,18 @@
-# The formal graph proof
+# The complete formal proof
 
-The selected Lean claims are the unrestricted two-graph upper bound, the
-exact four-cluster integer maximum, and the exact maximum over graph pairs
-on every `Fin n`. At commit `b50eefd60a34be748949fa3859489d24e291c538`,
-[workflow run 48439806128](https://github.com/vltanh/lean4-lollipop/actions/runs/48439806128)
-passed complete compilation, the 416-declaration `Lollipop` axiom audit,
-and Comparator with `--paranoid` for the three selected statements. All
-configured kernels accepted the exported solution. The proofs follow this
-route.
+The Lean development proves the unrestricted Euclidean region maximum for
+every natural `n`, together with the two-graph bound, exact integer maximum,
+and exact graph maximum. The full build, 1,436-declaration proof-library
+axiom audit, and four-statement Comparator with `--paranoid` passed
+at commit `2eee33f2fd181434b179223fc9eb0ce5d131d0d7` in
+[workflow run 48459643346](https://github.com/vltanh/lean4-lollipop/actions/runs/48459643346).
+Lean default, Lean paranoid, Lean4Lean, NanoDa, con-leche, and con-ron
+accepted the exported solution. [VERIFICATION.md](VERIFICATION.md) records
+the exact scope and checker results. The proof has the following parts.
+
+In the graph argument, `D` is `K4`-free and `E` is `K5`-free on a common
+finite vertex set. Write `B(n)` for `graphBound n`, the exact four-cluster
+integer maximum evaluated below.
 
 ## 1. Integer optimization on fixed graphs
 
@@ -108,56 +113,153 @@ The explicit arithmetic maximizing quartet has total size `n`. Relabeling
 the construction by a finite equivalence produces graphs on `Fin n` with
 score `graphBound n`. Combining this with the unrestricted upper bound gives
 `graphBound_isGreatest_graphs`. Empty clusters and `n = 0` are included.
-This construction and its selected proof entry point compiled in the
-complete build recorded above.
 
-## 5. Applying the graph bound to geometric obstruction graphs
+## 5. The actual geometric obstruction graphs
 
-Additional sources construct the graphs from actual lollipops with real
-centers, positive radii, and unit directions. Stem adjacency means that the
-direction scalar product is negative. Circle adjacency means that the
-squared center distance lies strictly between the sum of the squared radii
-and the square of their sum.
+For arbitrary Euclidean lollipops, stem adjacency means that the two unit
+directions have negative scalar product. The circle graph used for the
+unrestricted upper bound has adjacency
 
-The stem source uses a positive-definite form in the plane to rule out four
-pairwise negative direction products. The circle sources realize each circle
-as a vector in a four-dimensional bilinear space with a positive linear
-functional, then apply the five-vector obstruction. These give proof sources
-for `K4`-freeness and `K5`-freeness of the actual graphs.
+\[
+r_i^2+r_j^2<d_{ij}^2\le(r_i+r_j)^2.
+\]
 
-`Lollipop.Geometry.geometric_obstruction_score_le` applies the unrestricted
-graph theorem without clique-freeness or general-position hypotheses on the
-family. These sources compiled in the same complete build. Their conclusion
-bounds the obstruction-graph score; crossing counts and complementary
-regions still require the separate geometric bridges below.
+The weak external inequality includes tangency. A positive-definite plane
+argument excludes four pairwise negative direction products. Each circle
+is also represented by a vector in a four-dimensional bilinear space with
+a positive linear functional. The five-vector obstruction, including its
+closed external boundary case, excludes a circle-graph five-clique.
+
+`Lollipop.Geometry.geometric_closed_obstruction_score_le` in
+`GeometryClosedCircleObstruction.lean` applies the graph bound to these graphs
+for every lollipop family. The earlier strict circle graph and
+its obstruction theorem remain available as intermediate results.
+
+## 6. Pair intersections, including infinite overlaps
+
+Let `c(A,B)` count the actual connected components of the intersection of
+two carriers. `GeometryPairComponents` proves that this type is finite and
+
+\[
+c(A,B)\le4+\mathbf1_D+\mathbf1_E+\mathbf1_{D\cap E}.
+\]
+
+Thus the allowances are seven when both graph conditions hold, five when
+exactly one holds, and four when neither holds. The proof starts with
+actual quadratic circle and ray intersections. Two strict outward
+ray-circle hits force the squared center distance above the sum of squared
+radii; distance and scalar-product arguments exclude the remaining
+patterns that would exceed the refined allowance.
+
+For noncoincident circles, the carrier intersection is covered by at most two
+circle-circle points, at most two points from each open-stem/circle
+intersection, and the convex common part of the two open stems. Open stems
+exclude their anchors, which are already in the circles. Coincident circles
+instead contribute one connected circle, together with at most one convex
+stem-overlap piece. A proved finite-cover lemma converts these covers to
+bounds on the genuine connected-component quotient. No finiteness of the
+point intersection is assumed.
+
+Summing the pair allowances and applying the graph theorem gives
+
+\[
+\sum_{i<j}c(A_i,A_j)\le4\binom n2+B(n).
+\]
+
+## 7. Counting the actual complementary regions
+
+`GeometryFiniteness` proves that the complement of every arrangement has
+finitely many connected components, using semialgebraicity. The upper bound
+then treats overlaps directly. Choose a point outside the arrangement and
+invert about it. Adding the one common point at infinity makes every
+carrier compact. The formal region equivalence uses that removing a point
+from an open planar component does not disconnect it.
+
+For an injective compact arc meeting an old compact set in `m` connected
+components, `PlaneIntervalComponents` represents the parameter preimage
+by exactly `m` ordered disjoint closed intervals. The initial and final
+free tails create no region. Each intervening gap is a crosscut and creates
+at most one region. `PlaneArcIntervalInsertion` proves the resulting
+increase of at most `max(m-1,0)`.
+
+A compactified lollipop consists of its tail and two semicircles.
+`PlaneComponentGluing` proves the component-count inequality needed to
+combine their shared endpoints. `GeometryArcIntersectionFiniteness`
+discharges the insertion premises even for coincident circles and
+overlapping stems. The common infinity point is counted once for the
+entire overlap with the old arrangement. Induction yields
+
+\[
+\#\operatorname{Regions}(A)\le n+1+\sum_{i<j}c(A_i,A_j).
+\]
+
+`GeometryUpperBound` combines this with the pair sum and the exact identity
+`n + 1 + 4 * n.choose 2 + graphBound n = regionFormula n`. This is an
+unrestricted upper bound on actual complementary connected components.
+
+## 8. Actual geometric attainment
+
+The lower proof starts from four explicit rational lollipops with five
+intersections for one designated pair and seven for every other pair.
+Within each cluster, fix `P = c + (r/2)u` and use copies of radius `r` with
+center `P - (r/2)v` and nearby unit direction `v`. Distinct copies have
+exactly four intersections. Strict inequalities preserve the five/seven
+cross-cluster counts in a common parameter neighborhood.
+
+Each fixed point belongs to only finitely many members of a parameter
+family. Inductive avoidance of finitely many forbidden parameters therefore
+produces any requested finite cluster sizes with no triple carrier points.
+The arithmetic maximizing quartet supplies a total of
+`4 * n.choose 2 + graphBound n` actual pair intersections. The exact base,
+pivot identities, and avoidance proof are detailed in
+[GEOMETRIC_CONSTRUCTION.md](GEOMETRIC_CONSTRUCTION.md).
+
+For finite pair intersections, the compactified arcs are subdivided into
+an actual embedded network. The vendored PaperLib planar-drawing Euler
+theorem gives
+
+\[
+\#\operatorname{Regions}(A)=n+1+\sum_p(k(p)-1),
+\]
+
+where `k(p)` counts the carriers through an ordinary vertex. With no triple
+points, this sum is the total number of pair intersections. Subdivision
+vertices on only one carrier contribute zero. The identity permits
+tangencies and shared anchors; it is not an assumed general-position
+formula. The empty arrangement is handled separately and has one region.
+
+`Lollipop.Geometry.exists_arrangement_attaining_regionFormula` in
+`GeometryMaximum.lean` supplies attainment for every `n`.
+`GeometrySolution` combines attainment, the unrestricted upper bound, and
+finiteness into `Lollipop.Geometry.hasRegionMaximum` and
+`Lollipop.Geometry.geometricClaim`.
 
 ## Module map
 
-| Module | Role |
+| Modules | Role |
 | --- | --- |
-| `Definitions` | Ordinary graph edge score and pair-weight matrix |
-| `Transfers`, `Support` | Integer optimization and restriction to positive support |
-| `OptimizerStructure`, `GraphStructure` | Transfer obstructions and complete multipartite intersection |
-| `TriangleReduction`, `BipartiteBound`, `SmallSupport` | Triangle and triangle-free estimates |
-| `IntegerFormula` | Exact integer maximum and attaining quartets |
-| `Extremal` | Unrestricted graph upper bound |
-| `GraphAttainment` | Attaining graphs and the exact graph maximum on every `Fin n` |
-| `GeometryStatement` | Real-plane model, full unproved region claim, and ray--circle lemmas |
-| `GeometryObstructions` | Abstract five-vector obstruction in dimension at most four |
-| `GeometryCircleVectors`, `GeometryCircleObstruction` | Circle embedding and actual `K5`-free circle graph |
-| `GeometryStemObstruction` | Actual `K4`-free stem graph |
-| `GeometryGraphBound` | Graph-score bound for every actual lollipop family |
-| `Palomar.Challenge`, `Palomar.Solution` | Matched selected statements and proof entry points |
+| `Definitions`, `Transfers`, `Support` | Graph score, integer transfers, and minimum positive support |
+| `OptimizerStructure`, `GraphStructure`, `TriangleReduction`, `BipartiteBound`, `SmallSupport` | Structure and bounds for the optimizing graph pair |
+| `IntegerFormula`, `Extremal`, `GraphAttainment`, `RegionFormula` | Exact arithmetic, graph upper bound and attainment, final formula |
+| `GeometryStatement`, `GeometryFiniteness`, `GeometryOutside` | Ordinary Euclidean model, finite actual regions, exterior inversion center |
+| `GeometryStemObstruction`, `GeometryCircleVectors`, `GeometryObstructions`, `GeometryCircleObstruction`, `GeometryClosedCircleObstruction` | Actual `K4`/`K5` obstructions, including external tangency |
+| `GeometryPairCrossings`, `GeometryFinitePairCrossings`, `GeometryPairComponents` and their total-count modules | Algebraic intersections and unconditional pair-component allowances |
+| `PlaneCompactification`, `GeometryArcPaths`, `GeometryArcFamily`, `GeometryCompactifiedSets` | Inversion, actual paths, compactness, and region equivalences |
+| `PlaneIntervalComponents`, `PlaneComponentCut`, `PlaneArcInsertion`, `PlaneArcIntervalInsertion`, `PlaneComponentGluing`, `PlaneLollipopInsertion` | Proved topological insertion and endpoint accounting |
+| `GeometryArcIntersectionFiniteness`, `GeometryLollipopInsertion`, `GeometryPairInduction`, `GeometryRegionInduction`, `GeometryUpperBound` | Discharged geometric insertion premises and the unrestricted upper bound |
+| `PlaneArcNetwork`, `PlaneArcCuts`, `PlaneArcCutConstruction`, `PlaneArcCounting` and the `GeometryArc*`/`GeometryRegion*` counting modules | Actual subdivision, planar drawing, and finite-intersection Euler count |
+| `GeometryBaseConstruction`, `GeometryLowerBounds`, `GeometryCloning`, `GeometryClusterNeighborhood`, `GeometryClusterConstruction`, `GeometryAttainment` | Rational base, nearby copies, finite avoidance, and optimal crossing attainment |
+| `GeometryMaximum`, `GeometrySolution`, `Palomar.Solution` | Actual region attainment, full maximum theorem, and independent Challenge alignment |
 
 ## Scope
 
-The three selected Palomar statements concern ordinary graphs and integer
-optimization. Separate geometry modules model subsets of the real plane and
-state the full connected-region problem, but do not yet prove that problem.
-The total pair-crossing bound, generic perturbation, Euler region identity,
-and geometric cluster construction remain separate arguments in the
-manuscript. They are not additional Lean axioms or hidden hypotheses of the
-selected graph theorems. The successful Comparator and independent-kernel
-results cover the three selected graph/arithmetic claims. The additional
-geometry modules passed compilation and the `Lollipop` axiom audit; their
-statements are outside that Comparator export.
+The four selected Palomar statements include the original Euclidean
+maximum. The Challenge defines ordinary circles, outward rays, and actual
+connected components directly from Mathlib. Its geometric statement
+requires explicit finiteness and an upper bound for every arrangement,
+together with an actual attaining arrangement, for every natural `n`.
+Coincident circles, overlapping stems, tangencies, shared anchors, triple
+points, and `n = 0` are included in the universal clause. No crossing bound,
+Euler identity, perturbation principle, or realizability assumption is a
+premise of the final theorem. The exact statement correspondence appears
+in [STATEMENT_FIDELITY.md](STATEMENT_FIDELITY.md).
