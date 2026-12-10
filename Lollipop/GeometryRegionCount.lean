@@ -120,7 +120,7 @@ theorem sum_degree_choose :
       by_cases hij : i < j
       · simp only [hij, true_and, if_true]
         rw [sum_indicator_eq_natCard]
-        exact pair_vertex_card A p hp C i j hij.ne
+        simpa only [Set.mem_inter_iff] using pair_vertex_card A p hp C i j hij.ne
       · simp only [hij, false_and, if_false, Finset.sum_const_zero]
 
 include C in

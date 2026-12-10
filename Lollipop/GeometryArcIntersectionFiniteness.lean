@@ -21,7 +21,7 @@ theorem stem_arrangement_intersection_components_finite {n : ℕ}
     have heq : stem X ∩ carrier (A i) =
         (stem X ∩ circle (A i)) ∪ (stem X ∩ stem (A i)) := by
       change stem X ∩ (circle (A i) ∪ stem (A i)) = _
-      exact inter_union_distrib_left
+      exact Set.inter_union_distrib_left _ _ _
     rw [heq]
     exact h.1
   have hu := (finite_components_iUnion (fun i : Fin n => stem X ∩ carrier (A i)) hi).1
@@ -60,7 +60,7 @@ theorem circle_arrangement_intersection_finite {n : ℕ} (A : Fin n → Lollipop
     have heq : circle X ∩ carrier (A i) =
         (circle X ∩ circle (A i)) ∪ (circle X ∩ stem (A i)) := by
       change circle X ∩ (circle (A i) ∪ stem (A i)) = _
-      exact inter_union_distrib_left
+      exact Set.inter_union_distrib_left _ _ _
     rw [heq]
     exact hcc.union hrc
   have hu : (⋃ i, circle X ∩ carrier (A i)).Finite := Set.finite_iUnion hi
@@ -91,14 +91,23 @@ theorem inverted_semicircle_arrangement_components_finite {n : ℕ}
       refine ⟨semicirclePoint X sign t, ?_, rfl⟩
       apply mem_iUnion.mpr
       refine ⟨i, Or.inl ?_⟩
+      change semicirclePoint X sign t ∈ circle (A i)
       rw [← hi]
       exact semicirclePoint_mem_circle X hsign t
     have he : compactifiedPointSet p (arrangement A) ∩ range γ = range γ :=
       inter_eq_right.mpr hsub
     change Finite (ConnectedComponents (↥(compactifiedPointSet p (arrangement A) ∩ range γ)))
     rw [he]
+    have hcover : range γ = ⋃ _ : Unit, range γ := by
+      ext z
+      constructor
+      · intro hz
+        exact mem_iUnion.mpr ⟨(), hz⟩
+      · intro hz
+        obtain ⟨i, hi⟩ := mem_iUnion.mp hz
+        exact hi
     exact (finite_components_of_preconnected_cover (range γ) (fun _ : Unit => range γ)
-      (fun _ => (isConnected_range γ.continuous).isPreconnected) (by simp)).1
+      (fun _ => (isConnected_range γ.continuous).isPreconnected) hcover).1
   · have hfin := circle_arrangement_intersection_finite A X (by simpa only [not_exists] using heq)
     have hsub : compactifiedPointSet p (arrangement A) ∩ range γ ⊆
         invertPoint p '' (circle X ∩ arrangement A) := by

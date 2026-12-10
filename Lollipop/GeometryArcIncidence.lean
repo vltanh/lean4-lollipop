@@ -58,7 +58,7 @@ theorem three_primitive_indicators (A : Lollipop) (q : Point) :
     change q ∈ (range (semicirclePoint A 1) ∩ range (semicirclePoint A (-1))) ↔ _
     rw [semicircle_ranges_inter]
     rfl
-  rw [hu, hi] at hcircle
+  simp only [hu, hi] at hcircle
   have hpair :
       (if q = radialPoint A A.radius ∨ q = radialPoint A (-A.radius) then 1 else 0) =
         (if q = radialPoint A A.radius then 1 else 0) +
@@ -76,7 +76,7 @@ theorem three_primitive_indicators (A : Lollipop) (q : Point) :
     change q ∈ circle A ∩ stem A ↔ _
     rw [circle_inter_stem]
     rfl
-  rw [hc, ha] at hcarrier
+  simp only [hc, ha] at hcarrier
   omega
 
 theorem invertPoint_ne_zero (p : ℂ) (q : Point) (hq : pointComplex q ≠ p) :
@@ -101,7 +101,8 @@ theorem arc_indicators_at_inverted_point {n : ℕ} (A : Fin n → Lollipop)
     rw [arcFamilyPath_range_two]
     simp only [mem_insert_iff, (invertPoint_injective p).mem_set_image,
       invertPoint_ne_zero p q hq, false_or]
-  rw [Fin.sum_univ_three, h₀, h₁, h₂]
+  rw [Fin.sum_univ_three]
+  simp only [h₀, h₁, h₂]
   exact three_primitive_indicators (A i) q
 
 theorem compactified_arc_multiplicity {n : ℕ} (A : Fin n → Lollipop)
@@ -112,11 +113,10 @@ theorem compactified_arc_multiplicity {n : ℕ} (A : Fin n → Lollipop)
         2 * Nat.card {i : Fin n // q = radialPoint (A i) (A i).radius} +
         Nat.card {i : Fin n // q = radialPoint (A i) (-(A i).radius)} := by
   classical
+  change Nat.card {e : Fin n × Fin 3 //
+    invertPoint p q ∈ range (arcFamilyPath A p hp e)} = _
   rw [← sum_indicator_eq_natCard]
   rw [Fintype.sum_prod_type]
-  simp_rw [show ∀ (i : Fin n) (j : Fin 3),
-      (compactifiedArcFamily A p hp).arc (i, j) = arcFamilyPath A p hp (i, j) from
-    fun _ _ => rfl]
   simp_rw [arc_indicators_at_inverted_point A p hp _ q hq]
   rw [Finset.sum_add_distrib, Finset.sum_add_distrib, ← Finset.mul_sum]
   simp only [sum_indicator_eq_natCard]
@@ -144,9 +144,11 @@ theorem compactified_arc_multiplicity_zero {n : ℕ} (A : Fin n → Lollipop)
     Nat.card {e : Fin n × Fin 3 //
       (0 : ℂ) ∈ range ((compactifiedArcFamily A p hp).arc e)} = n := by
   classical
+  change Nat.card {e : Fin n × Fin 3 //
+    (0 : ℂ) ∈ range (arcFamilyPath A p hp e)} = n
   rw [← sum_indicator_eq_natCard, Fintype.sum_prod_type]
   have hsum (i : Fin n) :
-      (∑ j : Fin 3, if (0 : ℂ) ∈ range ((compactifiedArcFamily A p hp).arc (i, j))
+      (∑ j : Fin 3, if (0 : ℂ) ∈ range (arcFamilyPath A p hp (i, j))
         then 1 else 0) = 1 := by
     rw [Fin.sum_univ_three]
     have h₀ := zero_notMem_semicircle_arc A p hp i 0 (by decide)
@@ -154,8 +156,7 @@ theorem compactified_arc_multiplicity_zero {n : ℕ} (A : Fin n → Lollipop)
     have h₂ : (0 : ℂ) ∈ range (arcFamilyPath A p hp (i, 2)) := by
       rw [arcFamilyPath_range_two]
       exact Or.inl rfl
-    simpa only [compactifiedArcFamily, h₀, h₁, h₂, if_false, if_true] using
-      (show (0 : ℕ) + 0 + 1 = 1 by norm_num)
+    simp only [h₀, h₁, h₂, if_false, if_true, Nat.zero_add]
   simp_rw [hsum]
   simp
 

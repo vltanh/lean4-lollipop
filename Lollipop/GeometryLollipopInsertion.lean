@@ -85,6 +85,7 @@ theorem compactified_lollipop_insertion_le_components (K : Set ℂ)
     (invertedSemicirclePath_injective X p hp 1 (by norm_num))
     (invertedSemicirclePath_injective X p hp (-1) (by norm_num))
     hcycle htail hzero
-  simpa only [hwhole] using h
+  rw [hwhole] at h
+  exact h
 
 end Lollipop.Geometry
