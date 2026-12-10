@@ -20,9 +20,9 @@ namespace Lollipop.Geometry
 open Set Function Lollipop.PlaneTopology
 open scoped BigOperators Classical unitInterval
 
-theorem sum_indicator_eq_natCard {α : Type*} [Fintype α] (P : α → Prop) :
+theorem sum_indicator_eq_natCard {α : Type*} [Fintype α] (P : α → Prop)
+    [DecidablePred P] :
     (∑ a, if P a then 1 else 0) = Nat.card {a : α // P a} := by
-  classical
   rw [Nat.card_eq_fintype_card, Fintype.card_subtype]
   simp only [Finset.card_filter]
 
@@ -67,8 +67,9 @@ theorem three_primitive_indicators (A : Lollipop) (q : Point) :
     · have hb : q ≠ radialPoint A (-A.radius) := by
         rw [ha]
         exact anchor_ne_antipode A
-      simp [ha, hb]
-    · by_cases hb : q = radialPoint A (-A.radius) <;> simp [ha, hb]
+      simp [ha, hb, anchor_ne_antipode A]
+    · by_cases hb : q = radialPoint A (-A.radius) <;>
+        simp [ha, hb, (anchor_ne_antipode A).symm]
   rw [hpair] at hcircle
   have hcarrier := indicator_add_union_inter (q ∈ circle A) (q ∈ stem A)
   have hc : (q ∈ circle A ∨ q ∈ stem A) ↔ q ∈ carrier A := Iff.rfl
@@ -119,7 +120,9 @@ theorem compactified_arc_multiplicity {n : ℕ} (A : Fin n → Lollipop)
   rw [Fintype.sum_prod_type]
   simp_rw [arc_indicators_at_inverted_point A p hp _ q hq]
   rw [Finset.sum_add_distrib, Finset.sum_add_distrib, ← Finset.mul_sum]
-  simp only [sum_indicator_eq_natCard]
+  rw [sum_indicator_eq_natCard (fun i : Fin n => q ∈ carrier (A i)),
+    sum_indicator_eq_natCard (fun i : Fin n => q = radialPoint (A i) (A i).radius),
+    sum_indicator_eq_natCard (fun i : Fin n => q = radialPoint (A i) (-(A i).radius))]
 
 theorem zero_notMem_semicircle_arc {n : ℕ} (A : Fin n → Lollipop)
     (p : ℂ) (hp : p ∉ complexArrangement A) (i : Fin n) (j : Fin 3) (hj : j ≠ 2) :

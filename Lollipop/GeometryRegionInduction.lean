@@ -43,7 +43,7 @@ theorem actual_regions_le_totalPairComponents_of_insertion
           Nat.card (ConnectedComponents (↥(K ∩ compactifiedPointSet p (carrier X)))))
     {n : ℕ} (A : Fin n → Lollipop) :
     Nat.card (Regions A) ≤ n + 1 + totalPairComponents A := by
-  induction n generalizing A with
+  induction n with
   | zero => simp only [actual_regions_zero, totalPairComponents, Finset.univ_eq_empty,
       Finset.sum_empty, zero_add, add_zero, le_refl]
   | succ n ih =>
@@ -78,6 +78,7 @@ theorem actual_regions_le_totalPairComponents_of_insertion
     change Nat.card (Regions A) ≤
       Nat.card (ConnectedComponents (↥((compactifiedPointSet p (arrangement B))ᶜ))) + _ at hnew
     rw [compactified_arrangement_region_card B p] at hnew
+    dsimp only [K] at hnew
     have hold := ih B
     have hpairs := totalPairComponents_succ A
     change totalPairComponents A =

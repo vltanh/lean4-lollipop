@@ -50,7 +50,7 @@ geometric theorem's premises.
   intervals. The gaps supply the arc-insertion bound. Endpoint gluing is
   controlled by an incidence graph of actual connected components.
 - The induction's local insertion hypothesis is discharged in
-  `GeometrySolution` by the proved compactified-lollipop insertion theorem.
+  `GeometryUpperBound` by the proved compactified-lollipop insertion theorem.
   It is not an assumption of the final maximum result.
 
 ## Attainment and exact counting
