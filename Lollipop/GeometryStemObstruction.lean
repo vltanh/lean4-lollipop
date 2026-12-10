@@ -30,13 +30,15 @@ noncomputable def planeInner : LinearMap.BilinForm ℝ Point where
         ring }
   map_add' := by
     intro x y
-    ext z
+    apply LinearMap.ext
+    intro z
     change (x.1 + y.1) * z.1 + (x.2 + y.2) * z.2 =
       (x.1 * z.1 + x.2 * z.2) + (y.1 * z.1 + y.2 * z.2)
     ring
   map_smul' := by
     intro c x
-    ext z
+    apply LinearMap.ext
+    intro z
     change (c * x.1) * z.1 + (c * x.2) * z.2 =
       c * (x.1 * z.1 + x.2 * z.2)
     ring
@@ -60,13 +62,17 @@ theorem no_four_pairwise_negative (v : Fin 4 → Point)
   let w : Fin 3 → Point := fun i => v i.succ
   have hp (i : Fin 3) : 0 < f (w i) := by
     change 0 < -planeInner (v 0) (v i.succ)
-    have hi : (0 : Fin 4) ≠ i.succ := by simp
+    have hi : (0 : Fin 4) ≠ i.succ := by
+      intro heq
+      have hval := congrArg Fin.val heq
+      change 0 = i.val + 1 at hval
+      omega
     linarith [h 0 i.succ hi]
   have hn : Pairwise fun i j : Fin 3 => planeInner (w i) (w j) ≤ 0 := by
     intro i j hij
     apply le_of_lt (h i.succ j.succ _)
     intro heq
-    exact hij (Fin.succ_injective heq)
+    exact hij (Fin.succ_injective 3 heq)
   have hlin := planeInner.linearIndependent_of_pairwise_le_zero
     planeInner_posDef f w hp hn
   have hcard := hlin.fintype_card_le_finrank
@@ -76,14 +82,14 @@ theorem no_four_pairwise_negative (v : Fin 4 → Point)
 angles strictly greater than a right angle. -/
 noncomputable def stemGraph {V : Type*} (A : V → Lollipop) : SimpleGraph V where
   Adj i j := planeInner (A i).direction (A j).direction < 0
-  symm := by
+  symm := ⟨by
     intro i j h
-    simpa only [planeInner_apply, mul_comm] using h
-  loopless := by
+    simpa only [planeInner_apply, mul_comm] using h⟩
+  loopless := ⟨by
     intro i h
     change (A i).direction.1 * (A i).direction.1 +
       (A i).direction.2 * (A i).direction.2 < 0 at h
-    nlinarith [(A i).direction_unit]
+    nlinarith [(A i).direction_unit]⟩
 
 /-- The actual obstruction graph of any family of radial stems is K4-free. -/
 theorem stemGraph_cliqueFree {V : Type*} (A : V → Lollipop) :

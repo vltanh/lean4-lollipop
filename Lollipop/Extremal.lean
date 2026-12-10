@@ -107,10 +107,14 @@ theorem energy_ones_eq_twice_sigma (D E : SimpleGraph V) :
   simp only [mul_one, Finset.sum_add_distrib]
   have hI : (∑ i : V, ∑ j : V, if D.Adj i j ∧ E.Adj i j then (1 : ℤ) else 0) =
       2 * ((D ⊓ E).edgeFinset.card : ℤ) := by
-    simpa only [SimpleGraph.inf_adj] using sum_adjacency_indicator (D ⊓ E)
+    have h := sum_adjacency_indicator (D ⊓ E)
+    simp only [SimpleGraph.inf_adj] at h
+    -- Intersection graphs admit two equal, but not definitionally equal,
+    -- finite-edge instances. Congruence uses subsingletonness to identify them.
+    convert! h using 1 <;> congr!
   rw [sum_adjacency_indicator D, sum_adjacency_indicator E, hI]
   simp only [sigma, Nat.cast_add]
-  ring
+  ring_nf <;> congr!
 
 /--
 The new all-size two-graph theorem. The graphs have the standard Mathlib

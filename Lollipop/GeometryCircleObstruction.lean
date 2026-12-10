@@ -42,6 +42,7 @@ def circleGraph {V : Type*} (A : V → Lollipop) : SimpleGraph V where
     (A i).radius ^ 2 + (A j).radius ^ 2 < sqDist (A i).center (A j).center ∧
       sqDist (A i).center (A j).center < ((A i).radius + (A j).radius) ^ 2
   symm := by
+    constructor
     intro i j h
     constructor
     · calc
@@ -55,6 +56,7 @@ def circleGraph {V : Type*} (A : V → Lollipop) : SimpleGraph V where
         _ < ((A i).radius + (A j).radius) ^ 2 := h.2
         _ = ((A j).radius + (A i).radius) ^ 2 := by ring
   loopless := by
+    constructor
     intro i h
     have hsep := h.1
     simp only [sqDist, sub_self, zero_pow (by decide : (2 : ℕ) ≠ 0),

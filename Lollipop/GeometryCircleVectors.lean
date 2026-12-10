@@ -86,7 +86,8 @@ theorem circleBilinear_circleVector (A B : Lollipop) :
         (2 * A.radius * B.radius) := by
   have ha : A.radius ≠ 0 := ne_of_gt A.radius_pos
   have hb : B.radius ≠ 0 := ne_of_gt B.radius_pos
-  dsimp [circleBilinear, circleVector, sqDist]
+  rw [circleBilinear_apply]
+  dsimp [circleVector, sqDist]
   field_simp [ha, hb] <;> ring
 
 theorem circleBilinear_circleVector_self (A : Lollipop) :
