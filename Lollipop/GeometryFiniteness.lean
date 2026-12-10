@@ -85,7 +85,7 @@ theorem isClosed_carrier (A : Lollipop) : IsClosed (carrier A) := by
 
 theorem isClosed_arrangement {n : ℕ} (A : Fin n → Lollipop) :
     IsClosed (arrangement A) :=
-  isClosed_iUnion fun i => isClosed_carrier (A i)
+  isClosed_iUnion_of_finite fun i => isClosed_carrier (A i)
 
 theorem isOpen_compl_arrangement {n : ℕ} (A : Fin n → Lollipop) :
     IsOpen (arrangement A)ᶜ := (isClosed_arrangement A).isOpen_compl

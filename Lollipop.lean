@@ -5,4 +5,8 @@ public import Lollipop.GeometryStatement
 public import Lollipop.GeometryGraphBound
 public import Lollipop.GeometryFiniteness
 public import Lollipop.GeometryPairCrossings
-public import Lollipop.PlaneArcSubdivision
+public import Lollipop.GeometryAttainment
+public import Lollipop.GeometryArcNetwork
+public import Lollipop.GeometryFiniteTotalCrossings
+public import Lollipop.GeometryClosedCircleObstruction
+public import Lollipop.PlaneArcCounting

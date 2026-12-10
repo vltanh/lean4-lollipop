@@ -2,6 +2,7 @@ module
 
 public import Lollipop.GeometryStemObstruction
 public import Lollipop.GeometryCircleObstruction
+public import Lollipop.Definitions
 
 @[expose] public section
 
@@ -231,7 +232,7 @@ theorem carrier_inter_ncard_le_sum (A B : Lollipop) :
 intersection points of the two carriers. -/
 theorem carrier_inter_encard_le_seven (A B : Lollipop) (h : PairGeneralPosition A B) :
     (carrier A ∩ carrier B).encard ≤ 7 := by
-  apply Set.encard_le_coe_iff_finite_ncard_le.mpr
+  apply (Set.encard_le_coe_iff_finite_ncard_le (k := 7)).mpr
   refine ⟨carrier_inter_finite A B h, ?_⟩
   have := carrier_inter_ncard_le_sum A B
   have := circleCircle_ncard_le_two A B h.centers_ne
@@ -268,7 +269,7 @@ theorem center_projection_gram (A B : Lollipop) :
         2 * planeInner A.direction B.direction * projectedCenter A B * projectedCenter B A +
         sqDist A.center B.center * (planeInner A.direction B.direction) ^ 2 =
       sqDist A.center B.center := by
-  rw [planeInner_apply]
+  simp only [planeInner_apply]
   dsimp [projectedCenter, sqDist]
   linear_combination
     (((A.center.1 - B.center.1) ^ 2 + (A.center.2 - B.center.2) ^ 2) *
@@ -356,7 +357,7 @@ theorem close_rayCircle_ncard_sum_le_two (A B : Lollipop)
 theorem close_carrier_inter_encard_le_five (A B : Lollipop)
     (h : PairGeneralPosition A B) (hclose : 0 ≤ planeInner A.direction B.direction) :
     (carrier A ∩ carrier B).encard ≤ 5 := by
-  apply Set.encard_le_coe_iff_finite_ncard_le.mpr
+  apply (Set.encard_le_coe_iff_finite_ncard_le (k := 5)).mpr
   refine ⟨carrier_inter_finite A B h, ?_⟩
   have := carrier_inter_ncard_le_sum A B
   have := circleCircle_ncard_le_two A B h.centers_ne
@@ -446,7 +447,11 @@ theorem inside_anchor_gap (A B : Lollipop) {t s : ℝ}
   by_contra hn
   have hgap : t - A.radius ≤ s - B.radius := le_of_not_gt hn
   have hsq : B.radius ^ 2 ≤ (s - (t - A.radius)) ^ 2 := by
-    nlinarith only [hgap, B.radius_pos]
+    have hleft : 0 ≤ s - (t - A.radius) - B.radius := by linarith
+    have hright : 0 ≤ s - (t - A.radius) + B.radius := by
+      linarith [B.radius_pos]
+    have hprod := mul_nonneg hleft hright
+    nlinarith only [hprod]
   nlinarith only [hdist, hinside, hnonneg, hsq]
 
 theorem mutually_inside_stems_disjoint (A B : Lollipop)
@@ -507,7 +512,8 @@ theorem nonintriguing_of_separated_intersecting (A B : Lollipop)
       sqDist A.center B.center < (A.radius + B.radius) ^ 2 := by
   refine ⟨hsep, ?_⟩
   have hle := intersecting_circles_distance_le A B hhit
-  exact lt_of_le_of_ne hle h.circles_external
+  by_contra hn
+  exact h.circles_external (le_antisymm hle (le_of_not_gt hn))
 
 /-- When the circles meet but fail the nonintriguing test, each directed
 stem has at most one hit. If both hit, the stems are disjoint. -/
@@ -527,7 +533,7 @@ theorem intriguing_crossing_carrier_encard_le_four (A B : Lollipop)
   have hrr := stemStem_ncard_le_one A B h.dirs_transverse
   have hcc := circleCircle_ncard_le_two A B h.centers_ne
   have hsum := carrier_inter_ncard_le_sum A B
-  apply Set.encard_le_coe_iff_finite_ncard_le.mpr
+  apply (Set.encard_le_coe_iff_finite_ncard_le (k := 4)).mpr
   refine ⟨carrier_inter_finite A B h, ?_⟩
   by_cases ha : (stem A ∩ circle B).ncard = 0
   · omega
@@ -545,7 +551,7 @@ theorem intriguing_carrier_inter_encard_le_five (A B : Lollipop)
       sqDist A.center B.center < (A.radius + B.radius) ^ 2)) :
     (carrier A ∩ carrier B).encard ≤ 5 := by
   by_cases hcc : (circle A ∩ circle B).ncard = 0
-  · apply Set.encard_le_coe_iff_finite_ncard_le.mpr
+  · apply (Set.encard_le_coe_iff_finite_ncard_le (k := 5)).mpr
     refine ⟨carrier_inter_finite A B h, ?_⟩
     have := carrier_inter_ncard_le_sum A B
     have := rayCircle_ncard_le_two A B
@@ -562,7 +568,7 @@ theorem close_intriguing_carrier_inter_encard_le_four (A B : Lollipop)
       sqDist A.center B.center < (A.radius + B.radius) ^ 2)) :
     (carrier A ∩ carrier B).encard ≤ 4 := by
   by_cases hcc : (circle A ∩ circle B).ncard = 0
-  · apply Set.encard_le_coe_iff_finite_ncard_le.mpr
+  · apply (Set.encard_le_coe_iff_finite_ncard_le (k := 4)).mpr
     refine ⟨carrier_inter_finite A B h, ?_⟩
     have := carrier_inter_ncard_le_sum A B
     have := close_rayCircle_ncard_sum_le_two A B h hclose
@@ -583,12 +589,12 @@ theorem carrier_inter_pair_bound {V : Type*} (A : V → Lollipop) (i j : V)
   refine ⟨carrier_inter_finite (A i) (A j) h, ?_⟩
   by_cases hD : (stemGraph A).Adj i j
   · by_cases hE : (circleGraph A).Adj i j
-    · have hcard := (Set.encard_le_coe_iff_finite_ncard_le.mp
+    · have hcard := ((Set.encard_le_coe_iff_finite_ncard_le (k := 7)).mp
         (carrier_inter_encard_le_seven (A i) (A j) h)).2
       simp only [_root_.Lollipop.pairWeight, if_pos hD, if_pos hE,
         if_pos (And.intro hD hE)]
       omega
-    · have hcard := (Set.encard_le_coe_iff_finite_ncard_le.mp
+    · have hcard := ((Set.encard_le_coe_iff_finite_ncard_le (k := 5)).mp
         (intriguing_carrier_inter_encard_le_five (A i) (A j) h hE)).2
       simp only [_root_.Lollipop.pairWeight, if_pos hD, if_neg hE,
         if_neg (show ¬ ((stemGraph A).Adj i j ∧ (circleGraph A).Adj i j) from
@@ -596,13 +602,13 @@ theorem carrier_inter_pair_bound {V : Type*} (A : V → Lollipop) (i j : V)
       omega
   · have hclose : 0 ≤ planeInner (A i).direction (A j).direction := le_of_not_gt hD
     by_cases hE : (circleGraph A).Adj i j
-    · have hcard := (Set.encard_le_coe_iff_finite_ncard_le.mp
+    · have hcard := ((Set.encard_le_coe_iff_finite_ncard_le (k := 5)).mp
         (close_carrier_inter_encard_le_five (A i) (A j) h hclose)).2
       simp only [_root_.Lollipop.pairWeight, if_neg hD, if_pos hE,
         if_neg (show ¬ ((stemGraph A).Adj i j ∧ (circleGraph A).Adj i j) from
           fun h' => hD h'.1)]
       omega
-    · have hcard := (Set.encard_le_coe_iff_finite_ncard_le.mp
+    · have hcard := ((Set.encard_le_coe_iff_finite_ncard_le (k := 4)).mp
         (close_intriguing_carrier_inter_encard_le_four (A i) (A j) h hclose hE)).2
       simp only [_root_.Lollipop.pairWeight, if_neg hD, if_neg hE,
         if_neg (show ¬ ((stemGraph A).Adj i j ∧ (circleGraph A).Adj i j) from

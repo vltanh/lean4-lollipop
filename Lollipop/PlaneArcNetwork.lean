@@ -1,6 +1,7 @@
 module
 
 public import PaperLib.Combinatorics.StructuralDecomposition.EulerFormula
+public import PaperLib.Topology.Path.Arc
 
 @[expose] public section
 
@@ -105,6 +106,7 @@ theorem edgePath_interior {u v : V} (h : N.graph.Adj u v) {e : E}
 predicate; no face count is included in the input. -/
 theorem isPlanarDrawing (hsimple : Injective N.endpoints) :
     N.graph.IsPlanarDrawing N.point (fun _ _ h => N.edgePath h) := by
+  rw [SimpleGraph.isPlanarDrawing_iff]
   refine ⟨N.point_injective, fun _ _ h => N.edgePath_injective h, ?_, ?_, ?_⟩
   · intro u v h
     obtain ⟨e, he, hre⟩ := N.edgePath_spec h
@@ -121,7 +123,8 @@ theorem isPlanarDrawing (hsimple : Injective N.endpoints) :
     rw [N.edgePath_interior h he hr, N.edgePath_interior h' hf hrf]
     apply N.interiors_disjoint
     intro hef
-    exact hne (he.symm.trans (hef ▸ hf))
+    subst f
+    exact hne (he.symm.trans hf)
 
 theorem drawing_support (hsimple : Injective N.endpoints) :
     SimpleGraph.planarDrawingSet N.graph N.point (fun _ _ h => N.edgePath h) =
