@@ -24,7 +24,7 @@ Choose one with the smallest positive support. Restricting to that support
 does not change the objective or mass; extension by zero transfers its
 optimality back to the original vertex set.
 
-For a direction with coordinates in $\{-1,0,1\}$ and total zero, both
+For a nonzero direction with coordinates in $\{-1,0,1\}$ and total zero, both
 ends of the feasible interval are integers. If its quadratic coefficient is
 nonnegative, one endpoint preserves or increases the objective and removes
 a support vertex. This contradicts the choice of optimizer.
