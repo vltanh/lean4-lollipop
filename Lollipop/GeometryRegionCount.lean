@@ -179,7 +179,7 @@ theorem compactified_region_card {n : ℕ} (hn : 0 < n) (A : Fin n → Lollipop)
       Nat.card (Regions A) := by
   rw [compactifiedArcFamily_support hn A p hp, complexArrangement,
     inversion_regions_card (pointComplex.isClosedMap _ (isClosed_arrangement A)) p]
-  simpa only [complexArrangement] using
+  simpa only [complexArrangement, Regions] using
     (Nat.card_congr (componentsEquiv (arrangementComplementComplex A))).symm
 
 /-- The geometric upper counting inequality for every arrangement with
