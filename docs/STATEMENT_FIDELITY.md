@@ -52,6 +52,13 @@ counts. They assume no geometric realizability condition and impose no size
 cutoff. The integer statement ranges over every nonnegative quartet whose
 sum is `n`.
 
+Mahajan and Chopra's Theorem 1.1 uses the same quartet objective and
+complementary region count. Their radial vector corresponds to `r • u`
+for positive radius `r` and unit direction `u`. Their colored graph model
+in Theorem 4.1 puts an edge in both graphs exactly when it has their common
+edge color, whose contribution is three to `sigma`. Their ordered weight
+counts each edge in both orientations. [Manuscript](https://github.com/Siddhartha-Mahajan/lollipop-problem-formalization/blob/f71d0c5c7de2d60ebdb929ec4d4152f55ff63b62/lollipop_formula_final_submission/manuscript/lollipop_formula.pdf) · [Formal model](https://github.com/Siddhartha-Mahajan/lollipop-problem-formalization/blob/f71d0c5c7de2d60ebdb929ec4d4152f55ff63b62/Lollipop/README.md)
+
 The Challenge imports Mathlib only. Its Euclidean and graph definitions
 come from the Solution's shared definition block. The generator definitions
 come from `Lollipop/GeneratorDefs.lean`, which the Solution imports through
@@ -69,6 +76,12 @@ carriers, and reports the exact region maximum as a signed integer.
 
 `RationalRun` describes the branch tests and denominator updates in
 rational arithmetic. It indexes copies in reverse placement order.
+The crossing test requires the prescribed circle, stem, and mixed
+intersections between distinct clusters. An intersection record represents
+`offset + multiplier * √radicand`; the records for an accepted pair
+enumerate its actual intersection points. The clearance test rejects a
+candidate whose carrier contains any of those points from the existing
+arrangement.
 `pairCache_push` shows that its intersection cache agrees up to permutation
 with the incremental cache used by the C++ loop. The C++ implementation
 uses GMP for its arithmetic and its runtime for parsing, allocation, and

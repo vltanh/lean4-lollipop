@@ -25,6 +25,20 @@ max {3 Σ_{i < j} m_i m_j − 2 min_{i < j} m_i m_j : Σ_i m_i = n}
 ```
 and credits independent work by Tavor Gochman and by Mahajan and Chopra.
 Relabel the indices so the pair of minimum product is the first pair.
-This gives the quartet optimization in the [manuscript](paper/main.pdf),
-which proves the unrestricted graph upper bound and proves that its
-optimal sizes attain the region maximum.
+This gives the quartet optimization. The journal article reports the
+independent work of Gochman and of Mahajan and Chopra and presents the
+general formula as awaiting confirmation.
+
+Mahajan and Chopra's December 2026 manuscript gives the full Euclidean
+and quartet maxima in Theorem 1.1 and the exact two-graph bound and its
+attainment in Theorem 4.1. Its companion Lean development represents
+lollipops by a center and a nonzero radial vector and represents graph
+pairs by edge colors. [Full manuscript](https://github.com/Siddhartha-Mahajan/lollipop-problem-formalization/blob/f71d0c5c7de2d60ebdb929ec4d4152f55ff63b62/lollipop_formula_final_submission/manuscript/lollipop_formula.pdf) · [Lean statements](https://github.com/Siddhartha-Mahajan/lollipop-problem-formalization/blob/f71d0c5c7de2d60ebdb929ec4d4152f55ff63b62/Lollipop/README.md)
+
+Their graph argument uses colored Zykov symmetrization and an integer
+matrix inequality. The proof here rules out induced subgraphs by endpoint
+and unit transfers on a minimum support optimizer. It uses the resulting
+multipartite structure to bound the score by a quartet. Their rational
+attainment proof uses polynomial families whose radii vary. The rational
+generator here uses fixed-radius pivot rotations and proves termination
+of its doubling and increment search. [Manuscript](paper/main.pdf) · [Generator correctness](../cpp/README.md#correctness-in-lean)

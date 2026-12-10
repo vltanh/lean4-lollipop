@@ -37,3 +37,11 @@ The axiom audit checks the proof library and Solution against
 \lean{propext}, \lean{Classical.choice}, and \lean{Quot.sound}.
 Comparator compares the independent Challenge statements with their
 Solution declarations and replays the exported proofs.
+
+The accompanying \leanfile{cpp/README.md}{generator guide} describes a
+rational placement loop using the attaining quartet. The Lean theorem
+\lean{rationalGenerator_correct} proves that this loop terminates for
+any order of the prescribed cluster labels, that the resulting family
+has no triple carrier points, and that its reported count equals the
+region maximum. The theorem concerns the exact arithmetic model of the
+loop.

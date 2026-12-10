@@ -5,7 +5,9 @@
 Draw a circle in the plane and extend an outward ray from one point on its
 circumference. How many regions can a family of these lollipops cut out?
 The Lean proof gives the exact maximum for every family size, with arbitrary
-positive radii, centers, and directions. [Manuscript (PDF)](docs/paper/main.pdf) · [LaTeX source and build](docs/paper/README.md)
+positive radii, centers, and directions. It recovers the maxima established
+by Mahajan and Chopra through a different graph argument and verifies an
+exact rational algorithm for constructing optimal arrangements. [Manuscript (PDF)](docs/paper/main.pdf) · [Prior work](#prior-work)
 
 ![Four colored circles with outward rays and marked anchors. The ray of the small purple circle misses the large blue circle.](docs/figures/base-arrangement.png)
 
@@ -21,7 +23,9 @@ cpp/optimal_configuration 4
 ```
 
 Give the program a family size to get the maximum region count and exact
-coordinates for an arrangement that attains it. [Build requirements and output format](cpp/README.md)
+coordinates for an arrangement that attains it. The Lean theorem concerns
+the exact-arithmetic search and intersection cache. Compilation, GMP, and
+the C++ runtime are outside the model. [Build, output format, and correctness](cpp/README.md)
 
 [Gallery for $n=1$ through $20$](cpp/README.md#gallery-for-sizes-1-through-20) · [A closer look at $n=20$](cpp/README.md#twenty-lollipops)
 
@@ -61,7 +65,7 @@ below are in `LollipopChallenge`.
 | `twoGraph_bound` | For a $K_4$-free graph $D$ and a $K_5$-free graph $E$ on the same vertex set, the sum of their edge counts and their common edge count is at most $\lfloor 33n^2/32\rfloor-\varepsilon(n)$. |
 | `graphBound_isGreatest_graphs` | That graph bound is the greatest score over actual pairs of graphs on `Fin n`. |
 | `graphBound_isGreatest` | The same value is the greatest score over nonnegative integer cluster sizes of sum $n$. |
-| `rationalGenerator_correct` | For the prescribed cluster sizes the rational placement loop terminates, and each completed run attains and reports the region maximum with no triple carrier points. |
+| `rationalGenerator_correct` | For the prescribed cluster sizes the rational placement loop terminates in any order of the cluster labels. Each completed run attains and reports the region maximum with no triple carrier points. |
 
 ## Proof outline
 
@@ -101,9 +105,16 @@ arrangement. [Paulsen](https://math.mp42.de/lollipop/) · [Mahajan and Chopra](h
 
 David O. H. Cutler, Jonas Karlsson, and Neil J. A. Sloane recorded
 the general candidate and credited independent work by Tavor Gochman
-and by Mahajan and Chopra. The Lean development proves the unrestricted
-upper bound and realizes the matching lower bound for every size.
-[Cutting a Pancake with an Exotic Knife, §15.3](https://cs.uwaterloo.ca/journals/JIS/VOL29/Sloane/sloane8.pdf) · [Literature notes](docs/LITERATURE.md)
+and by Mahajan and Chopra. The latter authors' December 2026 manuscript
+and Lean development establish the unrestricted Euclidean maximum and
+the sharp two-graph and quartet maxima. [Cutting a Pancake with an Exotic Knife, §15.3](https://cs.uwaterloo.ca/journals/JIS/VOL29/Sloane/sloane8.pdf) · [Mahajan and Chopra's full proof and formalization](https://github.com/Siddhartha-Mahajan/lollipop-problem-formalization/tree/f71d0c5c7de2d60ebdb929ec4d4152f55ff63b62)
+
+The two-graph bound is a sharp extremal result for graphs with different
+forbidden clique sizes. Here, transfers of integer vertex weights reduce
+the joint edge objective directly to the quartet score. Mahajan and Chopra's
+proof uses colored Zykov symmetrization and a $3\times4$ matrix inequality.
+The generator theorem gives termination and optimality for a specific
+denominator search using fixed-radius pivot rotations. [Literature notes](docs/LITERATURE.md) · [Statement alignment](docs/STATEMENT_FIDELITY.md)
 
 ## Verification
 
@@ -138,7 +149,11 @@ scripts/           Axiom audit and shared-definition check
 
 ## Credits
 
-The-Anh Vu-Le directs the work. [Credits](docs/CREDITS.md)
+The-Anh Vu-Le directed the research and maintains the formalization.
+GPT-6 Astra Pro in ChatGPT assisted with mathematical development, Lean
+proofs, and source review. Codex assisted with the manuscript, generator
+formalization, and verification. The statement and implementation alignment
+reviews were agent reviews. [Credits](docs/CREDITS.md)
 
 ## License
 

@@ -8,9 +8,11 @@ project:
     outward radial rays is floor(97 n^2 / 32) - n + 1, less one when n is
     congruent to 1, 2, 8, 14, or 15 modulo 16. The bound holds for arbitrary
     positive radii, centers, and unit directions, and is attained at every
-    size. A two-graph inequality for a K4-free graph and a K5-free graph
-    gives the upper bound. The exact rational placement algorithm terminates
-    and returns an attaining four-cluster arrangement.
+    size. The proof uses the sharp joint edge bound floor(33 n^2 / 32), with
+    the same residue correction, for a K4-free and a K5-free graph. That
+    bound is also the exact maximum of the four-cluster integer score.
+    The exact rational placement loop terminates in any order of the
+    prescribed cluster labels and produces an attaining arrangement.
   authors: [The-Anh Vu-Le]
   responsible_maintainers: [The-Anh Vu-Le]
   license: Apache-2.0
@@ -20,29 +22,44 @@ classification:
   msc2020: ["05C35", "52C30"]
 
 sources:
+  - title: The Maximum Number of Regions Formed by n Lollipops
+    authors: [Siddhartha Mahajan, Paras Chopra]
+    id: https://github.com/Siddhartha-Mahajan/lollipop-problem-formalization/blob/f71d0c5c7de2d60ebdb929ec4d4152f55ff63b62/lollipop_formula_final_submission/manuscript/lollipop_formula.pdf
+    type: paper
+    location: Theorems 1.1 and 4.1
+    relationship: independently-proves
+    note: >-
+      The December 2026 manuscript proves the same Euclidean, graph, and
+      quartet maxima. Its graph proof uses colored Zykov symmetrization
+      and an integer matrix inequality. The proof in this repository uses
+      integer transfers and a direct reduction to the quartet score.
   - title: The maximum number of regions cut by lollipops
-    type: original-proof
+    authors: [The-Anh Vu-Le]
+    type: paper
     location: docs/paper/main.pdf
     relationship: other
     note: >-
-      The manuscript gives the unrestricted two-graph inequality, the integer
-      maximum, the region count with overlaps, and geometric attainment.
-  - title: C++ lollipop arrangement generator
-    type: software
-    location: cpp/optimal_configuration.cpp
-    relationship: background
-    note: The generator implements the rational rotation, intersection, and placement algorithms.
+      Manuscript for the proof in this repository, including the integer
+      transfers, the region bound with overlaps, and geometric attainment.
+  - title: Correctness of the rational lollipop generator
+    type: other
+    location: cpp/README.md, Correctness in Lean
+    relationship: other
+    note: >-
+      The guide specifies the supplementary algorithm theorem for the
+      denominator search and exact pair-intersection cache. The C++
+      implementation is in cpp/optimal_configuration.cpp.
   - title: A Two-Graph Refinement of Paulsen's Lollipop Bounds
     authors: [Siddhartha Mahajan, Paras Chopra]
     id: https://arxiv.org/abs/2606.06064v1
     type: paper
     relationship: background
     author_endorsement: not-contacted
-    note: Two-graph reduction, finite-case bounds, and the four-cluster construction.
+    note: Two-graph reduction, finite-case bounds, and the lower construction in Appendix B.
   - title: The Lollipop Problem
     authors: [Matthias Paulsen]
     id: https://math.mp42.de/lollipop/
-    type: web post
+    type: web discussion
     relationship: background
     author_endorsement: not-contacted
     note: Geometric pair obstructions and the equal-radius result.
@@ -54,18 +71,21 @@ sources:
     relationship: background
     author_endorsement: not-contacted
     note: >-
-      Karlsson's base arrangement and the candidate cluster optimization,
-      credited to independent work by Tavor Gochman and by Mahajan and Chopra.
+      Stem obstruction and Karlsson's base arrangement. Equation (34)
+      records the general cluster formula and credits independent work
+      by Tavor Gochman and by Mahajan and Chopra.
 
 automation:
   methods:
     - method: agent
       tool_setup: Mathematical development, Lean proofs, and statement review.
     - method: agent
-      tool_setup: Manuscript, Lean formatting, and verification with the formalize-math-paper skill.
+      tool_setup: >-
+        Manuscript, Lean formatting, generator verification, and Palomar
+        packaging with the formalize-math-paper skill.
       cost:
         spend_usd: not tracked
-  notes: See docs/CREDITS.md for research and formalization credits.
+  notes: See README.md and docs/CREDITS.md for model roles and production details.
 
 status:
   scope: >-
@@ -74,11 +94,17 @@ status:
     give the two-graph inequality and the exact integer and graph maxima.
     The rational generator theorem covers termination, attainment, and the
     reported region count in the exact arithmetic model of the placement loop.
+    Its scope is the placement algorithm with mathematical integers and
+    rationals. Compilation, GMP, argument parsing, allocation, and JSON
+    serialization are outside that model.
   axioms: [propext, Classical.choice, Quot.sound]
 
 review:
   status: agent-reviewed
-  notes: See docs/STATEMENT_FIDELITY.md for statement alignment and docs/verification.md for kernel checks.
+  notes: >-
+    Separate agent passes checked statement alignment and the correspondence
+    between the C++ loop and the Lean execution model. See
+    docs/STATEMENT_FIDELITY.md for scope and docs/verification.md for kernel checks.
 
 alignment:
   namespace: LollipopChallenge
@@ -110,6 +136,14 @@ alignment:
       note: For the prescribed cluster sizes, the loop terminates and every completed run attains and reports the Euclidean maximum with no triple carrier points.
 
 related_formalizations:
+  - id: https://github.com/Siddhartha-Mahajan/lollipop-problem-formalization/tree/f71d0c5c7de2d60ebdb929ec4d4152f55ff63b62
+    relationship: independent
+    note: >-
+      Mahajan and Chopra formalize the same maxima. Their Theorem_1_1
+      and Theorem_4_1 statements use a nonzero radial vector and a
+      colored graph encoding. This repository uses a positive radius
+      and a unit direction, ordinary Mathlib simple graphs, and a distinct
+      graph proof.
   - id: https://github.com/TauCetiProject/TauCeti/tree/d91980bdc255e6e50506be147ad9bcb88eb9fcc0
     relationship: builds-on
     note: Semialgebraic component finiteness, planar nonseparation, crosscuts, and puncture connectivity.
