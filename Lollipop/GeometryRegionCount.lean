@@ -177,9 +177,10 @@ theorem compactified_region_card {n : ℕ} (hn : 0 < n) (A : Fin n → Lollipop)
     (p : ℂ) (hp : p ∉ complexArrangement A) :
     Nat.card (ConnectedComponents (↥((compactifiedArcFamily A p hp).supportᶜ))) =
       Nat.card (Regions A) := by
-  rw [compactifiedArcFamily_support hn A p hp,
-    inversion_regions_card (pointComplex.isClosedMap _ (isClosed_arrangement A))]
-  exact (Nat.card_congr (componentsEquiv (arrangementComplementComplex A))).symm
+  rw [compactifiedArcFamily_support hn A p hp, complexArrangement,
+    inversion_regions_card (pointComplex.isClosedMap _ (isClosed_arrangement A)) p]
+  simpa only [complexArrangement] using
+    (Nat.card_congr (componentsEquiv (arrangementComplementComplex A))).symm
 
 /-- The geometric upper counting inequality for every arrangement with
 finite pair intersections. Triple points and tangencies are allowed. -/
