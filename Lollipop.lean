@@ -3,3 +3,6 @@ module
 public import Lollipop.GraphAttainment
 public import Lollipop.GeometryStatement
 public import Lollipop.GeometryGraphBound
+public import Lollipop.GeometryFiniteness
+public import Lollipop.GeometryPairCrossings
+public import Lollipop.PlaneArcSubdivision

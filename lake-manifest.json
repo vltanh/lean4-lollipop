@@ -109,6 +109,18 @@
       "inputRev": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
       "inherited": false,
       "configFile": "lakefile.lean"
+    },
+    {
+      "url": "https://github.com/TauCetiProject/TauCeti",
+      "type": "git",
+      "subDir": null,
+      "scope": "",
+      "rev": "d91980bdc255e6e50506be147ad9bcb88eb9fcc0",
+      "name": "TauCeti",
+      "manifestFile": "lake-manifest.json",
+      "inputRev": "d91980bdc255e6e50506be147ad9bcb88eb9fcc0",
+      "inherited": false,
+      "configFile": "lakefile.toml"
     }
   ],
   "name": "lollipop",

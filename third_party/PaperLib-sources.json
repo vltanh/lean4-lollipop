@@ -1,0 +1,41 @@
+{
+  "repository": "https://github.com/google-deepmind/formal-papers",
+  "commit": "4573418837ba257bb7b870b5536c64527b803642",
+  "license": "Apache-2.0",
+  "license_file": "third_party/PaperLib-LICENSE",
+  "files": [
+    {
+      "path": "PaperLib/Combinatorics/StructuralDecomposition/EulerFormula.lean",
+      "blob_sha": "01b61714d3e0c47e01d220901991f6306cbe2fca"
+    },
+    {
+      "path": "PaperLib/Combinatorics/StructuralDecomposition/PlanarFaces.lean",
+      "blob_sha": "9e7aae9ef6e6fb674f56e256292bad24a3a91c60"
+    },
+    {
+      "path": "PaperLib/Topology/Path/Arc.lean",
+      "blob_sha": "4b2c730b5834a1de5c28489c871c7cfd9a2c24ec"
+    },
+    {
+      "path": "PaperLib/Topology/JordanCurve/PlanarGraph/Basic.lean",
+      "blob_sha": "074990fe86f54ff756eb2382183f346c5fb34c98"
+    },
+    {
+      "path": "PaperLib/Combinatorics/GraphMinor/Subdivision/Basic.lean",
+      "blob_sha": "343d13a2d212989ba66fdaa4991c3a9ec56d24d1"
+    },
+    {
+      "path": "PaperLib/Combinatorics/GraphMinor/Subdivision/Subcubic.lean",
+      "blob_sha": "a19388ec1bdb6e47cd9d9244982c579f26c73c42"
+    },
+    {
+      "path": "PaperLib/GroupTheory/GeometricGroupTheory/GraphMinor.lean",
+      "blob_sha": "c0648fd500ccc8b376b7ebb4bcbb8d5eefe1f822"
+    }
+  ],
+  "notes": [
+    "Exact upstream source copies; no source modifications.",
+    "The files form the PaperLib-only transitive import closure of EulerFormula.",
+    "TauCeti dependency is pinned separately in lake-manifest.json."
+  ]
+}

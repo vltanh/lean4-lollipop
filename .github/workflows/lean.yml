@@ -18,6 +18,7 @@ jobs:
     timeout-minutes: 60
     env:
       LEAN_NUM_THREADS: 2
+      LAKE_CONFIG: ${{ github.workspace }}/.github/lake-cache.toml
     steps:
       - name: Free space on the disposable runner
         run: |
@@ -31,6 +32,11 @@ jobs:
           auto-config: "false"
           build: "false"
           use-mathlib-cache: "true"
+      - name: Load the pinned topology dependency cache
+        run: >-
+          lake cache get --package=TauCeti --repo=TauCetiProject/TauCeti
+          --rev=d91980bdc255e6e50506be147ad9bcb88eb9fcc0
+          --service=tauceti-public --mappings-only
       - name: Compile the proof library and Palomar entry points
         uses: leanprover/lean-action@498ce7030982ff0e0cecd98a8f5a7c90615b4e41
         with:
