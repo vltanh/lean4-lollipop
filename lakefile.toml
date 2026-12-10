@@ -1,6 +1,6 @@
 name = "lollipop"
 version = "0.1.0"
-defaultTargets = ["Lollipop"]
+defaultTargets = ["Lollipop", "Palomar"]
 
 [[require]]
 name = "mathlib"
@@ -17,6 +17,7 @@ name = "Lollipop"
 
 [[lean_lib]]
 name = "Palomar"
+globs = ["Palomar.+"]
 
 [[lean_lib]]
 name = "PaperLib"

@@ -8,9 +8,7 @@ public import Mathlib
 # Integral weight transfers
 
 The quadratic form is doubled, so every calculation takes place in `ℤ`.
-Weights are optimized on a fixed finite vertex set; the graphs and the matrix
-are never changed. All statements below have proof terms and use no external
-computation. Observed compiler and checker results are recorded in docs/VERIFICATION.md.
+The finite vertex set and weight matrix are fixed during optimization.
 -/
 
 namespace Lollipop

@@ -10,7 +10,7 @@ arrangements and actual geometric attainment described in
 proof-library axiom audit, and four-statement Comparator with all configured
 kernel checks passed at commit `2eee33f2fd181434b179223fc9eb0ce5d131d0d7` in
 [workflow run 48459643346](https://github.com/vltanh/lean4-lollipop/actions/runs/48459643346).
-The [verification record](../docs/VERIFICATION.md) records the observed
+The [verification record](../docs/verification.md) records the observed
 outcomes separately from this internal mathematical review.
 
 ## Finding

@@ -24,8 +24,9 @@ lake exe cache get
 lake cache get --package=TauCeti --repo=TauCetiProject/TauCeti \
   --rev=d91980bdc255e6e50506be147ad9bcb88eb9fcc0 \
   --service=tauceti-public --mappings-only
-lake build Lollipop Palomar.Solution Palomar.Challenge
+lake build
 lake env lean scripts/Audit.lean
+python3 scripts/sync_challenge_defs.py --check
 lake comparator --config Palomar/comparator.json --paranoid
 ~~~
 
@@ -34,6 +35,9 @@ placeholders. The axiom audit inspects the proof bodies in
 `Lollipop`, the vendored `PaperLib` modules, and `Palomar.Solution`,
 including private declarations. It permits `propext`,
 `Classical.choice`, and `Quot.sound`.
+
+The shared-definition check compares the statement vocabulary in Challenge
+and Solution. [Audit script](../scripts/Audit.lean) · [Definition sync](../scripts/sync_challenge_defs.py)
 
 Comparator checks the Solution declarations against the standalone
 Challenge statements, checks their permitted axioms, and replays their

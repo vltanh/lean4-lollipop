@@ -2,7 +2,7 @@
 
 The Lean development proves the unrestricted Euclidean region maximum,
 the two-graph bound, and the exact integer and graph maxima.
-[Manuscript](paper/main.pdf) · [Verification](VERIFICATION.md)
+[Manuscript](paper/main.pdf) · [Verification](verification.md)
 
 In the graph argument, `D` is `K4`-free and `E` is `K5`-free on a common
 finite vertex set. Write `B(n)` for `graphBound n`, the exact four-cluster

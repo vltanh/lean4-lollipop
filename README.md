@@ -1,6 +1,6 @@
 # The lollipop problem, in Lean 4
 
-[![Lean CI](https://github.com/vltanh/lean4-lollipop/actions/workflows/lean.yml/badge.svg?branch=main)](https://github.com/vltanh/lean4-lollipop/actions/workflows/lean.yml?query=branch%3Amain)
+[![Lean Action CI](https://github.com/vltanh/lean4-lollipop/actions/workflows/lean_action_ci.yml/badge.svg?branch=main)](https://github.com/vltanh/lean4-lollipop/actions/workflows/lean_action_ci.yml?query=branch%3Amain)
 
 Draw a circle in the plane and extend an outward ray from one point on its
 circumference. How many regions can a family of these lollipops cut out?
@@ -97,7 +97,7 @@ upper bound and realizes the matching lower bound for every size.
 Lean is pinned at `v4.36.0`. The axiom audit checks the proof library and
 Solution, and Comparator checks that the Solution proves the standalone
 Challenge. The reproduction commands include the Mathlib and TauCeti
-caches. [Verification guide](docs/VERIFICATION.md) · [Comparator configuration](Palomar/comparator.json) · [Palomar metadata](formalization.yaml)
+caches. [Verification guide](docs/verification.md) · [Comparator configuration](Palomar/comparator.json) · [Palomar metadata](Palomar/formalization.yaml)
 
 ```sh
 export LAKE_CONFIG=.github/lake-cache.toml
@@ -105,8 +105,9 @@ lake exe cache get
 lake cache get --package=TauCeti --repo=TauCetiProject/TauCeti \
   --rev=d91980bdc255e6e50506be147ad9bcb88eb9fcc0 \
   --service=tauceti-public --mappings-only
-lake build Lollipop Palomar.Solution Palomar.Challenge
+lake build
 lake env lean scripts/Audit.lean
+python3 scripts/sync_challenge_defs.py --check
 lake comparator --config Palomar/comparator.json --paranoid
 ```
 
@@ -114,12 +115,11 @@ lake comparator --config Palomar/comparator.json --paranoid
 
 ```text
 Lollipop/          Two-graph optimization, planar topology, and Euclidean proof
-Palomar/           Challenge, Solution, and Comparator configuration
-formalization.yaml Palomar metadata
+Palomar/           Challenge, Solution, Comparator configuration, and metadata
 PaperLib/          Vendored planar-drawing and Euler formula modules
 docs/              Proof guide, verification, literature, and credits
 docs/paper/        Manuscript PDF and LaTeX source
-scripts/           Axiom audit
+scripts/           Axiom audit and shared-definition check
 ```
 
 ## Credits

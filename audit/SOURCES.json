@@ -18,7 +18,7 @@
     "manifest_copy": "audit/original-mathlib-manifest.json"
   },
   "verification": {
-    "record": "docs/VERIFICATION.md",
+    "record": "docs/verification.md",
     "scope": "This file records source provenance. It does not attest to build, Comparator, or kernel outcomes; consult the verification record for observed results at specific revisions.",
     "palomar_registration": "not attempted"
   },

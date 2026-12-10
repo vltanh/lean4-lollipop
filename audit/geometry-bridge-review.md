@@ -5,7 +5,7 @@ revision `b50eefd60a34be748949fa3859489d24e291c538`. Subsequent work found and
 used the genuine planar-drawing Euler theorem in `google-deepmind/formal-papers`
 and the compatible TauCeti topology library. The complete geometric source
 is now assembled; see [the current source review](geometry-completion-review.md)
-and [verification record](../docs/VERIFICATION.md). Statements below about
+and [verification record](../docs/verification.md). Statements below about
 remaining work refer to that historical checkpoint.
 
 Reviewed 9 December 2026. This note records a search for actual reusable Lean

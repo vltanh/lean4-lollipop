@@ -9,7 +9,7 @@ source statements, dependencies, and mathematical assumptions. It does not
 certify compilation, an axiom audit, Comparator acceptance, independent
 kernel checking, external refereeing, or Palomar registration. Verification
 results for recorded revisions are maintained in
-[VERIFICATION.md](../docs/VERIFICATION.md).
+[verification.md](../docs/verification.md).
 
 ## Statement alignment
 
@@ -78,5 +78,5 @@ proof-library axiom audit, and the four-statement Comparator with
 [workflow run 48459643346](https://github.com/vltanh/lean4-lollipop/actions/runs/48459643346).
 Lean default, Lean paranoid, Lean4Lean, NanoDa, con-leche, and con-ron
 accepted the exported solution. These observed results belong to the
-[verification record](../docs/VERIFICATION.md), rather than this internal
+[verification record](../docs/verification.md), rather than this internal
 source review.
