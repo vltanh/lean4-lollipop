@@ -4,6 +4,11 @@ public meta import Lean.Elab.Command
 import all Lollipop.BipartiteBound
 import all Lollipop.Definitions
 import all Lollipop.Extremal
+import all Lollipop.GeneratorArithmetic
+import all Lollipop.GeneratorCorrectness
+import all Lollipop.GeneratorExecution
+import all Lollipop.GeneratorIntersections
+import all Lollipop.GeneratorSearch
 import all Lollipop.GeometryArcFamily
 import all Lollipop.GeometryArcIncidence
 import all Lollipop.GeometryArcIntersectionFiniteness

@@ -1,7 +1,8 @@
 # C++ lollipop arrangement generator
 
-Give the generator a nonnegative integer `N`. It returns an arrangement
-of `N` lollipops that attains the maximum number of complementary regions.
+Give the generator a nonnegative integer `N` that fits in `std::size_t`.
+It returns an arrangement of `N` lollipops that attains the maximum number
+of complementary regions.
 
 ## Build and run
 
@@ -29,12 +30,31 @@ exit status `1`. [C++ source](optimal_configuration.cpp)
 
 Each lollipop record gives its `cluster`, `center`, `radius`, and unit
 `direction`. A cluster consists of copies of one base lollipop, each
-rotated by a slightly different angle about a common pivot. Colors
-identify clusters in the figures. The center and direction are pairs of exact rational
-strings, and the radius is an exact rational string. A value such as
+rotated by a slightly different angle about a common pivot. Colors identify
+clusters in the figures. The center and direction are pairs of exact
+rational strings, and the radius is an exact rational string. A value such as
 `"-31/4"` denotes a fraction. With center $c$, radius $r$, and direction
 $u$, draw the circle of radius $r$ about $c$ and the ray $c+tu$ for
 $t\ge r$. The ray begins at $c+ru$. [Geometric construction](../docs/GEOMETRIC_CONSTRUCTION.md)
+
+## Correctness in Lean
+
+`rational_generator_correct` proves termination and optimality for the
+generator's exact rational algorithm. `RationalRun.correct` states that
+every completed run with the prescribed cluster sizes yields a finite
+region count equal to the reported maximum. [Correctness theorems](../Lollipop/GeneratorExecution.lean)
+
+| Part of the algorithm | What Lean checks |
+| --- | --- |
+| Rational rotations and geometric tests | The rotations give the stated Euclidean copies. The radical sign, carrier membership, and strict crossing tests agree with their real interpretations. [Arithmetic](../Lollipop/GeneratorArithmetic.lean) |
+| Cached intersections | Each pair contributes all its intersection points once. Checking a candidate against the cache detects triple points. Appending the new pair records preserves the cache up to order. [Intersections](../Lollipop/GeneratorIntersections.lean) · [Cache](../Lollipop/GeneratorExecution.lean) |
+| Placement loop | Both guards hold for all sufficiently large denominators. The doubling and increment branches therefore reach an accepted copy. [Search](../Lollipop/GeneratorSearch.lean) · [Placement proof](../Lollipop/GeneratorCorrectness.lean) |
+
+The placement proof applies to any order of copies with the prescribed
+sizes, including the C++ generator's cluster-by-cluster order. The model
+uses mathematical integers and rationals. Running the C++ executable relies
+on the compiler and GMP for those operations and on the runtime for input,
+allocation, and output.
 
 ## Four lollipops
 
