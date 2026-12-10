@@ -48,13 +48,15 @@ def arcFamilyPath {n : ℕ} (A : Fin n → Lollipop) (p : ℂ)
     (hp : p ∉ complexArrangement A) (k : Fin n × Fin 3) :
     Path (arcFamilySource A p k) (arcFamilyTarget A p k) := by
   rcases k with ⟨i, j⟩
-  fin_cases j
+  refine Fin.cases ?_ (fun j => ?_) j
   · exact invertedSemicirclePath (A i) p
       (notMem_complexCarrier_of_notMem_arrangement A p hp i) 1 (by norm_num)
-  · exact invertedSemicirclePath (A i) p
-      (notMem_complexCarrier_of_notMem_arrangement A p hp i) (-1) (by norm_num)
-  · exact invertedRayPath (A i) p
-      (notMem_complexCarrier_of_notMem_arrangement A p hp i)
+  · refine Fin.cases ?_ (fun j => ?_) j
+    · exact invertedSemicirclePath (A i) p
+        (notMem_complexCarrier_of_notMem_arrangement A p hp i) (-1) (by norm_num)
+    · refine Fin.cases ?_ (fun j => Fin.elim0 j) j
+      exact invertedRayPath (A i) p
+        (notMem_complexCarrier_of_notMem_arrangement A p hp i)
 
 theorem arcFamilyPath_injective {n : ℕ} (A : Fin n → Lollipop) (p : ℂ)
     (hp : p ∉ complexArrangement A) (k : Fin n × Fin 3) :

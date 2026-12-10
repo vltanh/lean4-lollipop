@@ -45,12 +45,9 @@ noncomputable def cutFiberEquiv (v : C.Vertex) :
   · rintro ⟨⟨e, i⟩, hi⟩ ⟨⟨g, j⟩, hj⟩ h
     have heg : e = g := congrArg Subtype.val h
     subst g
-    apply Subtype.ext
-    apply Sigma.ext rfl
-    apply heq_of_eq
-    apply (C.parameter e).injective
-    apply F.injective e
-    exact hi.trans hj.symm
+    have hij : i = j := (C.parameter e).injective (F.injective e (hi.trans hj.symm))
+    subst j
+    rfl
   · rintro ⟨e, u, hu⟩
     obtain ⟨i, hi⟩ := C.parameter_of_vertex e u (hu.symm ▸ v.property)
     refine ⟨⟨⟨e, i⟩, ?_⟩, Subtype.ext rfl⟩

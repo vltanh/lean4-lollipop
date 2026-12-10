@@ -52,11 +52,13 @@ theorem semicircle_ranges_inter_subset (A : Lollipop) :
     rw [← hs, hs₀, semicirclePoint_zero]
   · have hs₁ : s = 1 := Subtype.ext h
     right
+    change z = radialPoint A (-A.radius)
     rw [← hs, hs₁, semicirclePoint_one]
 
 theorem semicircle_ranges_inter_finite (A : Lollipop) :
     (range (semicirclePoint A 1) ∩ range (semicirclePoint A (-1))).Finite :=
-  (Set.finite_pair (radialPoint A A.radius) (radialPoint A (-A.radius))).subset
+  ((Set.finite_singleton (radialPoint A (-A.radius))).insert
+    (radialPoint A A.radius)).subset
     (semicircle_ranges_inter_subset A)
 
 theorem semicircle_ranges_inter (A : Lollipop) :

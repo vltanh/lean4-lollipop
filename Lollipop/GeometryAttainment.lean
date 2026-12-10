@@ -40,11 +40,11 @@ theorem cluster_table_total {n : ℕ} (A : Fin n → Lollipop) (c : Fin n → Fi
     simp only [W, D, E, _root_.Lollipop.pairWeight, SimpleGraph.comap_adj]
   have hcount (i j : Fin n) (hij : i ≠ j) :
       ((carrier (A i) ∩ carrier (A j)).ncard : ℤ) = 4 + W i j := by
-    have heq := congrArg ENat.toNat (hc i j hij)
     have hnat : (carrier (A i) ∩ carrier (A j)).ncard =
         if c i = c j then 4
         else if (c i = 0 ∧ c j = 1) ∨ (c i = 1 ∧ c j = 0) then 5 else 7 := by
-      simpa [Set.ncard_def] using heq
+      rw [Set.ncard_def, hc i j hij]
+      split_ifs <;> norm_num
     rw [hweight, ← template_pair_count]
     exact_mod_cast hnat
   have hsum : (totalCrossings A : ℤ) =

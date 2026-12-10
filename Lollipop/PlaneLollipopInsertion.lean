@@ -48,7 +48,7 @@ theorem cycle_insertion_le_components (K : Set ℂ)
     intro z hz
     rw [← hinter]
     exact ⟨hz.1.2, hz.2.2⟩
-  have hPQfinite := (Set.finite_pair a b).subset hPQsub
+  have hPQfinite := ((Set.finite_singleton b).insert a).subset hPQsub
   have hlower := components_union_lower_bound P Q
     (hK.inter_right (isCompact_range α.continuous).isClosed)
     (hK.inter_right (isCompact_range β.continuous).isClosed) hPQfinite
@@ -80,7 +80,7 @@ theorem cycle_insertion_le_components (K : Set ℂ)
   · have hbQ : b ∈ Q := ⟨hb, 1, β.target⟩
     rw [Set.insert_eq_of_mem hbQ] at hsecond
     have hcard : (P ∩ Q).ncard ≤ 2 := by
-      exact (Set.ncard_le_ncard hPQsub (Set.finite_pair a b)).trans
+      exact (Set.ncard_le_ncard hPQsub ((Set.finite_singleton b).insert a)).trans
         (by simp [Path.source_ne_target_of_injective hα])
     change Nat.card (ConnectedComponents (↥((K ∪ range α)ᶜ))) ≤
       Nat.card (ConnectedComponents (↥(Kᶜ))) +

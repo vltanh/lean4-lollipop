@@ -65,7 +65,7 @@ natural `n`.
 
 ## Source scan and remaining gate
 
-A scan of the proof sources found no `sorry`, `admit`, custom `axiom`,
+A scan of the repository's proof sources found no `sorry`, `admit`, custom `axiom`,
 `native_decide`, `unsafe`, or `implemented_by` proof declarations. The four
 deliberate `sorry` placeholders occur only in the independent Challenge,
 which the Solution does not import. This textual scan is weaker than an

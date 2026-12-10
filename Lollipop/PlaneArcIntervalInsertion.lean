@@ -146,6 +146,7 @@ theorem arc_insertion_le_of_ordered_intervals (K : Set ℂ)
                   exact (not_le_of_gt hu₁) (hj.2.trans hbj)
                 · have hnext : i.succ ≤ j := by
                     have : i.castSucc.val < j.val := lt_of_not_ge hji
+                    simp only [Fin.val_castSucc] at this
                     change i.val + 1 ≤ j.val
                     omega
                   have haj : a i.succ ≤ a j := by
@@ -281,8 +282,14 @@ theorem arc_insertion_le_components_sub_one (K : Set ℂ)
   have hc : ∀ t : unitInterval, γ t ∈ K ↔ ∃ i, a i ≤ t ∧ t ≤ b i := by
     intro t
     change t ∈ γ ⁻¹' K ↔ _
-    rw [hcover]
-    simp only [Set.mem_iUnion, Set.mem_Icc]
+    have hmem := congrArg (fun S : Set unitInterval => t ∈ S) hcover
+    constructor
+    · intro ht
+      have hu := Eq.mp hmem ht
+      simpa only [Set.mem_iUnion, Set.mem_Icc] using hu
+    · intro ht
+      apply Eq.mpr hmem
+      simpa only [Set.mem_iUnion, Set.mem_Icc] using ht
   have hresult := arc_insertion_le_of_ordered_intervals K hK γ hγ
     (Nat.card (ConnectedComponents (↥(γ ⁻¹' K)))) a b hab hgap hc
   have hcard := Nat.card_congr e
