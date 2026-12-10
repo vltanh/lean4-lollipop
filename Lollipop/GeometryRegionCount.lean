@@ -3,6 +3,7 @@ module
 public import Lollipop.GeometryRegionVertices
 public import Lollipop.GeometryMultiplicity
 public import Lollipop.GeometryOutside
+public import Lollipop.GeometryCompactifiedSets
 
 @[expose] public section
 
@@ -177,10 +178,12 @@ theorem compactified_region_card {n : ℕ} (hn : 0 < n) (A : Fin n → Lollipop)
     (p : ℂ) (hp : p ∉ complexArrangement A) :
     Nat.card (ConnectedComponents (↥((compactifiedArcFamily A p hp).supportᶜ))) =
       Nat.card (Regions A) := by
-  rw [compactifiedArcFamily_support hn A p hp, complexArrangement,
-    inversion_regions_card (pointComplex.isClosedMap _ (isClosed_arrangement A)) p]
-  simpa only [complexArrangement, Regions] using
-    (Nat.card_congr (componentsEquiv (arrangementComplementComplex A))).symm
+  have hs : (compactifiedArcFamily A p hp).support =
+      compactifiedPointSet p (arrangement A) :=
+    compactifiedArcFamily_support_points hn A p hp
+  exact (Nat.card_congr (componentsEquiv (Homeomorph.setCongr
+    (congrArg (fun S : Set ℂ => Sᶜ) hs)))).trans
+      (compactified_arrangement_region_card A p)
 
 /-- The geometric upper counting inequality for every arrangement with
 finite pair intersections. Triple points and tangencies are allowed. -/
