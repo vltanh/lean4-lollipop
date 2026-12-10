@@ -36,8 +36,8 @@ placeholders. The axiom audit inspects the proof bodies in
 including private declarations. It permits `propext`,
 `Classical.choice`, and `Quot.sound`.
 
-The shared-definition check compares the statement vocabulary in Challenge
-and Solution. [Audit script](../scripts/Audit.lean) · [Definition sync](../scripts/sync_challenge_defs.py)
+The shared-definition check compares the Challenge's definition blocks with
+the Solution and the rational generator definitions. [Audit script](../scripts/Audit.lean) · [Definition sync](../scripts/sync_challenge_defs.py)
 
 Comparator checks the Solution declarations against the standalone
 Challenge statements, checks their permitted axioms, and replays their

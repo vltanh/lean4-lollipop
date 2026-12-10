@@ -1,5 +1,6 @@
 module
 
+public import Lollipop.GeneratorDefs
 public import Lollipop.GeometryClusterNeighborhood
 
 @[expose] public section
@@ -7,10 +8,6 @@ public import Lollipop.GeometryClusterNeighborhood
 namespace Lollipop.Generator
 
 open _root_.Lollipop.Geometry
-
-/-- The sign of an ordered scalar, represented by the integers used by GMP. -/
-def scalarSign {F : Type*} [LinearOrder F] [Zero F] (x : F) : ℤ :=
-  if 0 < x then 1 else if x < 0 then -1 else 0
 
 theorem scalarSign_pos {F : Type*} [LinearOrder F] [Zero F] {x : F} (h : 0 < x) :
     scalarSign x = 1 := by simp [scalarSign, h]
@@ -52,12 +49,6 @@ private theorem scalarSign_mul (a b : ℝ) :
   unfold scalarSign
   norm_cast
 
-/-- The exact signed comparison in the C++ radical predicate. -/
-def radicalSign (a b d : ℚ) : ℤ :=
-  if b = 0 ∨ d = 0 then scalarSign a
-  else if a = 0 ∨ scalarSign a = scalarSign b then scalarSign b
-  else scalarSign a * scalarSign (a ^ 2 - b ^ 2 * d)
-
 private theorem radicalSign_real (a b d : ℝ) (hd : 0 ≤ d) :
     (if b = 0 ∨ d = 0 then scalarSign a
       else if a = 0 ∨ scalarSign a = scalarSign b then scalarSign b
@@ -92,31 +83,9 @@ theorem radicalSign_eq_sign (a b d : ℚ) (hd : 0 ≤ d) :
   simp only [Rat.cast_eq_zero, scalarSign_ratCast, ← Rat.cast_pow, ← Rat.cast_mul, ← Rat.cast_sub] at h
   exact h
 
-abbrev RationalPoint := ℚ × ℚ
-
-def dot {F : Type*} [Mul F] [Add F] (p q : F × F) : F :=
-  p.1 * q.1 + p.2 * q.2
-
-def det {F : Type*} [Mul F] [Sub F] (p q : F × F) : F :=
-  p.1 * q.2 - p.2 * q.1
-
-/-- A point with both coordinates in the same quadratic extension. -/
-structure RadicalPoint where
-  offset : RationalPoint
-  multiplier : RationalPoint
-  radicand : ℚ
-
 noncomputable def RadicalPoint.realize (p : RadicalPoint) : Point :=
   ((p.offset.1 : ℝ) + (p.multiplier.1 : ℝ) * Real.sqrt (p.radicand : ℝ),
     (p.offset.2 : ℝ) + (p.multiplier.2 : ℝ) * Real.sqrt (p.radicand : ℝ))
-
-/-- The geometric fields of the rational C++ lollipop record. -/
-structure RationalLollipop where
-  center : RationalPoint
-  radius : ℚ
-  direction : RationalPoint
-  radius_pos : 0 < radius
-  direction_unit : direction.1 ^ 2 + direction.2 ^ 2 = 1
 
 noncomputable def RationalLollipop.realize (A : RationalLollipop) : Geometry.Lollipop where
   center := ((A.center.1 : ℝ), (A.center.2 : ℝ))
@@ -126,16 +95,6 @@ noncomputable def RationalLollipop.realize (A : RationalLollipop) : Geometry.Lol
   direction_unit := by
     dsimp
     exact_mod_cast A.direction_unit
-
-/-- The circle equation and the determinant and projection tests for the ray. -/
-def contains (A : RationalLollipop) (p : RadicalPoint) : Bool :=
-  let relative := (p.offset.1 - A.center.1, p.offset.2 - A.center.2)
-  let b := p.multiplier
-  let d := p.radicand
-  let constant := dot relative relative + dot b b * d - A.radius ^ 2
-  if radicalSign constant (2 * dot relative b) d = 0 then true
-  else decide (radicalSign (det relative A.direction) (det b A.direction) d = 0 ∧
-    0 ≤ radicalSign (dot relative A.direction - A.radius) (dot b A.direction) d)
 
 private theorem mem_stem_iff_det_dot (A : Geometry.Lollipop) (p : Point) :
     p ∈ stem A ↔
@@ -200,22 +159,6 @@ theorem contains_eq_true_iff (A : RationalLollipop) (p : RadicalPoint) (hd : 0 �
   rw [mem_stem_iff_det_dot]
   split_ifs <;> simp_all
 
-
-def squaredCenterDistance (A B : RationalLollipop) : ℚ :=
-  dot (B.center.1 - A.center.1, B.center.2 - A.center.2)
-    (B.center.1 - A.center.1, B.center.2 - A.center.2)
-
-def stemProjection (A B : RationalLollipop) : ℚ :=
-  dot (B.center.1 - A.center.1, B.center.2 - A.center.2) A.direction
-
-def stemDiscriminant (A B : RationalLollipop) : ℚ :=
-  stemProjection A B ^ 2 - squaredCenterDistance A B + B.radius ^ 2
-
-def stemDeterminant (A B : RationalLollipop) : ℚ := det A.direction B.direction
-
-def stemParameter (A B : RationalLollipop) : ℚ :=
-  det (B.center.1 - A.center.1, B.center.2 - A.center.2) B.direction / stemDeterminant A B
-
 @[simp] theorem cast_squaredCenterDistance (A B : RationalLollipop) :
     (squaredCenterDistance A B : ℝ) = sqDist A.realize.center B.realize.center := by
   dsimp [squaredCenterDistance, dot, sqDist, RationalLollipop.realize]
@@ -260,12 +203,6 @@ theorem stemParameter_swap_formula (A B : RationalLollipop) :
     ring
   simp only [stemParameter, hd, hn, neg_div_neg_eq]
 
-/-- The stem condition uses the vertex and discriminant of its intersection quadratic. -/
-def strictStemCircle (away : Bool) (A B : RationalLollipop) : Bool :=
-  let delta := stemProjection A B - A.radius
-  if away then decide (delta < 0 ∧ stemDiscriminant A B < delta ^ 2)
-  else decide (0 < delta ∧ 0 < stemDiscriminant A B ∧ stemDiscriminant A B < delta ^ 2)
-
 private theorem stem_discriminant_lt_anchor_iff (A B : RationalLollipop) :
     stemDiscriminant A B < (stemProjection A B - A.radius) ^ 2 ↔
       B.realize.radius ^ 2 < sqDist (radialPoint A.realize A.realize.radius) B.realize.center := by
@@ -303,14 +240,6 @@ theorem strictStemCircle_two_true_iff (A B : RationalLollipop) :
     _ ∧ (0 < (stemDiscriminant A B : ℝ)))
   norm_cast
   tauto
-
-/-- The strict cross-cluster guard evaluates the tests in rational arithmetic. -/
-def strictCrossPair (i j : Fin 4) (A B : RationalLollipop) : Bool :=
-  decide ((A.radius - B.radius) ^ 2 < squaredCenterDistance A B ∧
-    squaredCenterDistance A B < (A.radius + B.radius) ^ 2 ∧
-    stemDeterminant A B ≠ 0 ∧ A.radius < stemParameter A B ∧ B.radius < stemParameter B A) &&
-    strictStemCircle (decide (i = 1 ∧ j = 0)) A B &&
-    strictStemCircle (decide (j = 1 ∧ i = 0)) B A
 
 private theorem strictStemCrossing_iff_parameters (A B : Geometry.Lollipop) :
     StrictStemCrossing A B ↔

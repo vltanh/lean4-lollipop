@@ -1,20 +1,10 @@
 module
 
-public import Mathlib.Data.Nat.Init
+public import Lollipop.GeneratorDefs
 
 @[expose] public section
 
 namespace Lollipop.Generator
-
-/-- The denominator loop returns a denominator at which both guards hold.
-A failed crossing guard doubles the denominator. A failed clearance guard
-increments it after the crossing guard succeeds. -/
-inductive Search (cross clear : ℕ → Prop) : ℕ → ℕ → Prop
-  | found {k : ℕ} (hcross : cross k) (hclear : clear k) : Search cross clear k k
-  | double {k l : ℕ} (hcross : ¬cross k) (next : Search cross clear (2 * k) l) :
-      Search cross clear k l
-  | skip {k l : ℕ} (hcross : cross k) (hclear : ¬clear k)
-      (next : Search cross clear (k + 1) l) : Search cross clear k l
 
 theorem Search.result {cross clear : ℕ → Prop} {k l : ℕ} (h : Search cross clear k l) :
     k ≤ l ∧ cross l ∧ clear l := by

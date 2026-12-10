@@ -6,6 +6,7 @@ import all Lollipop.Definitions
 import all Lollipop.Extremal
 import all Lollipop.GeneratorArithmetic
 import all Lollipop.GeneratorCorrectness
+import all Lollipop.GeneratorDefs
 import all Lollipop.GeneratorExecution
 import all Lollipop.GeneratorIntersections
 import all Lollipop.GeneratorSearch

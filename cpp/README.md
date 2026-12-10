@@ -42,7 +42,8 @@ $t\ge r$. The ray begins at $c+ru$. [Geometric construction](../docs/GEOMETRIC_C
 `rational_generator_correct` proves termination and optimality for the
 generator's exact rational algorithm. `RationalRun.correct` states that
 every completed run with the prescribed cluster sizes yields a finite
-region count equal to the reported maximum. [Correctness theorems](../Lollipop/GeneratorExecution.lean)
+region count equal to the reported maximum. The Palomar statement uses the
+same rational execution model. [Correctness theorems](../Lollipop/GeneratorExecution.lean) · [Challenge](../Palomar/Challenge.lean)
 
 | Part of the algorithm | What Lean checks |
 | --- | --- |

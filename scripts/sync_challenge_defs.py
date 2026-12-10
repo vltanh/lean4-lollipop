@@ -1,19 +1,23 @@
 #!/usr/bin/env python3
-"""Copy the shared Solution definitions to the Challenge, or check the copy."""
+"""Copy the shared definitions to the Challenge, or check the copies."""
 
 import argparse
 from pathlib import Path
 
-PALOMAR = Path(__file__).resolve().parents[1] / "Palomar"
-BEGIN = "-- BEGIN SHARED DEFINITIONS\n"
-END = "-- END SHARED DEFINITIONS\n"
+ROOT = Path(__file__).resolve().parents[1]
+PALOMAR = ROOT / "Palomar"
+SOURCES = (
+    ("SHARED DEFINITIONS", PALOMAR / "Solution.lean"),
+    ("GENERATOR DEFINITIONS", ROOT / "Lollipop" / "GeneratorDefs.lean"),
+)
 
 
-def block(text: str, path: Path) -> tuple[int, int]:
-    start, end = text.find(BEGIN), text.find(END)
-    if start < 0 or end < start or text.count(BEGIN) != 1 or text.count(END) != 1:
-        raise SystemExit(f"{path.name} must contain one pair of shared definition markers")
-    return start, end + len(END)
+def block(text: str, path: Path, label: str) -> tuple[int, int]:
+    begin, finish = f"-- BEGIN {label}\n", f"-- END {label}\n"
+    start, end = text.find(begin), text.find(finish)
+    if start < 0 or end < start or text.count(begin) != 1 or text.count(finish) != 1:
+        raise SystemExit(f"{path.name} must contain one pair of {label.lower()} markers")
+    return start, end + len(finish)
 
 
 def main() -> None:
@@ -21,19 +25,21 @@ def main() -> None:
     parser.add_argument("--check", action="store_true", help="verify that the copy matches")
     args = parser.parse_args()
 
-    solution_path = PALOMAR / "Solution.lean"
     challenge_path = PALOMAR / "Challenge.lean"
-    solution = solution_path.read_text(encoding="utf-8")
     challenge = challenge_path.read_text(encoding="utf-8")
-    start, end = block(solution, solution_path)
-    shared = solution[start:end]
-    start, end = block(challenge, challenge_path)
-    if challenge[start:end] == shared:
-        print("Challenge definitions match the Solution.")
-    elif args.check:
-        raise SystemExit("Run python3 scripts/sync_challenge_defs.py to synchronize the Challenge")
+    updated = challenge
+    for label, source_path in SOURCES:
+        source = source_path.read_text(encoding="utf-8")
+        start, end = block(source, source_path, label)
+        shared = source[start:end]
+        start, end = block(updated, challenge_path, label)
+        if args.check and updated[start:end] != shared:
+            raise SystemExit(f"{label.title()} differ. Run python3 scripts/sync_challenge_defs.py")
+        updated = updated[:start] + shared + updated[end:]
+    if updated != challenge:
+        challenge_path.write_text(updated, encoding="utf-8")
     else:
-        challenge_path.write_text(challenge[:start] + shared + challenge[end:], encoding="utf-8")
+        print("Challenge definitions match their sources.")
 
 
 if __name__ == "__main__":

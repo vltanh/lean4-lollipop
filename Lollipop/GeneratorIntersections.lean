@@ -337,25 +337,6 @@ namespace Lollipop.Generator
 open _root_.Lollipop.Geometry
 open _root_.Lollipop.Geometry.Generator
 
-def rationalCircleProjection (A B : RationalLollipop) : ℚ :=
-  (squaredCenterDistance A B + A.radius ^ 2 - B.radius ^ 2) /
-    (2 * squaredCenterDistance A B)
-
-def circleFoot (A B : RationalLollipop) : RationalPoint :=
-  (rationalCircleProjection A B * (B.center.1 - A.center.1),
-    rationalCircleProjection A B * (B.center.2 - A.center.2))
-
-def rationalCircleRadicand (A B : RationalLollipop) : ℚ :=
-  (A.radius ^ 2 - dot (circleFoot A B) (circleFoot A B)) / squaredCenterDistance A B
-
-def circleRecord (A B : RationalLollipop) (sign : ℚ) : RadicalPoint :=
-  ⟨(A.center.1 + (circleFoot A B).1, A.center.2 + (circleFoot A B).2),
-    (sign * -(B.center.2 - A.center.2), sign * (B.center.1 - A.center.1)),
-    rationalCircleRadicand A B⟩
-
-def circleRecords (A B : RationalLollipop) : List RadicalPoint :=
-  [circleRecord A B 1, circleRecord A B (-1)]
-
 @[simp] theorem cast_rationalCircleProjection (A B : RationalLollipop) :
     (rationalCircleProjection A B : ℝ) = circleProjection A.realize B.realize := by
   simp [rationalCircleProjection, circleProjection, RationalLollipop.realize]
@@ -384,19 +365,6 @@ private theorem realize_circleRecord (A B : RationalLollipop) (sign : ℚ) :
 theorem realize_circleRecords (A B : RationalLollipop) :
     (circleRecords A B).map RadicalPoint.realize = circlePoints A.realize B.realize := by
   simp [circleRecords, circlePoints, realize_circleRecord]
-
-def stemCircleSigns (d : ℚ) : List ℚ :=
-  if d < 0 then [] else if d = 0 then [-1] else [-1, 1]
-
-def stemCircleRecord (A B : RationalLollipop) (sign : ℚ) : RadicalPoint :=
-  ⟨(A.center.1 + A.direction.1 * stemProjection A B,
-      A.center.2 + A.direction.2 * stemProjection A B),
-    (A.direction.1 * sign, A.direction.2 * sign), stemDiscriminant A B⟩
-
-def stemCircleRecords (A B : RationalLollipop) : List RadicalPoint :=
-  ((stemCircleSigns (stemDiscriminant A B)).filter fun sign =>
-      decide (0 ≤ radicalSign (stemProjection A B - A.radius) sign (stemDiscriminant A B))).map
-    (stemCircleRecord A B)
 
 private def interpretedParameter (A B : RationalLollipop) (sign : ℚ) : ℝ :=
   projectedCenter A.realize B.realize + (sign : ℝ) * Real.sqrt (rayDiscriminant A.realize B.realize)
@@ -446,14 +414,6 @@ theorem realize_stemCircleRecords (A B : RationalLollipop) :
   rw [stemCircleRecords, stemCirclePoints, List.map_map, hmap, hguard, ← List.map_map,
     ← List.filter_map, map_stemCircleSigns]
 
-def stemRecord (A B : RationalLollipop) : RadicalPoint :=
-  ⟨(A.center.1 + A.direction.1 * stemParameter A B,
-      A.center.2 + A.direction.2 * stemParameter A B), (0, 0), 0⟩
-
-def stemRecords (A B : RationalLollipop) : List RadicalPoint :=
-  if A.radius ≤ stemParameter A B ∧ B.radius ≤ stemParameter B A
-  then [stemRecord A B] else []
-
 theorem realize_stemRecords (A B : RationalLollipop) :
     (stemRecords A B).map RadicalPoint.realize = stemPoints A.realize B.realize := by
   have h : A.realize.radius ≤ stemRayParameter A.realize B.realize ∧
@@ -467,10 +427,6 @@ theorem realize_stemRecords (A B : RationalLollipop) :
   split_ifs
   · simp [stemRecord, RadicalPoint.realize, radialPoint, RationalLollipop.realize, mul_comm]
   · rfl
-
-/-- The rational records appended by the pair intersection routine. -/
-def pairRecords (A B : RationalLollipop) : List RadicalPoint :=
-  circleRecords A B ++ stemCircleRecords A B ++ stemCircleRecords B A ++ stemRecords A B
 
 /-- Interpreting the exact records gives the verified point list in the same order. -/
 theorem realize_pairRecords (A B : RationalLollipop) :

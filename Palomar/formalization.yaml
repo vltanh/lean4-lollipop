@@ -9,7 +9,8 @@ project:
     congruent to 1, 2, 8, 14, or 15 modulo 16. The bound holds for arbitrary
     positive radii, centers, and unit directions, and is attained at every
     size. A two-graph inequality for a K4-free graph and a K5-free graph
-    gives the upper bound. A four-cluster arrangement realizes it.
+    gives the upper bound. The exact rational placement algorithm terminates
+    and returns an attaining four-cluster arrangement.
   authors: [The-Anh Vu-Le]
   responsible_maintainers: [The-Anh Vu-Le]
   license: Apache-2.0
@@ -26,6 +27,11 @@ sources:
     note: >-
       The manuscript gives the unrestricted two-graph inequality, the integer
       maximum, the region count with overlaps, and geometric attainment.
+  - title: C++ lollipop arrangement generator
+    type: software
+    location: cpp/optimal_configuration.cpp
+    relationship: background
+    note: The generator implements the rational rotation, intersection, and placement algorithms.
   - title: A Two-Graph Refinement of Paulsen's Lollipop Bounds
     authors: [Siddhartha Mahajan, Paras Chopra]
     id: https://arxiv.org/abs/2606.06064v1
@@ -66,6 +72,8 @@ status:
     The unrestricted Euclidean maximum includes finiteness, an upper bound
     for all arrangements, and geometric attainment. Supporting declarations
     give the two-graph inequality and the exact integer and graph maxima.
+    The rational generator theorem covers termination, attainment, and the
+    reported region count in the exact arithmetic model of the placement loop.
   axioms: [propext, Classical.choice, Quot.sound]
 
 review:
@@ -95,6 +103,11 @@ alignment:
       module: Palomar.Solution
       status: proved
       note: Exact quartet maximum with attaining multiplicities.
+    - source: cpp/README.md, Correctness in Lean
+      lean: LollipopChallenge.rationalGenerator_correct
+      module: Palomar.Solution
+      status: proved
+      note: For the prescribed cluster sizes, the loop terminates and every completed run attains and reports the Euclidean maximum with no triple carrier points.
 
 related_formalizations:
   - id: https://github.com/TauCetiProject/TauCeti/tree/d91980bdc255e6e50506be147ad9bcb88eb9fcc0

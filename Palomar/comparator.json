@@ -5,7 +5,8 @@
     "LollipopChallenge.twoGraph_bound",
     "LollipopChallenge.graphBound_isGreatest",
     "LollipopChallenge.graphBound_isGreatest_graphs",
-    "LollipopChallenge.regionFormula_isEuclideanMaximum"
+    "LollipopChallenge.regionFormula_isEuclideanMaximum",
+    "LollipopChallenge.rationalGenerator_correct"
   ],
   "permitted_axioms": [
     "propext",

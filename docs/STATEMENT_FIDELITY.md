@@ -45,17 +45,34 @@ upper-bound clause vacuous.
 | `LollipopChallenge.graphBound_isGreatest` | Exact four-cluster integer optimization, with nonnegative attaining multiplicities for every `n` | `Lollipop.graphBound_isGreatest` |
 | `LollipopChallenge.graphBound_isGreatest_graphs` | Exact graph maximum, with attaining graph pairs on every `Fin n` | `Lollipop.graphBound_isGreatest_graphs` |
 | `LollipopChallenge.regionFormula_isEuclideanMaximum` | The unrestricted actual Euclidean region maximum, with finiteness and geometric attainment | `Lollipop.Geometry.hasRegionMaximum` |
+| `LollipopChallenge.rationalGenerator_correct` | Termination of the exact rational placement loop and optimality of every completed run with its prescribed sizes | `Lollipop.Generator.rational_generator_correct`, `Lollipop.Generator.RationalRun.correct` |
 
 The graph statements use ordinary Mathlib simple graphs and actual edge
 counts. They assume no geometric realizability condition and impose no size
 cutoff. The integer statement ranges over every nonnegative quartet whose
 sum is `n`.
 
-The Challenge imports Mathlib only. Its geometric and combinatorial
-definitions are repeated in the Solution's shared definition block, and
-the Solution imports the proof library without importing the Challenge.
-The coordinate conversions in the geometric entry point preserve each
-carrier and arrangement by the definitions themselves. The Challenge provides the standalone statements of record.
+The Challenge imports Mathlib only. Its Euclidean and graph definitions
+come from the Solution's shared definition block. The generator definitions
+come from `Lollipop/GeneratorDefs.lean`, which the Solution imports through
+the proof library. Casting the rational coordinates to real coordinates
+preserves each carrier in the geometric proof.
+
+## The rational generator
+
+The residue table gives the prescribed sizes for each input. The theorem
+asserts that these sizes sum to the input size, expressed by a bijection
+between the input indices and the cluster positions. For every order of
+those positions, the denominator search has a completed run. Every
+completed run has finitely many regions, has no point on three distinct
+carriers, and reports the exact region maximum as a signed integer.
+
+`RationalRun` describes the branch tests and denominator updates in
+rational arithmetic. It indexes copies in reverse placement order.
+`pairCache_push` shows that its intersection cache agrees up to permutation
+with the incremental cache used by the C++ loop. The C++ implementation
+uses GMP for its arithmetic and its runtime for parsing, allocation, and
+serialization. [Generator guide](../cpp/README.md#correctness-in-lean)
 
 ## How the geometric premises are discharged
 

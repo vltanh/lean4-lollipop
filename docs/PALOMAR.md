@@ -13,6 +13,11 @@ carriers, with geometric attainment for every natural family size. The
 graph and integer results give the upper bound and the attaining cluster
 sizes. [Statement alignment](STATEMENT_FIDELITY.md) · [Manuscript](paper/main.pdf)
 
+`LollipopChallenge.rationalGenerator_correct` states termination and
+correctness of the generator's exact rational placement loop. Its
+completed runs attain the same region maximum with no triple carrier
+points. [C++ generator guide](../cpp/README.md#correctness-in-lean)
+
 From the repository root, run the build and local verification in the
 [verification guide](verification.md). The pinned toolchain's built-in
 Comparator uses `bubblewrap` on Linux.

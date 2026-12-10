@@ -61,6 +61,7 @@ below are in `LollipopChallenge`.
 | `twoGraph_bound` | For a $K_4$-free graph $D$ and a $K_5$-free graph $E$ on the same vertex set, the sum of their edge counts and their common edge count is at most $\lfloor 33n^2/32\rfloor-\varepsilon(n)$. |
 | `graphBound_isGreatest_graphs` | That graph bound is the greatest score over actual pairs of graphs on `Fin n`. |
 | `graphBound_isGreatest` | The same value is the greatest score over nonnegative integer cluster sizes of sum $n$. |
+| `rationalGenerator_correct` | For the prescribed cluster sizes the rational placement loop terminates, and each completed run attains and reports the region maximum with no triple carrier points. |
 
 ## Proof outline
 

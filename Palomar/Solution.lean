@@ -2,6 +2,7 @@ module
 
 public import Lollipop.GraphAttainment
 public import Lollipop.GeometrySolution
+public import Lollipop.GeneratorExecution
 
 /-!
 # Proof entry points for the full lollipop Challenge
@@ -68,6 +69,41 @@ def HasEuclideanRegionMaximum (n k : ℕ) : Prop :=
   ∃ A : Fin n → EuclideanLollipop,
     Finite (EuclideanRegions A) ∧ Nat.card (EuclideanRegions A) = k
 
+/-- The cluster sizes selected by the residue table in the generator. -/
+def generatorSizes (n : ℕ) : Fin 4 → ℕ :=
+  let p : ℕ × ℕ × ℕ × ℕ :=
+    match n % 16 with
+    | 0 => (0, 0, 0, 0)
+    | 1 => (1, 0, 0, 0)
+    | 2 => (1, 0, 1, 0)
+    | 3 => (1, 0, 1, 1)
+    | 4 => (1, 1, 1, 1)
+    | 5 => (1, 1, 2, 1)
+    | 6 => (1, 1, 2, 2)
+    | 7 => (2, 1, 2, 2)
+    | 8 => (2, 1, 3, 2)
+    | 9 => (2, 1, 3, 3)
+    | 10 => (2, 2, 3, 3)
+    | 11 => (2, 2, 4, 3)
+    | 12 => (2, 2, 4, 4)
+    | 13 => (3, 2, 4, 4)
+    | 14 => (3, 3, 4, 4)
+    | _ => (3, 3, 5, 4)
+  let q := n / 16
+  ![3 * q + p.1, 3 * q + p.2.1, 5 * q + p.2.2.1, 5 * q + p.2.2.2]
+
+/-- Interpret the generator's rational coordinates in the real plane. -/
+noncomputable def generatorArrangement {n : ℕ} (c : Fin n → Fin 4) (d : Fin n → ℕ) :
+    Fin n → EuclideanLollipop := fun j =>
+  let A := Lollipop.Generator.rationalFamily c d j
+  { center := (A.center.1, A.center.2)
+    radius := A.radius
+    direction := (A.direction.1, A.direction.2)
+    radius_pos := by exact_mod_cast A.radius_pos
+    direction_unit := by
+      dsimp
+      exact_mod_cast A.direction_unit }
+
 -- END SHARED DEFINITIONS
 
 /-- The unrestricted graph bound, supplied by the integer-transfer proof. -/
@@ -111,5 +147,46 @@ theorem regionFormula_isEuclideanMaximum (n : ℕ) :
     exact hmax.1 (fun i => toGeometry (A i))
   · obtain ⟨A, hfinite, hcard⟩ := hmax.2
     exact ⟨fun i => fromGeometry (A i), hfinite, hcard⟩
+
+/-- The rational placement loop terminates for any order of the prescribed
+cluster labels. Every completed execution avoids triple carrier points and
+reports the exact maximum for its arrangement. -/
+theorem rationalGenerator_correct (n : ℕ) :
+    let V := Σ i : Fin 4, Fin (generatorSizes n i)
+    Nonempty (Fin n ≃ V) ∧
+      ∀ e : Fin n ≃ V,
+        let c : Fin n → Fin 4 := fun j => (e j).1
+        (∃ (d : Fin n → ℕ) (next : ℕ), Lollipop.Generator.RationalRun c d next) ∧
+        ∀ d next, Lollipop.Generator.RationalRun c d next →
+          let A := generatorArrangement c d
+          Finite (EuclideanRegions A) ∧ Nat.card (EuclideanRegions A) = regionFormula n ∧
+            (Lollipop.Generator.reportedRegions c d : ℤ) =
+              97 * (n : ℤ) ^ 2 / 32 - n + 1 - correction n ∧
+            (∀ i j k, i ≠ j → i ≠ k → j ≠ k → ∀ p : ℝ × ℝ,
+              p ∈ euclideanCarrier (A i) → p ∈ euclideanCarrier (A j) →
+                p ∈ euclideanCarrier (A k) → False) := by
+  constructor
+  · obtain ⟨e, _, _, _, _⟩ := Lollipop.Generator.generator_correct n
+    exact ⟨e⟩
+  · intro e
+    constructor
+    · obtain ⟨d, next, r, _, _, _⟩ := Lollipop.Generator.rational_generator_correct n e
+      exact ⟨d, next, r⟩
+    · intro d next r
+      obtain ⟨hf, hregions, hreported⟩ := r.correct e
+      refine ⟨hf, hregions, ?_, ?_⟩
+      · exact (congrArg (fun k : ℕ => (k : ℤ)) hreported).trans
+          (Lollipop.Generator.regionFormula_integer n)
+      · let c : Fin n → Fin 4 := fun j => (e j).1
+        have h := r.toRun.prefix
+        have carrier_eq (i : Fin n) : euclideanCarrier (generatorArrangement c d i) =
+            Lollipop.Geometry.carrier (Lollipop.Generator.family c d i) := by
+          change Lollipop.Geometry.carrier (Lollipop.Generator.rationalFamily c d i).realize = _
+          rw [Lollipop.Generator.rationalFamily,
+            Lollipop.Generator.realize_rationalCopy (c i) (h.denominator_ge i)]
+          rfl
+        intro i j k hij hik hjk p hi hj hk
+        exact h.noTriple i j k hij hik hjk p
+          (carrier_eq i ▸ hi) (carrier_eq j ▸ hj) (carrier_eq k ▸ hk)
 
 end LollipopChallenge

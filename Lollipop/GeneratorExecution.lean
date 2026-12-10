@@ -8,29 +8,6 @@ namespace Lollipop.Generator
 
 open _root_.Lollipop.Geometry
 
-/-- The seed data used by the C++ generator, in rational arithmetic. -/
-def rationalBase : Fin 4 → RationalLollipop :=
-  ![{ center := (-109 / 10, 11 / 25)
-      radius := 10
-      direction := (1, 0)
-      radius_pos := by norm_num
-      direction_unit := by norm_num },
-    { center := (0, 0)
-      radius := 1
-      direction := (12 / 13, 5 / 13)
-      radius_pos := by norm_num
-      direction_unit := by norm_num },
-    { center := (141 / 20, -31 / 4)
-      radius := 10
-      direction := (-3 / 5, 4 / 5)
-      radius_pos := by norm_num
-      direction_unit := by norm_num },
-    { center := (7, 423 / 50)
-      radius := 10
-      direction := (-3 / 5, -4 / 5)
-      radius_pos := by norm_num
-      direction_unit := by norm_num }]
-
 private theorem lollipop_eq_of_data {A B : Geometry.Lollipop}
     (hcenter : A.center = B.center) (hradius : A.radius = B.radius)
     (hdirection : A.direction = B.direction) : A = B := by
@@ -43,35 +20,6 @@ private theorem lollipop_eq_of_data {A B : Geometry.Lollipop}
   apply lollipop_eq_of_data
   all_goals
     fin_cases i <;> norm_num [rationalBase, baseLollipop, RationalLollipop.realize]
-
-def rationalRotate (u : RationalPoint) (t : ℚ) : RationalPoint :=
-  let cosine := (1 - t ^ 2) / (1 + t ^ 2)
-  let sine := 2 * t / (1 + t ^ 2)
-  (u.1 * cosine - u.2 * sine, u.2 * cosine + u.1 * sine)
-
-theorem rationalRotate_unit (u : RationalPoint) (hu : u.1 ^ 2 + u.2 ^ 2 = 1)
-    (t : ℚ) : (rationalRotate u t).1 ^ 2 + (rationalRotate u t).2 ^ 2 = 1 := by
-  let cosine := (1 - t ^ 2) / (1 + t ^ 2)
-  let sine := 2 * t / (1 + t ^ 2)
-  have hnorm : cosine ^ 2 + sine ^ 2 = 1 := by
-    dsimp [cosine, sine]
-    field_simp
-    ring
-  change (u.1 * cosine - u.2 * sine) ^ 2 + (u.2 * cosine + u.1 * sine) ^ 2 = 1
-  calc
-    _ = (u.1 ^ 2 + u.2 ^ 2) * (cosine ^ 2 + sine ^ 2) := by ring
-    _ = 1 := by rw [hu, hnorm, one_mul]
-
-/-- The executable copy at half-angle tangent `1 / k`. -/
-def rationalCopy (i : Fin 4) (k : ℕ) : RationalLollipop :=
-  let A := rationalBase i
-  let v := rationalRotate A.direction (1 / (k : ℚ))
-  { center := (A.center.1 + (A.direction.1 - v.1) * (A.radius / 2),
-      A.center.2 + (A.direction.2 - v.2) * (A.radius / 2))
-    radius := A.radius
-    direction := v
-    radius_pos := A.radius_pos
-    direction_unit := rationalRotate_unit _ A.direction_unit _ }
 
 private theorem rationalCopy_realize_direction (i : Fin 4) (k : ℕ) :
     (rationalCopy i k).realize.direction =
@@ -107,16 +55,6 @@ theorem realize_rationalCopy (i : Fin 4) {k : ℕ} (hk : 16 ≤ k) :
 open Finset
 open scoped Classical
 
-def rationalFamily {n : ℕ} (c : Fin n → Fin 4) (d : Fin n → ℕ) :
-    Fin n → RationalLollipop := fun j => rationalCopy (c j) (d j)
-
-def rationalCompatible {n : ℕ} (c : Fin n → Fin 4) (d : Fin n → ℕ) (i : Fin 4)
-    (k : ℕ) : Bool :=
-  (List.finRange 4).all (fun j => decide (i = j) || strictCrossPair i j
-    (rationalCopy i k) (rationalBase j)) &&
-  (List.finRange n).all (fun j => decide (i = c j) || strictCrossPair i (c j)
-    (rationalCopy i k) (rationalFamily c d j))
-
 theorem rationalCompatible_iff {n : ℕ} {c : Fin n → Fin 4} {d : Fin n → ℕ}
     {i : Fin 4} {k : ℕ} (hk : 16 ≤ k) (hd : ∀ j, 16 ≤ d j) :
     rationalCompatible c d i k = true ↔ compatible c d i k := by
@@ -127,11 +65,6 @@ theorem rationalCompatible_iff {n : ℕ} {c : Fin n → Fin 4} {d : Fin n → �
   have guard (p q : Prop) : p ∨ q ↔ (¬ p → q) := by tauto
   simp only [guard]
 
-/-- The pair records stored after accepting a prefix, enumerated by unordered carrier pair. -/
-def pairCache {n : ℕ} (A : Fin n → RationalLollipop) : List RadicalPoint :=
-  (List.finRange n).flatMap fun i =>
-    (List.finRange n).flatMap fun j => if i < j then pairRecords (A i) (A j) else []
-
 /-- Appending the new pair records to the old cache gives the same records up to order. -/
 theorem pairCache_push {n : ℕ} (A : Fin n → RationalLollipop) (X : RationalLollipop) :
     (pairCache A ++ (List.finRange n).flatMap (fun j => pairRecords X (A j))).Perm
@@ -141,9 +74,6 @@ theorem pairCache_push {n : ℕ} (A : Fin n → RationalLollipop) (X : RationalL
     simp [pairCache, List.finRange_succ, List.flatMap_map]
   rw [hcache]
   exact List.perm_append_comm
-
-def rationalClears {n : ℕ} (c : Fin n → Fin 4) (d : Fin n → ℕ) (i : Fin 4) (k : ℕ) : Bool :=
-  !(pairCache (rationalFamily c d)).any (contains (rationalCopy i k))
 
 theorem Prefix.pair_regular {n : ℕ} {c : Fin n → Fin 4} {d : Fin n → ℕ} {next : ℕ}
     (h : Prefix c d next) (i j : Fin n) (hij : i ≠ j) :
@@ -244,15 +174,6 @@ theorem Prefix.guard_equivalence {n : ℕ} {c : Fin n → Fin 4} {d : Fin n → 
   ⟨(rationalCompatible_iff (h.next_ge.trans hk) h.denominator_ge).symm,
     (h.rationalClears_iff (h.next_ge.trans hk)).symm⟩
 
-/-- Executions of the placement loop using the rational branch tests and intersection records. -/
-inductive RationalRun : {n : ℕ} → (Fin n → Fin 4) → (Fin n → ℕ) → ℕ → Prop
-  | empty (c : Fin 0 → Fin 4) (d : Fin 0 → ℕ) : RationalRun c d 16
-  | push {n : ℕ} {c : Fin n → Fin 4} {d : Fin n → ℕ} {next k : ℕ} {i : Fin 4}
-      (earlier : RationalRun c d next)
-      (chosen : Search (fun k => rationalCompatible c d i k = true)
-        (fun k => rationalClears c d i k = true) next k) :
-      RationalRun (Fin.cons i c) (Fin.cons k d) (k + 1)
-
 theorem RationalRun.toRun {n : ℕ} {c : Fin n → Fin 4} {d : Fin n → ℕ} {next : ℕ}
     (r : RationalRun c d next) : Run c d next := by
   induction r with
@@ -270,9 +191,6 @@ theorem Run.toRationalRun {n : ℕ} {c : Fin n → Fin 4} {d : Fin n → ℕ} {n
   | empty c d => exact .empty c d
   | @push _ _ _ _ _ i earlier chosen ih =>
     exact .push ih (chosen.transport (earlier.prefix.guard_equivalence i))
-
-def reportedRegions {n : ℕ} (c : Fin n → Fin 4) (d : Fin n → ℕ) : ℕ :=
-  n + 1 + (pairCache (rationalFamily c d)).length
 
 /-- The signed-integer formula used in the program agrees with the natural-number formula. -/
 theorem regionFormula_integer (n : ℕ) :
