@@ -54,7 +54,7 @@ theorem cycle_insertion_le_components (K : Set ℂ)
     (hK.inter_right (isCompact_range β.continuous).isClosed) hPQfinite
   rw [hPQ] at hlower
   have hoverlap : (K ∪ range α) ∩ range β = insert b Q := by
-    rw [union_inter_distrib, hinter]
+    rw [union_inter_distrib_right, hinter]
     change Q ∪ {a, b} = insert b Q
     ext z
     constructor
@@ -75,7 +75,8 @@ theorem cycle_insertion_le_components (K : Set ℂ)
   obtain ⟨hsecondFinite, hsecond⟩ := arc_insertion_le_components_sub_one
     (K ∪ range α) (hK.union (isCompact_range α.continuous)) β hβ
   rw [hoverlap, union_assoc] at hsecond
-  refine ⟨by simpa only [union_assoc] using hsecondFinite, ?_⟩
+  rw [union_assoc] at hsecondFinite
+  refine ⟨hsecondFinite, ?_⟩
   by_cases hb : b ∈ K
   · have hbQ : b ∈ Q := ⟨hb, 1, β.target⟩
     rw [Set.insert_eq_of_mem hbQ] at hsecond
@@ -142,7 +143,7 @@ theorem lollipop_insertion_le_components (K : Set ℂ)
     (hK.inter_right hL.isClosed) ((Set.finite_singleton a).subset hPQsub)
   rw [hPQ] at hlower
   have hoverlap : (K ∪ range δ) ∩ L = insert a Q := by
-    rw [union_inter_distrib, htail]
+    rw [union_inter_distrib_right, htail]
     change Q ∪ {a} = insert a Q
     ext z
     simp only [mem_union, mem_singleton_iff, mem_insert_iff]
@@ -177,7 +178,8 @@ theorem lollipop_insertion_le_components (K : Set ℂ)
     Nat.card (ConnectedComponents (↥((K ∪ range δ)ᶜ))) +
       Nat.card (ConnectedComponents (↥((K ∪ range δ) ∩ L))) at hsecond
   rw [hoverlap, union_assoc] at hsecond
-  refine ⟨by simpa only [union_assoc, L] using hsecondFinite, ?_⟩
+  rw [union_assoc] at hsecondFinite
+  refine ⟨hsecondFinite, ?_⟩
   change Nat.card (ConnectedComponents (↥((K ∪ (range δ ∪ L))ᶜ))) ≤
     Nat.card (ConnectedComponents (↥(Kᶜ))) +
       Nat.card (ConnectedComponents (↥(K ∩ (range δ ∪ L))))

@@ -55,11 +55,15 @@ theorem arcFamilyPath_circle_ray_finite {n : ℕ} (A : Fin n → Lollipop) (p : 
     (range (arcFamilyPath A p hp (i, j)) ∩
       range (arcFamilyPath A p hp (i, 2))).Finite := by
   fin_cases j
-  · rw [arcFamilyPath_range_zero, arcFamilyPath_range_two]
+  · change (range (arcFamilyPath A p hp (i, 0)) ∩
+      range (arcFamilyPath A p hp (i, 2))).Finite
+    rw [arcFamilyPath_range_zero A p hp i, arcFamilyPath_range_two A p hp i]
     exact (finite_insert_image_inter (invertPoint p) (invertPoint_injective p) 0
       (finite_semicircle_stem_inter (A i) 1 (by norm_num))).subset
       (fun z hz => ⟨Or.inr hz.1, hz.2⟩)
-  · rw [arcFamilyPath_range_one, arcFamilyPath_range_two]
+  · change (range (arcFamilyPath A p hp (i, 1)) ∩
+      range (arcFamilyPath A p hp (i, 2))).Finite
+    rw [arcFamilyPath_range_one A p hp i, arcFamilyPath_range_two A p hp i]
     exact (finite_insert_image_inter (invertPoint p) (invertPoint_injective p) 0
       (finite_semicircle_stem_inter (A i) (-1) (by norm_num))).subset
       (fun z hz => ⟨Or.inr hz.1, hz.2⟩)
@@ -80,12 +84,16 @@ theorem compactifiedArcFamily_finite_intersections {n : ℕ}
       range (arcFamilyPath A p hp (i, b))).Finite
     fin_cases a <;> fin_cases b
     · exact (hne rfl).elim
-    · rw [arcFamilyPath_range_zero, arcFamilyPath_range_one,
+    · change (range (arcFamilyPath A p hp (i, 0)) ∩
+        range (arcFamilyPath A p hp (i, 1))).Finite
+      rw [arcFamilyPath_range_zero A p hp i, arcFamilyPath_range_one A p hp i,
         ← Set.image_inter (invertPoint_injective p)]
       exact (semicircle_ranges_inter_finite (A i)).image _
     · exact arcFamilyPath_circle_ray_finite A p hp i 0 (by decide)
     · rw [Set.inter_comm]
-      rw [arcFamilyPath_range_zero, arcFamilyPath_range_one,
+      change (range (arcFamilyPath A p hp (i, 0)) ∩
+        range (arcFamilyPath A p hp (i, 1))).Finite
+      rw [arcFamilyPath_range_zero A p hp i, arcFamilyPath_range_one A p hp i,
         ← Set.image_inter (invertPoint_injective p)]
       exact (semicircle_ranges_inter_finite (A i)).image _
     · exact (hne rfl).elim

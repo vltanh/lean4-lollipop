@@ -26,7 +26,8 @@ def compactifiedPointSet (p : ℂ) (S : Set Point) : Set ℂ :=
 
 theorem compactifiedPointSet_eq_invertedSet (p : ℂ) (S : Set Point) :
     compactifiedPointSet p S = invertedSet p (pointComplex '' S) := by
-  simp only [compactifiedPointSet, invertedSet, image_image, invertPoint]
+  simp only [compactifiedPointSet, invertedSet, image_image]
+  rfl
 
 theorem compactifiedPointSet_union (p : ℂ) (S T : Set Point) :
     compactifiedPointSet p (S ∪ T) = compactifiedPointSet p S ∪ compactifiedPointSet p T := by
@@ -84,7 +85,8 @@ theorem isCompact_compactified_arrangement {n : ℕ} (A : Fin n → Lollipop)
     (p : ℂ) (hp : p ∉ complexArrangement A) :
     IsCompact (compactifiedPointSet p (arrangement A)) := by
   by_cases hn : 0 < n
-  · rw [← compactifiedArcFamily_support_points hn A p hp]
+  · change IsCompact (insert 0 (invertPoint p '' arrangement A))
+    rw [← compactifiedArcFamily_support_points hn A p hp]
     exact isCompact_iUnion fun k => isCompact_range ((compactifiedArcFamily A p hp).arc k).continuous
   · have hn0 : n = 0 := Nat.eq_zero_of_not_pos hn
     subst n
@@ -96,7 +98,8 @@ theorem isCompact_compactified_carrier (A : Lollipop) (p : ℂ)
     (hp : p ∉ complexCarrier A) : IsCompact (compactifiedPointSet p (carrier A)) := by
   let B : Fin 1 → Lollipop := fun _ => A
   have hB : arrangement B = carrier A := by ext q; simp [arrangement, B]
-  have hpB : p ∉ complexArrangement B := by simpa only [complexArrangement, hB] using hp
+  have hpB : p ∉ complexArrangement B := by
+    simpa only [complexArrangement, hB, complexCarrier] using hp
   simpa only [hB] using isCompact_compactified_arrangement B p hpB
 
 theorem isConnected_compactified_carrier (A : Lollipop) (p : ℂ)

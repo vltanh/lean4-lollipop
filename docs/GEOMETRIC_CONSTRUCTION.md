@@ -4,11 +4,12 @@ The lower bound uses explicit Euclidean lollipops and a finite avoidance
 argument. No realizability assumption is part of the final attainment
 theorem.
 
-Verification checkpoint: CI16 checked `GeometryLowerBounds.lean`,
-`GeometryCrossingAdditivity.lean`, `GeometryParameterTopology.lean`, and
-`GeometryCloning.lean`. The assembled attainment theorem and the general
-arc insertion theorem are written and awaiting their remaining compilation
-checks. This checkpoint should be updated when those checks finish.
+Verification checkpoint: CI20 checked the assembled
+`GeometryAttainment.lean` and `PlaneArcIntervalInsertion.lean`, including
+their construction and arc insertion dependencies. The complete geometric
+region theorem and four-statement Comparator export still await the
+remaining integration checks. This checkpoint should be updated when those
+checks finish.
 
 For a lollipop with center `c`, positive radius `r`, and unit vector `u`,
 the circle is `|p-c|² = r²`, and the stem is `c + t u` for `t ≥ r`.

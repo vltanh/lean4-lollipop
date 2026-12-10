@@ -131,9 +131,11 @@ theorem zero_notMem_semicircle_arc {n : ℕ} (A : Fin n → Lollipop)
     have hqp : pointComplex q = p := sub_eq_zero.mp (inv_eq_zero.mp hq)
     exact hp' ⟨q, Or.inl (ht ▸ semicirclePoint_mem_circle (A i) hsign t), hqp⟩
   fin_cases j
-  · rw [arcFamilyPath_range_zero]
+  · change (0 : ℂ) ∉ range (arcFamilyPath A p hp (i, 0))
+    rw [arcFamilyPath_range_zero A p hp i]
     exact hzero 1 (by norm_num)
-  · rw [arcFamilyPath_range_one]
+  · change (0 : ℂ) ∉ range (arcFamilyPath A p hp (i, 1))
+    rw [arcFamilyPath_range_one A p hp i]
     exact hzero (-1) (by norm_num)
   · exact (hj rfl).elim
 
