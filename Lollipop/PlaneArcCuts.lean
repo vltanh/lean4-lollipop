@@ -1,6 +1,7 @@
 module
 
 public import Lollipop.PlaneArcSubdivision
+public import Lollipop.PlaneArcFamily
 
 @[expose] public section
 
@@ -19,17 +20,9 @@ namespace Lollipop.PlaneTopology
 open Set Function
 open scoped BigOperators Classical unitInterval
 
-structure ArcFamily (E : Type*) where
-  source : E → ℂ
-  target : E → ℂ
-  arc : ∀ e, Path (source e) (target e)
-  injective : ∀ e, Injective (arc e)
-
 namespace ArcFamily
 
 variable {E : Type*} (F : ArcFamily E)
-
-def support : Set ℂ := ⋃ e, range (F.arc e)
 
 /-- Finite, strictly ordered cut parameters. `crossings` concerns equality
 of actual points on distinct original arcs, including endpoint intersections. -/

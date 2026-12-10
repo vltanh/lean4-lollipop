@@ -73,7 +73,11 @@ theorem exists_crosscut_of_interior_disjoint (K : Set ℂ) (hK : IsClosed K)
     ∃ C : ConnectedComponents (↥(Kᶜ)), Path.IsCrosscut γ C.carrierIn := by
   let t₀ : unitInterval := ⟨1 / 2, by norm_num⟩
   have ht₀ : t₀ ∈ Set.Ioo (0 : unitInterval) 1 := by
-    constructor <;> norm_num [t₀]
+    constructor
+    · change (0 : ℝ) < 1 / 2
+      norm_num
+    · change (1 / 2 : ℝ) < 1
+      norm_num
   let z : ↥(Kᶜ) := ⟨γ t₀, hinter t₀ ht₀⟩
   let C : ConnectedComponents (↥(Kᶜ)) := ConnectedComponents.mk z
   have hzC : γ t₀ ∈ C.carrierIn :=
@@ -91,9 +95,11 @@ theorem exists_crosscut_of_interior_disjoint (K : Set ℂ) (hK : IsClosed K)
     apply image_closure_subset_closure_image γ.continuous
     refine ⟨t, ?_, rfl⟩
     rw [closure_Ioo (show (0 : unitInterval) ≠ 1 from zero_ne_one)]
-    exact ⟨t.property.1, t.property.2⟩
+    exact ⟨unitInterval.nonneg t, unitInterval.le_one t⟩
   have hCo : IsOpen C.carrierIn := isOpen_component_carrier hK.isOpen_compl C
-  refine ⟨C, hγ, ?_, ?_, ?_⟩
+  refine ⟨C, ?_⟩
+  rw [Path.isCrosscut_def]
+  refine ⟨hγ, ?_, ?_, ?_⟩
   · rw [frontier, hCo.interior_eq]
     refine ⟨hclosure ⟨0, γ.source⟩, ?_⟩
     intro h

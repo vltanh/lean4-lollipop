@@ -275,12 +275,20 @@ theorem invertedRayPath_range (A : Lollipop) (p : ℂ) (hp : p ∉ complexCarrie
           (div_nonneg (sub_nonneg.mpr s.property.2) hspos.le), rfl⟩
       · change (pointComplex (radialPoint A (A.radius + (1 - (s : ℝ)) / (s : ℝ))) - p)⁻¹ =
           (s : ℝ) / rayDenominator A p s
+        have hpoint : pointComplex
+            (radialPoint A (A.radius + (1 - (s : ℝ)) / (s : ℝ))) - p ≠ 0 := by
+          intro hz
+          apply hp
+          refine ⟨_, Or.inr ⟨_, ?_, rfl⟩, sub_eq_zero.mp hz⟩
+          exact le_add_of_nonneg_right
+            (div_nonneg (sub_nonneg.mpr s.property.2) hspos.le)
+        rw [← one_div]
+        apply (div_eq_div_iff hpoint (rayDenominator_ne_zero A p hp s)).2
         rw [pointComplex_radialPoint]
-        have hden := rayDenominator_ne_zero A p hp s
-        dsimp [rayDenominator] at hden ⊢
-        rw [pointComplex_radialPoint] at hden ⊢
+        dsimp [rayDenominator]
+        rw [pointComplex_radialPoint]
         push_cast
-        field_simp [hsc, hden]
+        field_simp [hsc]
         ring
   · rintro z (hz | ⟨q, ⟨t, ht, hqt⟩, hqz⟩)
     · subst z

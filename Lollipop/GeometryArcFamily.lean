@@ -1,7 +1,8 @@
 module
 
 public import Lollipop.GeometryArcPaths
-public import Lollipop.PlaneArcCounting
+public import Lollipop.GeometryOutside
+public import Lollipop.PlaneArcFamily
 
 @[expose] public section
 
@@ -146,5 +147,26 @@ theorem compactifiedArcFamily_support_points {n : ℕ} (hn : 0 < n)
   rw [compactifiedArcFamily_support hn A p hp]
   simp only [invertedSet, complexArrangement, image_image]
   rfl
+
+noncomputable def arrangementComplementComplex {n : ℕ} (A : Fin n → Lollipop) :
+    ↥((arrangement A)ᶜ) ≃ₜ ↥((complexArrangement A)ᶜ) where
+  toFun q := ⟨pointComplex q.val, by
+    rintro ⟨w, hw, hwq⟩
+    have hwq' : w = q.val := pointComplex.injective hwq
+    exact q.property (hwq' ▸ hw)⟩
+  invFun z := ⟨pointComplex.symm z.val, by
+    intro hz
+    exact z.property ⟨pointComplex.symm z.val, hz, pointComplex.apply_symm_apply z.val⟩⟩
+  left_inv q := Subtype.ext (pointComplex.symm_apply_apply q.val)
+  right_inv z := Subtype.ext (pointComplex.apply_symm_apply z.val)
+  continuous_toFun := (pointComplex.continuous.comp continuous_subtype_val).subtype_mk _
+  continuous_invFun := (pointComplex.symm.continuous.comp continuous_subtype_val).subtype_mk _
+
+theorem exists_point_notMem_complexArrangement {n : ℕ} (A : Fin n → Lollipop) :
+    ∃ p : ℂ, p ∉ complexArrangement A := by
+  obtain ⟨q, hq⟩ := exists_point_notMem_arrangement A
+  refine ⟨pointComplex q, ?_⟩
+  rintro ⟨w, hw, hwq⟩
+  exact hq (pointComplex.injective hwq ▸ hw)
 
 end Lollipop.Geometry

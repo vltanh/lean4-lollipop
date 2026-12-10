@@ -31,6 +31,7 @@ theorem graph_vertices_le_edges_add_components {V : Type*} [Finite V]
     _ ≤ ∑ c : G.ConnectedComponent, (c.toSimpleGraph.edgeSet.ncard + 1) := by
       apply Finset.sum_le_sum
       intro c _
+      rw [c.ncard_supp]
       simpa only [Nat.card_coe_set_eq] using
         c.connected_toSimpleGraph.card_vert_le_card_edgeSet_add_one
     _ = G.edgeSet.ncard + Nat.card G.ConnectedComponent := by
@@ -153,18 +154,21 @@ theorem componentUnionColor_left (S T : Set ℂ) (q : ↥S) :
     componentUnionColor S T (componentUnionLeft S T q) =
       (componentIncidenceGraph S T).connectedComponentMk
         (.inl (ConnectedComponents.mk q)) := by
-  simp only [componentUnionColor, componentUnionLeft, dif_pos q.property]
+  unfold componentUnionColor
+  split_ifs with hq
+  · rfl
+  · exact (hq q.property).elim
 
 theorem componentUnionColor_right (S T : Set ℂ) (q : ↥T) :
     componentUnionColor S T (componentUnionRight S T q) =
       (componentIncidenceGraph S T).connectedComponentMk
         (.inr (ConnectedComponents.mk q)) := by
-  by_cases hq : q.val ∈ S
-  · simp only [componentUnionColor, componentUnionRight, dif_pos hq]
-    apply SimpleGraph.ConnectedComponent.sound
+  unfold componentUnionColor
+  split_ifs with hq
+  · apply SimpleGraph.ConnectedComponent.sound
     apply SimpleGraph.Adj.reachable
     exact ⟨⟨q.val, hq, q.property⟩, rfl, rfl⟩
-  · simp only [componentUnionColor, componentUnionRight, dif_neg hq]
+  · rfl
 
 theorem componentUnionColor_surjective (S T : Set ℂ) :
     Surjective (componentUnionColor S T) := by
@@ -197,7 +201,7 @@ theorem continuous_componentUnionColor (S T : Set ℂ) (hS : IsCompact S) (hT : 
   apply (hf.isClosedMap.isQuotientMap hf hfs).continuous_iff.mpr
   apply continuous_sum_dom.mpr
   constructor
-  · have heq : componentUnionColor S T ∘ f ∘ Sum.inl =
+  · have heq : (componentUnionColor S T ∘ f) ∘ Sum.inl =
         (fun c : ConnectedComponents (↥S) =>
           (componentIncidenceGraph S T).connectedComponentMk (Sum.inl c)) ∘
             ConnectedComponents.mk := by
@@ -205,7 +209,7 @@ theorem continuous_componentUnionColor (S T : Set ℂ) (hS : IsCompact S) (hT : 
       exact componentUnionColor_left S T q
     rw [heq]
     exact continuous_of_discreteTopology.comp ConnectedComponents.continuous_coe
-  · have heq : componentUnionColor S T ∘ f ∘ Sum.inr =
+  · have heq : (componentUnionColor S T ∘ f) ∘ Sum.inr =
         (fun c : ConnectedComponents (↥T) =>
           (componentIncidenceGraph S T).connectedComponentMk (Sum.inr c)) ∘
             ConnectedComponents.mk := by

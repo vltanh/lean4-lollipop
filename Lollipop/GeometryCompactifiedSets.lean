@@ -2,7 +2,6 @@ module
 
 public import Lollipop.GeometryArcFamily
 public import Lollipop.GeometryPairComponents
-public import Lollipop.GeometryRegionCount
 
 @[expose] public section
 

@@ -114,8 +114,8 @@ theorem mem_otherParameters
     u ∈ F.otherParameters hfinite e f ↔ e ≠ f ∧ F.arc e u ∈ range (F.arc f) := by
   classical
   by_cases hef : e ≠ f
-  · simp only [otherParameters, dif_pos hef, Set.mem_toFinset,
-      intersectionParameters, mem_setOf_eq, true_and, hef]
+  · rw [otherParameters, dif_pos hef, Set.Finite.mem_toFinset]
+    exact ⟨fun hu => ⟨hef, hu⟩, fun hu => hu.2⟩
   · simp [otherParameters, hef]
 
 noncomputable def cutParameters [Fintype E]

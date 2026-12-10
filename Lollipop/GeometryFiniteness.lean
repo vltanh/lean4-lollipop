@@ -179,4 +179,14 @@ theorem finite_regions {n : ℕ} (A : Fin n → Lollipop) : Finite (Regions A) :
     rw [e.symm_apply_apply]
   exact Finite.of_injective f hgf.injective
 
+theorem actual_regions_zero (A : Fin 0 → Lollipop) : Nat.card (Regions A) = 1 := by
+  have ha : arrangement A = ∅ := by
+    ext q
+    simp [arrangement]
+  change Nat.card (ConnectedComponents (↥((arrangement A)ᶜ))) = 1
+  rw [ha, Set.compl_empty]
+  haveI : ConnectedSpace (↥(Set.univ : Set Point)) :=
+    isConnected_iff_connectedSpace.mp isConnected_univ
+  exact Nat.card_eq_one_iff_unique.mpr ⟨inferInstance, inferInstance⟩
+
 end Lollipop.Geometry

@@ -123,6 +123,7 @@ theorem sum_degree_choose :
         exact pair_vertex_card A p hp C i j hij.ne
       · simp only [hij, false_and, if_false, Finset.sum_const_zero]
 
+include C in
 theorem regions_le_totalCrossings (hn : 0 < n) :
     Nat.card (ConnectedComponents (↥((compactifiedArcFamily A p hp).supportᶜ))) ≤
       totalCrossings A + n + 1 := by
@@ -151,6 +152,7 @@ theorem carrier_degree_le_two
   exact htriple i j k hij hik hjk _
     (Finset.mem_filter.mp hi).2 (Finset.mem_filter.mp hj).2 (Finset.mem_filter.mp hk).2
 
+include C in
 theorem regions_eq_totalCrossings (hn : 0 < n)
     (htriple : ∀ i j k : Fin n, i ≠ j → i ≠ k → j ≠ k → ∀ q : Point,
       q ∈ carrier (A i) → q ∈ carrier (A j) → q ∈ carrier (A k) → False) :
@@ -171,20 +173,6 @@ theorem regions_eq_totalCrossings (hn : 0 < n)
 
 end RegionVertices
 
-noncomputable def arrangementComplementComplex {n : ℕ} (A : Fin n → Lollipop) :
-    ↥((arrangement A)ᶜ) ≃ₜ ↥((complexArrangement A)ᶜ) where
-  toFun q := ⟨pointComplex q.val, by
-    rintro ⟨w, hw, hwq⟩
-    have hwq' : w = q.val := pointComplex.injective hwq
-    exact q.property (hwq' ▸ hw)⟩
-  invFun z := ⟨pointComplex.symm z.val, by
-    intro hz
-    exact z.property ⟨pointComplex.symm z.val, hz, pointComplex.apply_symm_apply z.val⟩⟩
-  left_inv q := Subtype.ext (pointComplex.symm_apply_apply q.val)
-  right_inv z := Subtype.ext (pointComplex.apply_symm_apply z.val)
-  continuous_toFun := (pointComplex.continuous.comp continuous_subtype_val).subtype_mk _
-  continuous_invFun := (pointComplex.symm.continuous.comp continuous_subtype_val).subtype_mk _
-
 theorem compactified_region_card {n : ℕ} (hn : 0 < n) (A : Fin n → Lollipop)
     (p : ℂ) (hp : p ∉ complexArrangement A) :
     Nat.card (ConnectedComponents (↥((compactifiedArcFamily A p hp).supportᶜ))) =
@@ -192,13 +180,6 @@ theorem compactified_region_card {n : ℕ} (hn : 0 < n) (A : Fin n → Lollipop)
   rw [compactifiedArcFamily_support hn A p hp,
     inversion_regions_card (pointComplex.isClosedMap _ (isClosed_arrangement A))]
   exact (Nat.card_congr (componentsEquiv (arrangementComplementComplex A))).symm
-
-theorem exists_point_notMem_complexArrangement {n : ℕ} (A : Fin n → Lollipop) :
-    ∃ p : ℂ, p ∉ complexArrangement A := by
-  obtain ⟨q, hq⟩ := exists_point_notMem_arrangement A
-  refine ⟨pointComplex q, ?_⟩
-  rintro ⟨w, hw, hwq⟩
-  exact hq (pointComplex.injective hwq ▸ hw)
 
 /-- The geometric upper counting inequality for every arrangement with
 finite pair intersections. Triple points and tangencies are allowed. -/
@@ -223,16 +204,6 @@ theorem actual_regions_eq_totalCrossings {n : ℕ} (hn : 0 < n)
   let C := compactifiedCuts A p hp hfinite
   rw [← compactified_region_card hn A p hp]
   exact RegionVertices.regions_eq_totalCrossings A p hp C hn htriple
-
-theorem actual_regions_zero (A : Fin 0 → Lollipop) : Nat.card (Regions A) = 1 := by
-  have ha : arrangement A = ∅ := by
-    ext q
-    simp [arrangement]
-  change Nat.card (ConnectedComponents (↥((arrangement A)ᶜ))) = 1
-  rw [ha, Set.compl_empty]
-  haveI : ConnectedSpace (↥(Set.univ : Set Point)) :=
-    isConnected_iff_connectedSpace.mp isConnected_univ
-  exact Nat.card_eq_one_iff_unique.mpr ⟨inferInstance, inferInstance⟩
 
 theorem actual_regions_le_totalCrossings_all {n : ℕ} (A : Fin n → Lollipop)
     (hfinite : Pairwise fun i j => (carrier (A i) ∩ carrier (A j)).Finite) :

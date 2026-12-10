@@ -2,7 +2,7 @@ module
 
 public import Lollipop.PlaneLollipopInsertion
 public import Lollipop.GeometryCompactifiedSets
-public import Lollipop.GeometryArcIncidence
+public import Lollipop.GeometryArcIntersections
 
 @[expose] public section
 

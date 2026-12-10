@@ -33,10 +33,11 @@ theorem exists_cluster_parameters (ε : ℝ) (hpos : 0 < ε)
       NoTripleCarriers (fun i => tiltedCopy (baseLollipop (c i)) (t i)) ∧
       AntipodesAvoid (fun i => tiltedCopy (baseLollipop (c i)) (t i)) := by
   classical
-  induction n generalizing c with
+  induction n with
   | zero =>
       refine ⟨Fin.elim0, ?_, ?_, ?_, ?_⟩
-      · exact Fin.elim0
+      · intro i
+        exact Fin.elim0 i
       · intro i
         exact Fin.elim0 i
       · intro i
@@ -76,7 +77,7 @@ theorem exists_cluster_parameters (ε : ℝ) (hpos : 0 < ε)
         apply Or.inl
         apply Set.mem_iUnion.mpr
         refine ⟨i, Set.mem_iUnion.mpr ⟨j, ?_⟩⟩
-        simpa only [if_neg hij] using And.intro hi hj
+        simpa only [if_neg hij, Set.mem_inter_iff] using And.intro hi hj
       refine ⟨Fin.cons a t, ?_, ?_, ?_, ?_⟩
       · intro i
         cases i using Fin.cases with

@@ -38,19 +38,6 @@ theorem anchor_ne_antipode (A : Lollipop) :
   have hr := radialPoint_injective A h
   linarith [A.radius_pos]
 
-theorem circle_inter_stem (A : Lollipop) :
-    circle A ∩ stem A = {radialPoint A A.radius} := by
-  ext q
-  constructor
-  · intro h
-    exact circle_stem_point_eq_anchor A q h.1 h.2
-  · intro h
-    change q = radialPoint A A.radius at h
-    subst q
-    constructor
-    · exact sqDist_radialPoint_self A A.radius
-    · exact ⟨A.radius, le_rfl, rfl⟩
-
 theorem three_primitive_indicators (A : Lollipop) (q : Point) :
     (if q ∈ range (semicirclePoint A 1) then 1 else 0) +
       (if q ∈ range (semicirclePoint A (-1)) then 1 else 0) +
