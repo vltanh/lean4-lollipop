@@ -2,7 +2,7 @@ name: Lean
 
 on:
   push:
-    branches: ["proof/all-n-palomar", "main"]
+    branches: ["main"]
   pull_request:
 
 permissions:

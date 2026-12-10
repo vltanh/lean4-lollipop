@@ -27,6 +27,9 @@ The complete graph proof, support restriction, geometric definitions,
 Palomar statements and solution are under verification on the PR branch.
 The graph-attainment construction and third selected theorem have also
 been added; their compilation and verification are pending.
+The new four-stem and five-circle obstruction sources, circle embedding,
+and graph-score application to actual geometric families are likewise
+awaiting compilation and verification.
 No completed whole-project, Comparator, or independent-kernel result is
 asserted by this development record yet.
 

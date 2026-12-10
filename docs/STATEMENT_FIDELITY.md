@@ -47,20 +47,36 @@ integer optimization. The Lean arithmetic uses the sum-of-squares identity
 and an explicit 16-residue attaining table. The manuscript's nearest-parity
 argument is an equivalent evaluation of the same finite integer maximum.
 
-## Remaining geometric bridges
+## Geometry sources and remaining bridges
+
+`GeometryStatement.lean` includes the ray--circle quadratic identity,
+finiteness and the bound of two on actual ray--circle intersections, and the
+separation inequality forced by two outward hits. These declarations compiled
+in [development CI run 5](https://github.com/vltanh/lean4-lollipop/actions/runs/48434142429);
+the whole-project and independent checks are still
+tracked separately.
+
+New sources `GeometryStemObstruction`, `GeometryObstructions`,
+`GeometryCircleVectors`, and `GeometryCircleObstruction` give proposed formal
+proofs of the four-stem and five-circle obstructions using actual directions,
+centers, and radii. `GeometryGraphBound` then bounds the score of their two
+graphs for every finite lollipop family. These additions are awaiting
+compilation and verification. They are not selected Comparator statements.
 
 To promote the graph formalization to an unconditional formal theorem about
 the original geometric problem, the following must be proved in Lean:
 
-- The geometric pair crossing bounds and the forced close/intriguing pairs.
+- Verification of the newly written four-stem and five-circle obstruction
+  modules and their graph-score application.
+- The complete geometric pair-crossing bound relating actual intersections
+  to the stem and circle graph indicators.
 - A general-position reduction valid for the extremal region question.
 - Finiteness and the Euler identity `regions = crossings + n + 1`.
 - The geometric four-lollipop base realization, preservation under small
   perturbations, and attainment for every finite set of cluster sizes.
 
 The manuscript discusses these ingredients and cites their prior sources.
-The quadratic two-hit implication is also proved in `GeometryStatement.lean`.
-The other geometric assertions are not axioms of the formal library, are not
+The outstanding assertions are not axioms of the formal library, are not
 hidden in a structure's fields, and are not claimed as kernel-checked facts.
 
 Thus the selected graph package matches its stated source sections. Relative

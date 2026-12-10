@@ -106,6 +106,26 @@ score `graphBound n`. Combining this with the unrestricted upper bound gives
 `graphBound_isGreatest_graphs`. Empty clusters and `n = 0` are included.
 The source is written; compilation and verification remain pending.
 
+## 5. Applying the graph bound to geometric obstruction graphs
+
+Additional sources construct the graphs from actual lollipops with real
+centers, positive radii, and unit directions. Stem adjacency means that the
+direction scalar product is negative. Circle adjacency means that the
+squared center distance lies strictly between the sum of the squared radii
+and the square of their sum.
+
+The stem source uses a positive-definite form in the plane to rule out four
+pairwise negative direction products. The circle sources realize each circle
+as a vector in a four-dimensional bilinear space with a positive linear
+functional, then apply the five-vector obstruction. These give proof sources
+for `K4`-freeness and `K5`-freeness of the actual graphs.
+
+`Lollipop.Geometry.geometric_obstruction_score_le` applies the unrestricted
+graph theorem without clique-freeness or general-position hypotheses on the
+family. These new sources await compilation and checking. Their conclusion
+bounds the obstruction-graph score; crossing counts and complementary
+regions still require the separate geometric bridges below.
+
 ## Module map
 
 | Module | Role |
@@ -117,12 +137,20 @@ The source is written; compilation and verification remain pending.
 | `IntegerFormula` | Exact integer maximum and attaining quartets |
 | `Extremal` | Unrestricted graph upper bound |
 | `GraphAttainment` | Attaining graphs and the exact graph maximum on every `Fin n` |
+| `GeometryStatement` | Real-plane model, full unproved region claim, and ray--circle lemmas |
+| `GeometryObstructions` | Abstract five-vector obstruction in dimension at most four; checking pending |
+| `GeometryCircleVectors`, `GeometryCircleObstruction` | Circle embedding and actual `K5`-free circle graph; checking pending |
+| `GeometryStemObstruction` | Actual `K4`-free stem graph; checking pending |
+| `GeometryGraphBound` | Graph-score bound for every actual lollipop family; checking pending |
 | `Palomar.Challenge`, `Palomar.Solution` | Matched selected statements and proof entry points |
 
 ## Scope
 
-None of these Lean declarations treats lollipops as subsets of the plane or
-counts connected regions. The geometric reduction, generic perturbation,
-Euler region identity, and geometric cluster construction remain separate
-arguments in the manuscript. They are not additional Lean axioms or hidden
-hypotheses of the selected graph theorems.
+The three selected Palomar statements concern ordinary graphs and integer
+optimization. Separate geometry modules model subsets of the real plane and
+state the full connected-region problem, but do not yet prove that problem.
+The total pair-crossing bound, generic perturbation, Euler region identity,
+and geometric cluster construction remain separate arguments in the
+manuscript. They are not additional Lean axioms or hidden hypotheses of the
+selected graph theorems. The new obstruction sources also remain pending
+mechanical verification.

@@ -67,6 +67,13 @@ bounds, generic-position argument, Euler region count, and arbitrary-size
 geometric attainment are therefore outside the selected Palomar graph
 statement. See [the scope record](docs/STATEMENT_FIDELITY.md).
 
+The geometry source now includes real-plane ray--circle intersection bounds
+and proposed proofs that the actual stem and circle obstruction graphs are
+`K4`-free and `K5`-free. A further module applies the graph inequality to
+these graphs for every finite lollipop family. The new obstruction modules
+are awaiting compilation; this graph-score statement still needs the
+crossing and region-count bridges to establish the geometric maximum.
+
 The verification result for the submitted revision is recorded in
 [VERIFICATION.md](docs/VERIFICATION.md). Source text without proof placeholders
 is not a substitute for a successful Lean build. Palomar registration and

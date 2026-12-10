@@ -33,6 +33,12 @@ geometric attainment by arbitrarily many copies. Those bridges are arguments
 in the manuscript and must not be silently treated as Lean theorems or custom
 axioms.
 
+The repository also contains new proof sources for the actual four-stem and
+five-circle obstruction graphs and their graph-score bound. These sources
+are awaiting compilation and checking and do not change the three selected
+graph/arithmetic declarations. The remaining region-count scope is recorded
+in [STATEMENT_FIDELITY.md](STATEMENT_FIDELITY.md).
+
 ## Files and verification
 
 The [official submission policy](https://github.com/PalomarRegistry/PalomarPolicy/blob/c01ec5db34b5b9be4a2ae9e610f3d2797665c1ec/CONTRIBUTING.md)
