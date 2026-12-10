@@ -5,6 +5,8 @@ public import Mathlib.Data.Finset.Sort
 
 @[expose] public section
 
+noncomputable section
+
 /-!
 # Finite intersections supply the ordered cuts
 
@@ -16,7 +18,7 @@ sets supplies the subdivision used by the planar Euler theorem.
 namespace Lollipop.PlaneTopology.ArcFamily
 
 open Set Function
-open scoped unitInterval
+open scoped Classical unitInterval
 
 variable {E : Type*} (F : ArcFamily E)
 

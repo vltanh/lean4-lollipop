@@ -4,6 +4,8 @@ public import Lollipop.PlaneArcCutConstruction
 
 @[expose] public section
 
+noncomputable section
+
 /-!
 # Counting the pieces created by cuts
 
@@ -15,7 +17,7 @@ theorem and keep the geometric incidence obligations explicit.
 namespace Lollipop.PlaneTopology
 
 open Set Function
-open scoped unitInterval
+open scoped Classical unitInterval
 
 /-- Fiber counting for a finite map whose fibers all have two elements. -/
 theorem card_eq_two_mul_of_fibers {α β : Type*} [Fintype β]

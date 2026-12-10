@@ -5,6 +5,8 @@ public import Lollipop.GeometryCrossingAdditivity
 
 @[expose] public section
 
+noncomputable section
+
 /-!
 # An exact four-lollipop construction
 

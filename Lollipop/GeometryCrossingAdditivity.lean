@@ -4,6 +4,8 @@ public import Lollipop.GeometryPairCrossings
 
 @[expose] public section
 
+noncomputable section
+
 namespace Lollipop.Geometry
 
 theorem sqDist_radialPoint_self (A : Lollipop) (t : ℝ) :

@@ -7,6 +7,10 @@ public import Lollipop.GeometryFiniteness
 public import Lollipop.GeometryPairCrossings
 public import Lollipop.GeometryAttainment
 public import Lollipop.GeometryArcNetwork
+public import Lollipop.GeometryRegionCount
+public import Lollipop.GeometryMaximum
 public import Lollipop.GeometryFiniteTotalCrossings
 public import Lollipop.GeometryClosedCircleObstruction
+public import Lollipop.GeometryPairComponents
 public import Lollipop.PlaneArcCounting
+public import Lollipop.PlaneArcInsertion

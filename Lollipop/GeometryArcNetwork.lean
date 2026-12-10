@@ -4,6 +4,8 @@ public import Lollipop.GeometryArcFamily
 
 @[expose] public section
 
+noncomputable section
+
 /-!
 # The finite connected network of a lollipop arrangement
 
@@ -14,7 +16,7 @@ and no restriction on the number of carriers through one point is imposed.
 namespace Lollipop.Geometry
 
 open Set Function Lollipop.PlaneTopology
-open scoped unitInterval
+open scoped Classical unitInterval
 
 theorem normalCoordinate_semicirclePoint (A : Lollipop) (sign : ℝ) (t : unitInterval) :
     normalCoordinate A (semicirclePoint A sign t) =
@@ -23,9 +25,9 @@ theorem normalCoordinate_semicirclePoint (A : Lollipop) (sign : ℝ) (t : unitIn
   linear_combination
     sign * (2 * A.radius * Real.sqrt ((t : ℝ) * (1 - (t : ℝ)))) * A.direction_unit
 
-theorem semicircle_ranges_inter_finite (A : Lollipop) :
-    (range (semicirclePoint A 1) ∩ range (semicirclePoint A (-1))).Finite := by
-  apply (Set.finite_pair (radialPoint A A.radius) (radialPoint A (-A.radius))).subset
+theorem semicircle_ranges_inter_subset (A : Lollipop) :
+    range (semicirclePoint A 1) ∩ range (semicirclePoint A (-1)) ⊆
+      {radialPoint A A.radius, radialPoint A (-A.radius)} := by
   rintro z ⟨⟨s, hs⟩, ⟨t, ht⟩⟩
   have hst : semicirclePoint A 1 s = semicirclePoint A (-1) t := hs.trans ht.symm
   have hcoord := congrArg (stemCoordinate A) hst
@@ -55,6 +57,21 @@ theorem semicircle_ranges_inter_finite (A : Lollipop) :
   · have hs₁ : s = 1 := Subtype.ext h
     right
     rw [← hs, hs₁, semicirclePoint_one]
+
+theorem semicircle_ranges_inter_finite (A : Lollipop) :
+    (range (semicirclePoint A 1) ∩ range (semicirclePoint A (-1))).Finite :=
+  (Set.finite_pair (radialPoint A A.radius) (radialPoint A (-A.radius))).subset
+    (semicircle_ranges_inter_subset A)
+
+theorem semicircle_ranges_inter (A : Lollipop) :
+    range (semicirclePoint A 1) ∩ range (semicirclePoint A (-1)) =
+      {radialPoint A A.radius, radialPoint A (-A.radius)} := by
+  apply Subset.antisymm (semicircle_ranges_inter_subset A)
+  rintro z (hz | hz)
+  · subst z
+    exact ⟨⟨0, semicirclePoint_zero A 1⟩, ⟨0, semicirclePoint_zero A (-1)⟩⟩
+  · subst z
+    exact ⟨⟨1, semicirclePoint_one A 1⟩, ⟨1, semicirclePoint_one A (-1)⟩⟩
 
 theorem finite_insert_image_inter {X Y : Type*} (f : X → Y) (hf : Injective f)
     (a : Y) {S T : Set X} (h : (S ∩ T).Finite) :

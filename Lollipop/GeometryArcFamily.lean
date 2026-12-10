@@ -5,6 +5,8 @@ public import Lollipop.PlaneArcCounting
 
 @[expose] public section
 
+noncomputable section
+
 /-!
 # The actual three-arc family for a lollipop arrangement
 
@@ -15,7 +17,7 @@ outward ray. All ray arcs start at the common new vertex `0`.
 namespace Lollipop.Geometry
 
 open Set Function Lollipop.PlaneTopology
-open scoped unitInterval
+open scoped Classical unitInterval
 
 def invertPoint (p : ℂ) (q : Point) : ℂ := (pointComplex q - p)⁻¹
 
@@ -137,5 +139,12 @@ theorem compactifiedArcFamily_support {n : ℕ} (hn : 0 < n)
       change (pointComplex q - p)⁻¹ = z
       rw [hqw]
       exact hwz
+
+theorem compactifiedArcFamily_support_points {n : ℕ} (hn : 0 < n)
+    (A : Fin n → Lollipop) (p : ℂ) (hp : p ∉ complexArrangement A) :
+    (compactifiedArcFamily A p hp).support = insert 0 (invertPoint p '' arrangement A) := by
+  rw [compactifiedArcFamily_support hn A p hp]
+  simp only [invertedSet, complexArrangement, image_image]
+  rfl
 
 end Lollipop.Geometry

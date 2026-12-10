@@ -4,6 +4,8 @@ public import Lollipop.PlaneArcNetwork
 
 @[expose] public section
 
+noncomputable section
+
 /-!
 # Removing parallel arcs by midpoint subdivision
 
@@ -15,7 +17,7 @@ has parallel edges. The subdivision preserves the actual subset of the plane.
 namespace Lollipop.PlaneTopology.ArcNetwork
 
 open Set Function
-open scoped unitInterval
+open scoped Classical unitInterval
 
 variable {V E : Type*} (N : ArcNetwork V E)
 
@@ -39,7 +41,7 @@ def splitPoint : V ⊕ E → ℂ
 
 def splitSource (k : E × Bool) : V ⊕ E := .inl (N.halfEndpoint k.1 k.2)
 
-def splitTarget (k : E × Bool) : V ⊕ E := .inr k.1
+def splitTarget (_N : ArcNetwork V E) (k : E × Bool) : V ⊕ E := .inr k.1
 
 noncomputable def splitArc (k : E × Bool) :
     Path (N.splitPoint (N.splitSource k)) (N.splitPoint (N.splitTarget k)) := by
@@ -281,14 +283,13 @@ theorem subdivision_reachable {v w : V} (h : N.graph.Reachable v w) :
 
 theorem subdivision_connected (h : N.graph.Connected) : N.subdivision.graph.Connected := by
   obtain ⟨v⟩ := h.nonempty
-  apply SimpleGraph.connected_iff_exists_forall_reachable.mpr
-  refine ⟨Sum.inl v, ?_⟩
-  intro y
-  cases y with
-  | inl w => exact N.subdivision_reachable (h v w)
-  | inr e =>
-    exact (N.subdivision_reachable (h v (N.source e))).trans
-      (N.subdivision_adj_false e).reachable
+  have hreach (y : V ⊕ E) : N.subdivision.graph.Reachable (Sum.inl v) y := by
+    cases y with
+    | inl w => exact N.subdivision_reachable (h v w)
+    | inr e =>
+      exact (N.subdivision_reachable (h v (N.source e))).trans
+        (N.subdivision_adj_false e).reachable
+  exact ⟨fun a b => (hreach a).symm.trans (hreach b), ⟨Sum.inl v⟩⟩
 
 /-- The continuous-plane Euler formula for arbitrary finite embedded arcs,
 with parallel arcs allowed. -/

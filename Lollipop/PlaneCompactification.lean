@@ -2,8 +2,11 @@ module
 
 public import Lollipop.GeometryFiniteness
 public import TauCeti.Geometry.Manifold.Connected
+public import TauCeti.Analysis.Normed.Module.Connected
 
 @[expose] public section
+
+noncomputable section
 
 /-!
 # Compactifying unbounded planar networks without changing their regions
@@ -33,7 +36,7 @@ noncomputable def componentsEquiv {X Y : Type*} [TopologicalSpace X]
     change ConnectedComponents.mk (e (e.symm x)) = ConnectedComponents.mk x
     rw [e.apply_symm_apply]
 
-def punctureInclusion (U : Set ℂ) (p : ℂ) : (U \ {p}) → U :=
+def punctureInclusion (U : Set ℂ) (p : ℂ) : ↥(U \ {p}) → U :=
   fun z => ⟨z.val, z.property.1⟩
 
 theorem continuous_punctureInclusion (U : Set ℂ) (p : ℂ) :
@@ -41,7 +44,7 @@ theorem continuous_punctureInclusion (U : Set ℂ) (p : ℂ) :
   continuous_subtype_val.subtype_mk _
 
 noncomputable def punctureComponentsMap (U : Set ℂ) (p : ℂ) :
-    ConnectedComponents (U \ {p}) → ConnectedComponents U :=
+    ConnectedComponents (↥(U \ {p})) → ConnectedComponents U :=
   (continuous_punctureInclusion U p).connectedComponentsMap
 
 /-- Removing one point from a planar open set induces a bijection on its
@@ -78,7 +81,7 @@ theorem punctureComponentsMap_bijective {U : Set ℂ} (hU : IsOpen U) (p : ℂ) 
     exact ConnectedComponents.mk_eq_mk_iff_mem_connectedComponentIn.mpr hzC
 
 noncomputable def punctureComponentsEquiv {U : Set ℂ} (hU : IsOpen U) (p : ℂ) :
-    ConnectedComponents (U \ {p}) ≃ ConnectedComponents U :=
+    ConnectedComponents (↥(U \ {p})) ≃ ConnectedComponents U :=
   Equiv.ofBijective (punctureComponentsMap U p) (punctureComponentsMap_bijective hU p)
 
 def invertedSet (p : ℂ) (K : Set ℂ) : Set ℂ :=
@@ -87,7 +90,7 @@ def invertedSet (p : ℂ) (K : Set ℂ) : Set ℂ :=
 /-- Complex inversion is a homeomorphism between the new complement and
 the original punctured complement. No boundedness assumption is needed. -/
 noncomputable def inversionComplement (p : ℂ) (K : Set ℂ) :
-    (Kᶜ \ {p}) ≃ₜ ↥((invertedSet p K)ᶜ) where
+    ↥(Kᶜ \ {p}) ≃ₜ ↥((invertedSet p K)ᶜ) where
   toFun z := ⟨(z.val - p)⁻¹, by
     intro hz
     rcases hz with hz | ⟨w, hw, hwz⟩

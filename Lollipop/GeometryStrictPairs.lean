@@ -6,6 +6,8 @@ public import Lollipop.GeometryParameterTopology
 
 @[expose] public section
 
+noncomputable section
+
 namespace Lollipop.Geometry
 
 def stemDet (A B : Lollipop) : ℝ :=

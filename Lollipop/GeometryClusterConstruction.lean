@@ -4,6 +4,8 @@ public import Lollipop.GeometryClusterNeighborhood
 
 @[expose] public section
 
+noncomputable section
+
 namespace Lollipop.Geometry
 
 def NoTripleCarriers {V : Type*} (A : V → Lollipop) : Prop :=

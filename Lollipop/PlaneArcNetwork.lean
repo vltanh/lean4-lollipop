@@ -5,6 +5,8 @@ public import PaperLib.Topology.Path.Arc
 
 @[expose] public section
 
+noncomputable section
+
 /-!
 # Finite networks of actual planar arcs
 
@@ -21,7 +23,7 @@ arc at a private interior point supplies that condition.
 namespace Lollipop.PlaneTopology
 
 open Set Function
-open scoped unitInterval
+open scoped Classical unitInterval
 
 /-- A geometric arc network, with no assumption about its complementary
 regions or Euler characteristic. -/

@@ -6,6 +6,8 @@ public import Lollipop.GeometryParameterTopology
 
 @[expose] public section
 
+noncomputable section
+
 /-!
 # Arbitrarily many nearby copies with four pair intersections
 
@@ -166,7 +168,7 @@ theorem tiltDirection_injective (v : Point) (hv : v.1 ^ 2 + v.2 ^ 2 = 1) :
     apply ne_of_gt
     apply Real.sqrt_pos.2
     positivity
-  exact (div_left_inj' ht).mp (hcross.symm.trans hcross')
+  exact (div_left_inj₀ ht).mp (hcross.symm.trans hcross')
 
 def tiltedCopy (A : Lollipop) (t : ℝ) : Lollipop :=
   pivotCopy A (tiltDirection A.direction t) (tiltDirection_unit A.direction A.direction_unit t)
@@ -258,7 +260,7 @@ theorem finite_circle_hit_parameters (A : Lollipop) (p : Point) :
 
 theorem finite_stem_hit_parameters (A : Lollipop) (p : Point) :
     {t : ℝ | p ∈ stem (tiltedCopy A t)}.Finite := by
-  apply Set.finite_of_encard_le_coe (n := 1)
+  apply Set.finite_of_encard_le_coe (k := 1)
   apply Set.encard_le_one_iff.mpr
   intro s t hs ht
   by_contra hne

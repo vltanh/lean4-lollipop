@@ -4,6 +4,8 @@ public import Lollipop.PlaneArcSubdivision
 
 @[expose] public section
 
+noncomputable section
+
 /-!
 # Subdividing finitely intersecting arcs at ordered cut parameters
 
@@ -15,7 +17,7 @@ The cuts must include both endpoints and every intersection with another arc.
 namespace Lollipop.PlaneTopology
 
 open Set Function
-open scoped unitInterval
+open scoped Classical unitInterval
 
 structure ArcFamily (E : Type*) where
   source : E → ℂ
@@ -51,6 +53,10 @@ abbrev Edge := Σ e, Fin (C.size e)
 def cutPoint (k : C.CutIndex) : ℂ := F.arc k.1 (C.parameter k.1 k.2)
 
 def vertexSet : Set ℂ := range C.cutPoint
+
+theorem vertexSet_subset_support : C.vertexSet ⊆ F.support := by
+  rintro z ⟨⟨e, i⟩, rfl⟩
+  exact mem_iUnion.mpr ⟨e, mem_range_self (C.parameter e i)⟩
 
 abbrev Vertex := ↥C.vertexSet
 

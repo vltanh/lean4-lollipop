@@ -6,6 +6,8 @@ public import Lollipop.GraphAttainment
 
 @[expose] public section
 
+noncomputable section
+
 namespace Lollipop.Geometry
 
 open Finset
@@ -89,7 +91,7 @@ theorem exists_arrangement_attaining_crossing_allowance (n : ℕ) :
   obtain ⟨A, htriple, hanti, hanchor, hcount⟩ := exists_cluster_arrangement n color
   refine ⟨A, htriple, hanti, hanchor, ?_, ?_⟩
   · intro i j hij
-    apply Set.finite_of_encard_le_coe (n := 7)
+    apply Set.finite_of_encard_le_coe (k := 7)
     rw [hcount i j hij]
     split_ifs <;> norm_num
   · have htotal := cluster_table_total A color hcount

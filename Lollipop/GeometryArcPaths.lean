@@ -5,6 +5,8 @@ public import Lollipop.GeometryPairCrossings
 
 @[expose] public section
 
+noncomputable section
+
 /-!
 # Actual arcs for a compactified lollipop
 

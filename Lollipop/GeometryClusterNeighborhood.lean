@@ -6,6 +6,8 @@ public import Lollipop.GeometryStrictPairs
 
 @[expose] public section
 
+noncomputable section
+
 namespace Lollipop.Geometry
 
 def BasePairCondition (i j : Fin 4) (A B : Lollipop) : Prop :=
@@ -74,9 +76,10 @@ theorem exists_cluster_neighborhood :
   obtain ⟨ε, hε, hball⟩ := Metric.mem_nhds_iff.mp hall
   refine ⟨ε, hε, ?_⟩
   intro i j hij s t hs ht
-  apply hball ?_ i j hij
-  simpa only [Metric.mem_ball, Prod.dist_eq, Real.dist_eq, sub_zero,
-    max_lt_iff, abs_lt] using And.intro hs ht
+  have hp : (s, t) ∈ Metric.ball ((0, 0) : ℝ × ℝ) ε := by
+    simpa only [Metric.mem_ball, Prod.dist_eq, Real.dist_eq, sub_zero,
+      max_lt_iff, abs_lt] using And.intro hs ht
+  exact hball hp i j hij
 
 theorem finite_cluster_pair (ε : ℝ)
     (hε : ∀ i j : Fin 4, i ≠ j → ∀ s t : ℝ,
@@ -89,10 +92,10 @@ theorem finite_cluster_pair (ε : ℝ)
       carrier (tiltedCopy (baseLollipop j) t)).Finite := by
   by_cases hij : i = j
   · subst j
-    apply Set.finite_of_encard_le_coe (n := 4)
+    apply Set.finite_of_encard_le_coe (k := 4)
     exact le_of_eq (tiltedCopy_pair_crossings _ s t hne)
   · have heq := (hε i j hij s t hs ht).encard_eq
-    apply Set.finite_of_encard_le_coe (n := 7)
+    apply Set.finite_of_encard_le_coe (k := 7)
     rw [heq]
     split_ifs <;> norm_num
 

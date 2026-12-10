@@ -43,7 +43,7 @@ theorem carrier_eq_circle_union_openStem (A : Lollipop) :
         rw [hp, heq, radial_sqDist_self]
       · right
         refine ⟨t, ?_, hp⟩
-        exact lt_of_le_of_ne ht heq.symm
+        exact lt_of_le_of_ne ht (Ne.symm heq)
   · rintro (hp | hp)
     · exact Or.inl hp
     · exact Or.inr (openStem_subset_stem A hp)
@@ -104,7 +104,7 @@ theorem convex_stem (A : Lollipop) : Convex ℝ (stem A) := by
   rcases hq with ⟨s, hs, rfl⟩
   refine ⟨a * t + b * s, ?_, ?_⟩
   · have hcombo := (convex_Ici A.radius : Convex ℝ (Set.Ici A.radius)) ht hs ha hb hab
-    simpa only [smul_eq_mul] using hcombo
+    simpa only [smul_eq_mul, Set.mem_Ici] using hcombo
   · apply Prod.ext
     · change a * (A.center.1 + t * A.direction.1) + b * (A.center.1 + s * A.direction.1) =
         A.center.1 + (a * t + b * s) * A.direction.1

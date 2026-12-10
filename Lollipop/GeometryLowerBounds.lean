@@ -4,6 +4,8 @@ public import Lollipop.GeometryPairCrossings
 
 @[expose] public section
 
+noncomputable section
+
 /-!
 # Strict algebraic criteria for geometric lower bounds
 
@@ -152,8 +154,8 @@ theorem rayCircle_encard_eq_two (A B : Lollipop)
   have hy : b + z ∈ rayCircleParameters A B :=
     ⟨le_of_lt hright, hroot _ (by nlinarith only [hzsq])⟩
   have hne : b - z ≠ b + z := by linarith
+  apply le_antisymm (rayCircle_encard_le_two A B)
   rw [rayCircle_encard_eq_parameters]
-  apply le_antisymm (ray_circle_parameters_encard_le_two A B)
   have hs : ({b - z, b + z} : Set ℝ) ⊆ rayCircleParameters A B := by
     intro t ht
     rcases Set.mem_insert_iff.mp ht with ht | ht

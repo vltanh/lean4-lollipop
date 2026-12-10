@@ -4,6 +4,8 @@ public import Lollipop.GeometryStatement
 
 @[expose] public section
 
+noncomputable section
+
 namespace Lollipop.Geometry
 
 /-- The ordinary coordinate topology on centers, positive radii and unit
