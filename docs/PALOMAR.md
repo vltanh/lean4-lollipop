@@ -1,7 +1,8 @@
 # Palomar preparation and scope
 
-This repository prepares a Lean development and a Challenge/Solution package.
-It does not claim completed Palomar verification or registration.
+This repository supplies a Challenge/Solution package whose three selected
+graph/arithmetic claims passed the configured mechanical checks. Palomar
+registration and external editorial approval are not claimed.
 
 ## Selected formal claims
 
@@ -21,11 +22,13 @@ The package also selects the exact arithmetic evaluation of this maximum
 and a statement that the formula is the greatest combined edge score over
 actual graph pairs on `Fin n`. The latter includes an attaining pair for
 every natural `n`, obtained from the four-cluster integer construction.
-All three selected proof entry points and the complete project compiled at
-commit `e43a5ff4bc307a9ef2bce8a14f916a7190295421` in
-[CI run 8](https://github.com/vltanh/lean4-lollipop/actions/runs/48437104998).
-Axiom audit and Comparator verification remain pending in the
-[verification record](VERIFICATION.md).
+At commit `b50eefd60a34be748949fa3859489d24e291c538`,
+[workflow run 48439806128](https://github.com/vltanh/lean4-lollipop/actions/runs/48439806128)
+passed complete compilation, the axiom audit of 416 declarations under
+`Lollipop`, and Comparator with `--paranoid` for all three selected theorem
+names. Lean default, Lean paranoid, Lean4Lean, NanoDa, con-leche, and con-ron
+accepted the exported solution. The [verification record](VERIFICATION.md)
+records the exact scope and results.
 
 These are graph and arithmetic statements with a geometric application. A formal proof of them
 does not by itself formalize the theorem about connected components of the
@@ -80,8 +83,9 @@ runs the checkers bundled with that toolchain: the paranoid Lean kernel,
 Lean4Lean, NanoDa, con-leche, and con-ron. It uses `bwrap` for its sandbox
 and requires the committed manifest. A missing prerequisite is a failure
 to start, not successful verification. The workflow runs this command
-after the proof build. Its actual result must be read from the workflow
-record.
+after the proof build and axiom audit. It passed for the recorded verified
+commit; the geometry modules are compiled and axiom-audited but are outside
+the selected Comparator export.
 
 These commands were checked against the
 [v4.36.0 CLI help](https://github.com/leanprover/lean4/blob/v4.36.0/src/lake/Lake/CLI/Help.lean)

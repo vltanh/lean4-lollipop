@@ -8,15 +8,15 @@ The formula below was already proposed in the literature. The contribution here 
 
 A lollipop consists of a circle and an outward radial ray starting at a point of that circle. Circle centers, positive radii, and ray directions are unrestricted. Let a(n) be the largest number of connected regions into which n lollipops divide the plane. Put
 
-\[
+$$
 \epsilon(n)=\begin{cases}1,&n\bmod 16\in\{1,2,8,14,15\},\\0,&\text{otherwise}.\end{cases}
-\]
+$$
 
 **Proposed theorem.** For every integer n>=0,
 
-\[
+$$
 \boxed{a(n)=\left\lfloor\frac{97n^2}{32}\right\rfloor-n+1-\epsilon(n).}
-\]
+$$
 
 In particular, a(18)=964 and a(20)=1193. These are consequences of the all-n theorem, not its scope.
 
@@ -32,9 +32,9 @@ The following proof uses the known geometric reduction and lower construction, t
 
 In general position all crossings between distinct lollipops are transverse, no crossing is a ray endpoint, and there are no triple crossings. With C crossings the number of regions is
 
-\[
+$$
 R=C+n+1.
-\]
+$$
 
 For n>=1, truncate inside a large disk containing all circles and crossings, and include its boundary as a frame. The resulting connected planar graph has C crossing vertices, n attachment vertices, and n frame vertices, hence V=C+2n. Their degrees are respectively 4, 3, 3, giving E=2C+3n. The number of faces inside the frame is E-V+1=C+n+1. The case n=0 is immediate. As in the geometric reduction in the cited papers, general-position arrangements suffice for the maximum: degeneracies can be perturbed away without lowering the attainable maximum.
 
@@ -53,16 +53,16 @@ The established geometric facts are:
 
 Thus, writing sigma(D,E)=|D|+|E|+|D intersection E|,
 
-\[
+$$
 C\le4\binom n2+\sigma(D,E).
-\]
+$$
 
 Define
 
-\[
+$$
 B(n)=\max_{\substack{m_1,m_2,m_3,m_4\in\mathbb Z_{\ge0}\\m_1+m_2+m_3+m_4=n}}
 \left(3\sum_{i<j}m_im_j-2m_1m_2\right).
-\]
+$$
 
 The known lower construction attains 4 binom(n,2)+B(n) crossings. It remains to prove sigma(D,E)<=B(n) for every K4-free D and K5-free E.
 
@@ -70,9 +70,9 @@ The known lower construction attains 4 binom(n,2)+B(n) crossings. It remains to 
 
 **Theorem.** For all graphs D,E on the same n vertices, if D is K4-free and E is K5-free, then
 
-\[
+$$
 |D|+|E|+|D\cap E|\le B(n).
-\]
+$$
 
 Equality is attained by a four-type independent blow-up: E is complete between all distinct types, D is complete between distinct types except the pair 12, and the type sizes maximize B(n).
 
@@ -84,9 +84,9 @@ Among the finitely many weightings of these fixed graphs with total weight n, ch
 
 For distinct types put
 
-\[
+$$
 w_{ij}=\mathbf1_{ij\in D}+\mathbf1_{ij\in E}+\mathbf1_{ij\in D\cap E}\in\{0,1,3\},\qquad w_{ii}=0.
-\]
+$$
 
 Then Q=sum_{i<j} w_ij m_i m_j = m^T W m/2.
 
@@ -94,9 +94,9 @@ If w_ij=0, transfer weight between i and j along m+t(e_i-e_j). Q is linear in t.
 
 Write H=D intersection E. It is K4-free, and
 
-\[
+$$
 W=J-I+2A_H.
-\]
+$$
 
 Suppose H contains an induced path 1–2–3–4. On these coordinates set z=(1,1,-1,-1), and set all other coordinates zero. Then sum z_i=0 and z^T W z=0. For an induced 2K2 with edges 12 and 34, the same vector gives z^T W z=4. Hence Q(m+tz) is respectively linear or convex. Because the nonzero coordinates of z are ±1, the feasible interval again has integer endpoints. Explicitly its left endpoint is minus the least weight on a +1 coordinate and its right endpoint is the least weight on a -1 coordinate. A maximizing endpoint deletes at least one support vertex, introduces no new support vertex, and does not lower Q, a contradiction.
 
@@ -106,9 +106,9 @@ Consequently H has neither an induced P4 nor an induced 2K2. Integrality here is
 
 **Lemma.** Let H have no induced P4 or 2K2. Suppose b,c are adjacent and x is adjacent to neither. Then
 
-\[
+$$
 N_H(x)\subseteq N_H(b)\cap N_H(c).
-\]
+$$
 
 Indeed, take y adjacent to x. The four vertices x,y,b,c are distinct. If y is adjacent to neither b nor c, they induce 2K2 with edges xy and bc. If y is adjacent to b but not c, they induce the path x-y-b-c. If y is adjacent to c but not b, they induce the path x-y-c-b. These three possibilities are excluded, so y is adjacent to both b and c.
 
@@ -118,26 +118,26 @@ This four-vertex argument replaces the need for a connected-component or cograph
 
 Suppose three support vertices x,b,c induce an edge bc and an isolated vertex x in H. Interchange b,c if necessary so that m_b<=m_c. Write
 
-\[
+$$
 d_m(v)=\sum_{j\in N_H(v)}m_j.
-\]
+$$
 
 The neighborhood lemma and c not in N_H(x) give
 
-\[
+$$
 d_m(b)-d_m(x)\ge m_c.
-\]
+$$
 
 Move one unit of weight from x to b. This is feasible because m_x>=1. Since x and b are not H-adjacent and all distinct support pairs lie in D union E, the exact change in Q is
 
-\[
+$$
 \begin{aligned}
 \Delta Q
 &=m_x-m_b-1+2\bigl(d_m(b)-d_m(x)\bigr)\\
 &\ge m_x-m_b-1+2m_c\\
 &\ge m_x+m_c-1\ge1.
 \end{aligned}
-\]
+$$
 
 This contradicts maximality. Thus H has no induced edge plus an isolated vertex.
 
@@ -147,13 +147,13 @@ Consequently the relation "equal or nonadjacent in H" is an equivalence relation
 
 Suppose n>=2 and H has at most two parts. Let their total weights be a,b, with a+b=n, allowing b=0 in the edgeless one-part case. All cross-pairs have weight 3, and all within-side pairs of distinct types have weight 1. Therefore
 
-\[
+$$
 Q=3ab+\frac{a^2+b^2-\sum_i m_i^2}{2}
 \le n^2-\frac n2
 \le n^2-1
 \le3\left\lfloor\frac{n^2}{3}\right\rfloor
 \le B(n)
-\]
+$$
 
 for n>=2. Here 2ab<=n²/2 and m_i²>=m_i; the penultimate inequality uses n² mod 3 in {0,1}; and the last inequality uses a balanced three-type all-purple graph, obtainable in the definition of B by making one of m_1,m_2 zero.
 
@@ -167,10 +167,10 @@ Conversely, the four-type construction described in the theorem has D K4-free an
 
 The four-lollipop arrangement of Cutler–Karlsson–Sloane, also discussed by Paulsen, has 5 crossings between one designated pair and 7 between every other pair. The published lower construction replaces these four lollipops by clusters of sizes m_1,...,m_4. Each pair in one cluster has 4 crossings. Cross-cluster pairs preserve the base arrangement's 5/7 crossing table. Thus
 
-\[
+$$
 C=4\sum_i\binom{m_i}{2}+5m_1m_2+7\sum_{\substack{i<j\\(i,j)\ne(1,2)}}m_im_j
 =4\binom n2+3\sum_{i<j}m_im_j-2m_1m_2.
-\]
+$$
 
 For completeness, arbitrary multiplicities follow from this explicit local duplication. Normalize one circle to center (0,0), radius r, with outward ray in direction (1,0). For sufficiently small delta>0, duplicate it with center (0,delta), radius r, direction (cos theta,sin theta), where sin theta=-3 delta/(4r) and cos theta>0. The circles cross twice. The original ray misses the new circle. The new ray starts inside the original circle because its starting point has squared distance r²-delta²/2 from the original center, so it crosses that circle once. The rays meet at new-ray parameter 4r/3; the original x coordinate is (4r/3)cos theta>r for small delta. There are exactly 4 transverse crossings.
 
@@ -178,26 +178,26 @@ Repeat this duplication with successively smaller perturbations. For the finite 
 
 Combining this lower bound with Section 3 gives
 
-\[
+$$
 a(n)=1+n+4\binom n2+B(n)=2n^2-n+1+B(n).
-\]
+$$
 
 ## 5. Evaluate the integer maximum
 
 Set s=m_1+m_2 and t=n-s. For fixed s,t, balance m_1,m_2 and balance m_3,m_4. Then
 
-\[
+$$
 B(n)=\max_{0\le s\le n,\ s\in\mathbb Z}
 \left(3s(n-s)+\left\lfloor\frac{s^2}{4}\right\rfloor
 +3\left\lfloor\frac{(n-s)^2}{4}\right\rfloor\right).
-\]
+$$
 
 The quantity inside this maximum is
 
-\[
+$$
 \frac{33n^2}{32}-2\left(s-\frac{3n}{8}\right)^2
 -\frac{(s\bmod2)+3((n-s)\bmod2)}4.
-\]
+$$
 
 Within each parity class the last term is fixed, so choose the nearest integer of that parity to 3n/8. Translating n to n+16 and s to s+6 preserves parity and the squared offset, increasing the value by 33n+264. Checking the nearest even and odd choices for residues 0,...,15 gives:
 
@@ -230,15 +230,15 @@ These are known ingredients, included to make the upper-bound argument checkable
 
 Let the first circle have radius r and center c_1, the second radius s and center c_2. A point on the first outward ray is c_1+lambda u, lambda>=r, with |u|=1. Put d=|c_2-c_1| and b=(c_2-c_1) dot u. Its intersections with the second circle solve
 
-\[
+$$
 \lambda^2-2b\lambda+d^2-s^2=0.
-\]
+$$
 
 Two transverse roots greater than r require b>r and r²-2br+d²-s²>0. Thus
 
-\[
+$$
 r<b<\frac{r^2+d^2-s^2}{2r},
-\]
+$$
 
 and d²>r²+s² follows.
 
@@ -258,16 +258,16 @@ Among the four successive angular gaps of four stem directions, at least one is 
 
 Here is Paulsen's five-circle argument. Suppose five circles were pairwise non-intriguing. Then every pair crosses and has d_ij²>r_i²+r_j², while d_ij<r_i+r_j. For center x_i in R² form
 
-\[
+$$
 v_i=(1,r_i^2-|x_i|^2,x_i)/r_i\in\mathbb R^4
-\]
+$$
 
 and use the symmetric bilinear form
 
-\[
+$$
 \langle(\alpha,\beta,x),(\alpha',\beta',x')\rangle
 =(\alpha\beta'+\beta\alpha')/2+x\cdot x'.
-\]
+$$
 
 Then <v_i,v_i>=1 and -1 < <v_i,v_j> < 0 for i!=j. Five vectors in R4 are linearly dependent. Because their first coordinates are positive, a nonzero dependence has coefficients of both signs. Write it as a positive combination on each side. One side has at most two vectors. Take the bilinear product with the unweighted sum of the vectors on that smaller side. Each contribution from that side is positive (1, or 1+an inner product greater than-1), whereas every contribution from the other side is negative. Contradiction. Thus E contains no K5.
 

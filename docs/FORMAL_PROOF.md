@@ -2,11 +2,12 @@
 
 The selected Lean claims are the unrestricted two-graph upper bound, the
 exact four-cluster integer maximum, and the exact maximum over graph pairs
-on every `Fin n`. The complete project compiled at commit
-`e43a5ff4bc307a9ef2bce8a14f916a7190295421` in
-[CI run 8](https://github.com/vltanh/lean4-lollipop/actions/runs/48437104998).
-Axiom audit and Comparator verification remain pending. The compiled proofs
-follow this route.
+on every `Fin n`. At commit `b50eefd60a34be748949fa3859489d24e291c538`,
+[workflow run 48439806128](https://github.com/vltanh/lean4-lollipop/actions/runs/48439806128)
+passed complete compilation, the 416-declaration `Lollipop` axiom audit,
+and Comparator with `--paranoid` for the three selected statements. All
+configured kernels accepted the exported solution. The proofs follow this
+route.
 
 ## 1. Integer optimization on fixed graphs
 
@@ -156,5 +157,7 @@ state the full connected-region problem, but do not yet prove that problem.
 The total pair-crossing bound, generic perturbation, Euler region identity,
 and geometric cluster construction remain separate arguments in the
 manuscript. They are not additional Lean axioms or hidden hypotheses of the
-selected graph theorems. Successful compilation is recorded separately from
-the still-pending axiom audit and Comparator verification.
+selected graph theorems. The successful Comparator and independent-kernel
+results cover the three selected graph/arithmetic claims. The additional
+geometry modules passed compilation and the `Lollipop` axiom audit; their
+statements are outside that Comparator export.

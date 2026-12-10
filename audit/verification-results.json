@@ -1,0 +1,98 @@
+{
+  "verified_commit": "b50eefd60a34be748949fa3859489d24e291c538",
+  "workflow_run": "https://github.com/vltanh/lean4-lollipop/actions/runs/48439806128",
+  "workflow_job_id": 148788161531,
+  "workflow_conclusion": "success",
+  "lean_toolchain": "leanprover/lean4:v4.36.0",
+  "mathlib_revision": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "build": {
+    "command": "lake build Lollipop Palomar.Solution Palomar.Challenge",
+    "result": "passed"
+  },
+  "axiom_audit": {
+    "version": "v0.1.2",
+    "revision": "46024e005996495c65ef609368e11ab39c4222e3",
+    "root": "Lollipop",
+    "declarations_audited": 416,
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "result": "passed"
+  },
+  "comparator": {
+    "command": "lake comparator --config Palomar/comparator.json --paranoid",
+    "selected_theorems": [
+      "LollipopChallenge.twoGraph_bound",
+      "LollipopChallenge.graphBound_isGreatest",
+      "LollipopChallenge.graphBound_isGreatest_graphs"
+    ],
+    "result": "passed"
+  },
+  "kernel_checks": [
+    {
+      "checker": "Lean default",
+      "result": "accepted"
+    },
+    {
+      "checker": "Lean paranoid",
+      "result": "accepted"
+    },
+    {
+      "checker": "Lean4Lean",
+      "result": "accepted",
+      "reported_declarations": 8275
+    },
+    {
+      "checker": "NanoDa",
+      "result": "accepted"
+    },
+    {
+      "checker": "con-leche",
+      "result": "accepted",
+      "reported_declarations": 8274,
+      "mode": "verified"
+    },
+    {
+      "checker": "con-ron",
+      "result": "accepted",
+      "reported_declarations": 8274,
+      "mode": "verified"
+    }
+  ],
+  "scope": {
+    "original_geometric_region_theorem_proved": false,
+    "selected_claims": "Unrestricted graph bound, exact integer maximum, and exact graph maximum with attainment for every n.",
+    "other_geometric_lemmas": "Compiled and axiom-audited; not selected Comparator statements.",
+    "palomar_registered": false
+  },
+  "verified_source_sha256": {
+    ".github/workflows/lean.yml": "be64bbf3349800ef14073a197eff0b821a592c346c808dec4910aeaaffe5b278",
+    "Lollipop/BipartiteBound.lean": "7b7473f0d94dd61184e1f41838f1a0f37a142d6b877302b5d8e9896d2a4e8b5a",
+    "Lollipop/Definitions.lean": "a82b3e17c9da214383223b0c97a16896b0738a6fd94b0e4de6bd0150bbe4325e",
+    "Lollipop/Extremal.lean": "6517dc32aebbb9bd1c80a687a7f0a0c1aabc7374897af3fe35c40951de2da6c3",
+    "Lollipop/GeometryCircleObstruction.lean": "a39a6b8fc38b286b1ae8e11d14daae19a202de6af57c281a0828b30136ec0123",
+    "Lollipop/GeometryCircleVectors.lean": "3e8abd88fc40078008aadbdfaa85d7ba2e9de6e3185b086cdd876fcb0010e02e",
+    "Lollipop/GeometryGraphBound.lean": "ab246989d7fff8ee46119c5d699a77d3c90a2d385dc84089f27cd700d5f5f2e3",
+    "Lollipop/GeometryObstructions.lean": "9a2bae1644d5f409fd6cfd09cd1192f9ffa5c27fbc08aa55688427e2a9581ead",
+    "Lollipop/GeometryStatement.lean": "09fb70672425cd5925ba28987806df5e66b333daa98f0b360fdf9d22b42f4957",
+    "Lollipop/GeometryStemObstruction.lean": "e7d5c73cff4f1c8e7451468a92f65c333b43bea5bf72f17b37c15f5aafa1a718",
+    "Lollipop/GraphAttainment.lean": "95b8b7ae71c9922ada2a28650239f8c0585fa9fb9c2365e8cb112eeba9722597",
+    "Lollipop/GraphStructure.lean": "eb535fbcd8393d3e7cc2737ce87310ceaef93c9e3be62937f457615c311a234b",
+    "Lollipop/IntegerFormula.lean": "cd1c200baf5b77c4cb9dd79425a38d4328a1b100ea89b89a3d0fb960b7367fe9",
+    "Lollipop/OptimizerStructure.lean": "349f2f325fd25830dd27110a509b72477ad49b8fef3ea47b0dc7dfa99a6ed3b3",
+    "Lollipop/RegionFormula.lean": "ebe9424a4c65ea9e0ee5adc6b0daab6ffd64df248dd384b7a7c144ef190a7eb4",
+    "Lollipop/SmallSupport.lean": "f8214480e6660bd9cff3755e8c237ab72e4a1832dc077b9d07cd0c1aa1a6015c",
+    "Lollipop/Support.lean": "a878bba2b3d780416d384b08cec03345f9f7d7992cd7c5bc544dae28d3dd4b0e",
+    "Lollipop/Transfers.lean": "904b5be2aa029e504ef573e57cba2dcfb26fc7ae9f1162aa02296b64c8549cc6",
+    "Lollipop/TriangleReduction.lean": "8463caa69639cbff31fe1025c87cf22c85ec16ff8c6d1820651400107d584461",
+    "Lollipop.lean": "e9714cc116c19c3355b6e689c7e98ea2b243074c956a6d12b23a8cabde76b1e1",
+    "Palomar/Challenge.lean": "29caa83097457cc77a05b55213eb8d850fafeaf47d0b1a8a4c2867391c4f3455",
+    "Palomar/Solution.lean": "8e43a20c9ea443bd4f94bea41844f68e7596f74b575aad8003d14f03d702dac6",
+    "Palomar/comparator.json": "7f7a16c0041541788d60629d6fc4bae23f78283d6961ad618945391dd6dab26e",
+    "lake-manifest.json": "6ee6d6dfe0b6bdd645af77a03eb377fe63bf39c70cf173a018f3cbfe6f44d203",
+    "lakefile.toml": "59368d494faf764eee13d63a71d38e20b768a6ca56f8f4fdb6acee9e371e8bcf",
+    "lean-toolchain": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a"
+  }
+}

@@ -82,10 +82,11 @@ geometric bridge.
 
 ## Geometric formalization now compiled in this repository
 
-The complete project compiled at commit
-`e43a5ff4bc307a9ef2bce8a14f916a7190295421` in
-[CI run 8](https://github.com/vltanh/lean4-lollipop/actions/runs/48437104998).
-This includes the following additions:
+At commit `b50eefd60a34be748949fa3859489d24e291c538`,
+[workflow run 48439806128](https://github.com/vltanh/lean4-lollipop/actions/runs/48439806128)
+passed the complete build and audited 416 declarations under `Lollipop`
+against the allowlist `propext`, `Classical.choice`, and `Quot.sound`.
+This includes the following geometry modules:
 
 - `GeometryStatement` defines actual lollipops in the real plane, their union,
   complementary connected components, and the full `GeometricClaim`. That
@@ -101,9 +102,11 @@ This includes the following additions:
 - `GeometryGraphBound` applies the unrestricted graph theorem to these actual
   graphs for every finite family, without assumed clique-freeness.
 
-The axiom audit and Comparator checks remain pending. These geometry modules
-are outside the three selected Comparator declarations; successful
-compilation is not a claim of independent-kernel verification for them.
+Comparator with `--paranoid` also passed for the three selected
+graph/arithmetic declarations. These geometry modules are outside that
+export; their successful compilation and axiom audit are not a claim of
+independent-kernel verification for them. The full geometric proposition
+remains unproved.
 
 ## Concrete remaining work for a full geometric formalization
 

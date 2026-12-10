@@ -4,11 +4,11 @@ This repository contains a proposed all-n mathematical proof of the unrestricted
 lollipop region formula and a Lean development of its exact extremal graph
 maximum, including attaining graph pairs and the integer optimization.
 
-For a circle with an outward radial ray, let \(a(n)\) be the maximum number of
-regions made by \(n\) such lollipops, with arbitrary centers, positive radii and
+For a circle with an outward radial ray, let $a(n)$ be the maximum number of
+regions made by $n$ such lollipops, with arbitrary centers, positive radii and
 directions. The manuscript gives a proposed proof of
 
-\[
+$$
 a(n)=\left\lfloor\frac{97n^2}{32}\right\rfloor-n+1-\epsilon(n),
 \qquad
 \epsilon(n)=
@@ -16,29 +16,29 @@ a(n)=\left\lfloor\frac{97n^2}{32}\right\rfloor-n+1-\epsilon(n),
 1,&n\bmod16\in\{1,2,8,14,15\},\\
 0,&\text{otherwise}.
 \end{cases}
-\]
+$$
 
-In particular, the formula gives \(a(18)=964\) and \(a(20)=1193\).
+In particular, the formula gives $a(18)=964$ and $a(20)=1193$.
 
 ## Contribution and prior work
 
 The formula and the four-cluster lower construction were already proposed in
 the literature. The proposed contribution is an unrestricted proof of the
 two-graph upper bound left open by the inspected sources. Research priority
-for this proof has not been established. For graphs \(D,E\) on the same \(n\) vertices, with
-\(D\) containing no \(K_4\) and \(E\) containing no \(K_5\),
+for this proof has not been established. For graphs $D,E$ on the same $n$ vertices, with
+$D$ containing no $K_4$ and $E$ containing no $K_5$,
 
-\[
+$$
 |D|+|E|+|D\cap E|
 \leq \left\lfloor\frac{33n^2}{32}\right\rfloor-\epsilon(n).
-\]
+$$
 
 The bound is the maximum of
 
-\[
+$$
 m_1m_2+3(m_1m_3+m_1m_4+m_2m_3+m_2m_4+m_3m_4),
 \quad m_i\in\mathbb N,\quad\sum_i m_i=n.
-\]
+$$
 
 The proof optimizes integer weights on the original graphs and chooses a
 maximizer with the fewest positive weights. Two- and four-coordinate transfers
@@ -57,11 +57,13 @@ The Lean targets are the **unconditional all-size two-graph inequality**, the
 among actual `K4`-free/`K5`-free graph pairs, including `n = 0`. The development
 uses ordinary Mathlib simple graphs and explicit finite integer sums. It does
 not define the answer to be the proposed formula or assume the main graph
-inequality. The complete project, including graph attainment and both
-Palomar entry points, compiled successfully at commit
-`e43a5ff4bc307a9ef2bce8a14f916a7190295421` in
-[CI run 8](https://github.com/vltanh/lean4-lollipop/actions/runs/48437104998).
-Axiom audit and Comparator verification remain pending.
+inequality. At commit `b50eefd60a34be748949fa3859489d24e291c538`,
+[workflow run 48439806128](https://github.com/vltanh/lean4-lollipop/actions/runs/48439806128)
+passed the complete build, an axiom audit of 416 declarations under
+`Lollipop`, and Comparator verification of all three selected theorems.
+The audit allowed only `propext`, `Classical.choice`, and `Quot.sound`.
+Lean default, Lean paranoid, Lean4Lean, NanoDa, con-leche, and con-ron all
+accepted the exported solution.
 
 The manuscript also gives the geometric application and its proposed proof. The Lean
 development does **not yet prove** the complete equivalence with connected
@@ -105,13 +107,12 @@ that sandbox dependency. The `--paranoid` flag runs the independent checkers
 bundled with the pinned Lean release. Their source references are recorded in
 [the toolchain audit](audit/toolchain-checkers.json).
 The workflow runs the axiom audit separately from compilation and the
-Comparator checks. A failed whole-library Leanchecker replay in CI run 8
-does not count as successful independent verification; see the verification
-record for its observed resource warning and exit status.
+Comparator checks. The [verification record](docs/VERIFICATION.md) gives
+the exact checked revision, coverage, and observed results.
 
 The Challenge intentionally contains statement holes. It is not imported by
-the solution or by the proof library. The proof library is designed to use only
-the usual `propext`, `Classical.choice`, and `Quot.sound` axioms.
+the solution or by the proof library. The proof library passed the allowlist
+audit for `propext`, `Classical.choice`, and `Quot.sound`.
 
 ## Credit and license
 

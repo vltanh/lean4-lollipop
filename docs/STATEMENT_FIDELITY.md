@@ -39,11 +39,13 @@ standard Mathlib adjacency, and the score is an actual edge count. The
 weighted theorem allows every nonnegative integral weighting and has no
 size cutoff.
 
-The complete project, including these three proof entry points, compiled at
-commit `e43a5ff4bc307a9ef2bce8a14f916a7190295421` in
-[CI run 8](https://github.com/vltanh/lean4-lollipop/actions/runs/48437104998).
-Axiom audit and Comparator verification remain pending; compilation does
-not establish those separate outcomes.
+At commit `b50eefd60a34be748949fa3859489d24e291c538`,
+[workflow run 48439806128](https://github.com/vltanh/lean4-lollipop/actions/runs/48439806128)
+passed complete compilation, the 416-declaration `Lollipop` axiom audit, and
+Comparator statement comparison for all three proof entry points. The
+exported solution was accepted by Lean default, Lean paranoid, Lean4Lean,
+NanoDa, con-leche, and con-ron. Only `propext`, `Classical.choice`, and
+`Quot.sound` were permitted.
 
 The source proof and Lean development use the same support-minimizing
 integer optimization. The Lean arithmetic uses the sum-of-squares identity
@@ -60,9 +62,10 @@ The modules `GeometryStemObstruction`, `GeometryObstructions`,
 `GeometryCircleVectors`, and `GeometryCircleObstruction` give formal
 proofs of the four-stem and five-circle obstructions using actual directions,
 centers, and radii. `GeometryGraphBound` then bounds the score of their two
-graphs for every finite lollipop family. All these modules compiled in the
-complete CI run 8 build. They are not selected Comparator statements, and
-no independent-kernel result for them is claimed.
+graphs for every finite lollipop family. These modules were included in the
+successful complete build and `Lollipop` axiom audit recorded above. They
+are not selected Comparator statements, and no independent-kernel result
+for them is claimed.
 
 To promote the graph formalization to an unconditional formal theorem about
 the original geometric problem, the following must be proved in Lean:

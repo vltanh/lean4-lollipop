@@ -108,9 +108,15 @@ review:
   status: agent-reviewed
   notes: >-
     The mathematical argument, provenance, and selected statement scope
-    were reviewed by separate agents. Compilation, Comparator, and
-    independent-kernel status must be read from the observed verification
-    record; this metadata does not assert a successful result.
+    were reviewed by separate agents. Commit
+    b50eefd60a34be748949fa3859489d24e291c538 passed complete compilation,
+    a 416-declaration Lollipop axiom audit, and Comparator with --paranoid
+    in https://github.com/vltanh/lean4-lollipop/actions/runs/48439806128.
+    Lean default, Lean paranoid, Lean4Lean, NanoDa, con-leche, and con-ron
+    accepted the three selected graph/arithmetic claims. The complete
+    Euclidean region theorem remains unproved in Lean. No human referee
+    approval or Palomar registration is claimed; see docs/VERIFICATION.md
+    for exact coverage and outcomes.
 
 alignment:
   statements:
