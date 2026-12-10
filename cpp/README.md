@@ -28,7 +28,9 @@ exit status `1`. [C++ source](optimal_configuration.cpp)
 | `lollipops` | The carriers in the arrangement, grouped by cluster |
 
 Each lollipop record gives its `cluster`, `center`, `radius`, and unit
-`direction`. The center and direction are pairs of exact rational
+`direction`. A cluster consists of copies of one base lollipop, each
+rotated by a slightly different angle about a common pivot. Colors
+identify clusters in the figures. The center and direction are pairs of exact rational
 strings, and the radius is an exact rational string. A value such as
 `"-31/4"` denotes a fraction. With center $c$, radius $r$, and direction
 $u$, draw the circle of radius $r$ about $c$ and the ray $c+tu$ for
@@ -56,7 +58,7 @@ magnifies the marked intersection of the blue and green circles. Each
 blue arc crosses each green arc in the detail. This arrangement gives
 1,193 regions.
 
-![The full twenty-lollipop arrangement and an enlargement that resolves the four blue arcs crossing the six green arcs.](../docs/figures/optimal-twenty.png)
+![The full twenty-lollipop arrangement and an enlargement of the four blue arcs crossing the six green arcs.](../docs/figures/optimal-twenty.png)
 
 ```sh
 cpp/optimal_configuration 20
@@ -64,16 +66,46 @@ cpp/optimal_configuration 20
 
 [Exact JSON output](examples/twenty.json)
 
+### See every copy
+
+The full arrangement draws each of the twenty carriers at its specified
+coordinates. In the detail panels, each curve is the circular boundary of a
+different lollipop in the labeled cluster. Each detail has its own scale.
+
+![The full twenty-lollipop arrangement with enlarged strips of the blue, purple, green, and orange clusters. Each strip separates the outlines of its copies.](../docs/figures/optimal-twenty-clusters.png)
+
+To draw the solver output for another size, use the renderer with Pycairo.
+
+```sh
+cpp/optimal_configuration 12 > arrangement.json
+python3 docs/figures/optimal-arrangements.py --input arrangement.json --output arrangement.png
+```
+
+## Gallery for sizes 1 through 20
+
+Each panel gives the region count for the arrangement shown. From $n=5$
+onward, the lower row magnifies the marked crossing between the blue and
+green circles.
+The exact data are indexed by the input size. [Gallery JSON](examples/gallery.json)
+
+![Optimal arrangements for n = 1, 2, 3, and 4, with region counts.](../docs/figures/gallery-01-04.png)
+
+![Optimal arrangements for n = 5, 6, 7, and 8, with magnified circle crossings.](../docs/figures/gallery-05-08.png)
+
+![Optimal arrangements for n = 9, 10, 11, and 12, with magnified circle crossings.](../docs/figures/gallery-09-12.png)
+
+![Optimal arrangements for n = 13, 14, 15, and 16, with magnified circle crossings.](../docs/figures/gallery-13-16.png)
+
+![Optimal arrangements for n = 17, 18, 19, and 20, with magnified circle crossings.](../docs/figures/gallery-17-20.png)
+
 ## Regenerate the illustrations
 
-Use Python with Pycairo. The figure script reads the example JSON files
-and draws the circles and rays at their stored coordinates.
+Use Python with Pycairo. Pass `--refresh-examples` to run the generator
+and render its output. The figure script also accepts the stored data.
 
 ```sh
 make -C cpp
-cpp/optimal_configuration 4 > cpp/examples/four.json
-cpp/optimal_configuration 20 > cpp/examples/twenty.json
-python3 docs/figures/optimal-arrangements.py
+python3 docs/figures/optimal-arrangements.py --refresh-examples
 ```
 
 [Figure source](../docs/figures/optimal-arrangements.py)

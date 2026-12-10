@@ -1,16 +1,20 @@
 """Draw the C++ generator's example arrangements with their actual coordinates."""
 
+import argparse
 from dataclasses import dataclass
 from fractions import Fraction
 import json
 from math import acos, asin, ceil, cos, hypot, inf, pi, sin, sqrt, tau
 from pathlib import Path
+import subprocess
 
 import cairo
 
 HERE = Path(__file__).resolve().parent
-EXAMPLES = HERE.parent.parent / "cpp" / "examples"
+CPP = HERE.parent.parent / "cpp"
+EXAMPLES = CPP / "examples"
 COLORS = ("#235E8D", "#843C79", "#287756", "#AD5A20")
+GALLERY_SIZES = range(1, 21)
 
 
 @dataclass
@@ -43,16 +47,19 @@ class View:
                 self.top + self.side / 2 - (y - self.y) * scale)
 
 
-def read_arrangement(filename):
+def arrangement(data):
     def real(s):
         return float(Fraction(s))
 
-    data = json.loads((EXAMPLES / filename).read_text())
     return [
         Lollipop(row["cluster"], *map(real, row["center"]), real(row["radius"]),
                  *map(real, row["direction"]))
         for row in data["lollipops"]
     ]
+
+
+def read_example(filename):
+    return json.loads((EXAMPLES / filename).read_text())
 
 
 def color(ctx, hex_color):
@@ -166,53 +173,144 @@ def legend(ctx, x, y):
         text(ctx, f"Cluster {cluster}", x + 98 * cluster + 10, y, size=13)
 
 
-def upper_intersection(a, b):
+def lower_intersection(a, b):
     dx, dy = b.x - a.x, b.y - a.y
     distance = hypot(dx, dy)
     along = (distance ** 2 + a.radius ** 2 - b.radius ** 2) / (2 * distance)
     across = sqrt(a.radius ** 2 - along ** 2)
-    return max(
+    return min(
         ((a.x + (along * dx - sign * across * dy) / distance,
           a.y + (along * dy + sign * across * dx) / distance) for sign in (-1, 1)),
         key=lambda p: p[1],
     )
 
 
+def crossing_view(lollipops, left, top, side):
+    blue = [a for a in lollipops if a.cluster == 0]
+    green = [a for a in lollipops if a.cluster == 2]
+    xs, ys = zip(*(lower_intersection(a, b) for a in blue for b in green))
+    x, y = (min(xs) + max(xs)) / 2, (min(ys) + max(ys)) / 2
+    span = 1.65 * max(max(xs) - min(xs), max(ys) - min(ys))
+    return View(x, y, span, left, top, side)
+
+
+def mark_detail(ctx, overview, detail, radius):
+    ctx.arc(*overview.project(detail.x, detail.y), radius, 0, tau)
+    color(ctx, "#FFFFFF")
+    ctx.set_line_width(2)
+    ctx.stroke_preserve()
+    color(ctx, "#273947")
+    ctx.set_line_width(0.9)
+    ctx.stroke()
+
+
 def draw_four():
-    arrangement = read_arrangement("four.json")
+    lollipops = arrangement(read_example("four.json"))
     surface, ctx = canvas(492, 475)
-    draw_panel(ctx, arrangement, View(-1.8, 0.35, 43, 33, 16, 426), 1.65)
+    draw_panel(ctx, lollipops, View(-1.8, 0.35, 43, 33, 16, 426), 1.65)
     legend(ctx, 56, 464)
     surface.write_to_png(str(HERE / "optimal-four.png"))
 
 
 def draw_twenty():
-    arrangement = read_arrangement("twenty.json")
+    lollipops = arrangement(read_example("twenty.json"))
     surface, ctx = canvas(922, 497)
     overview = View(-1.8, 0.35, 43, 20, 40, 420)
     text(ctx, "Full arrangement", 20, 26, bold=True)
-    draw_panel(ctx, arrangement, overview, 1.1)
-
-    blue = [a for a in arrangement if a.cluster == 0]
-    green = [a for a in arrangement if a.cluster == 2]
-    xs, ys = zip(*(upper_intersection(a, b) for a in blue for b in green))
-    x, y = (min(xs) + max(xs)) / 2, (min(ys) + max(ys)) / 2
-    span = 1.65 * max(max(xs) - min(xs), max(ys) - min(ys))
+    draw_panel(ctx, lollipops, overview, 1.1)
+    detail = crossing_view(lollipops, 482, 40, 420)
     text(ctx, "Circle crossings (detail)", 482, 26, bold=True)
-    draw_panel(ctx, arrangement, View(x, y, span, 482, 40, 420), 1.55)
-
-    ctx.arc(*overview.project(x, y), 9, 0, tau)
-    color(ctx, "#FFFFFF")
-    ctx.set_line_width(4)
-    ctx.stroke_preserve()
-    color(ctx, "#273947")
-    ctx.set_line_width(1.5)
-    ctx.stroke()
+    draw_panel(ctx, lollipops, detail, 1.55)
+    mark_detail(ctx, overview, detail, 3.4)
     legend(ctx, 173, 483)
-    text(ctx, f"Detail width {span:.5f}", 735, 483, size=13)
+    text(ctx, f"Detail width {detail.span:.5f}", 735, 483, size=13)
     surface.write_to_png(str(HERE / "optimal-twenty.png"))
 
 
+def cluster_view(copies, left, top, side):
+    seed = copies[0]
+    vx, vy = -seed.dy, seed.dx
+    hits = []
+    for copy in copies:
+        dx, dy = copy.x - seed.x, copy.y - seed.y
+        projection = dx * vx + dy * vy
+        hits.append(projection + sqrt(copy.radius ** 2 - (dx * vy - dy * vx) ** 2))
+    middle = (max(hits) + min(hits)) / 2
+    span = 1.65 * (max(hits) - min(hits)) or seed.radius / 4
+    return View(seed.x + middle * vx, seed.y + middle * vy, span, left, top, side)
+
+
+def draw_all_copies(data, output):
+    lollipops = arrangement(data)
+    surface, ctx = canvas(960, 543)
+    text(ctx, f"Full arrangement · {data['regions']:,} regions", 20, 28, bold=True)
+    overview = View(-1.8, 0.35, 43, 20, 44, 460)
+    draw_panel(ctx, lollipops, overview, 1.2)
+    legend(ctx, 54, 528)
+    for cluster in range(len(COLORS)):
+        copies = [a for a in lollipops if a.cluster == cluster]
+        if not copies:
+            continue
+        x = 516 + (cluster % 2) * 222
+        y = 44 + (cluster // 2) * 242
+        detail = cluster_view(copies, x, y, 202)
+        dot(ctx, x + 5, y - 16, 4, COLORS[cluster])
+        label = "copy" if len(copies) == 1 else "copies"
+        text(ctx, f"Cluster {cluster} · {len(copies)} {label}", x + 15, y - 11, size=13)
+        draw_panel(ctx, lollipops, detail, 1.2)
+    surface.write_to_png(str(output))
+
+
+def draw_gallery(examples, sizes):
+    side, margin, gap = 210, 20, 16
+    width = 2 * margin + len(sizes) * side + (len(sizes) - 1) * gap
+    show_detail = sizes.start >= 5
+    height = 58 + side + (side + 32 if show_detail else 0) + 43
+    surface, ctx = canvas(width, height)
+    for column, n in enumerate(sizes):
+        data = examples[str(n)]
+        lollipops = arrangement(data)
+        x = margin + column * (side + gap)
+        text(ctx, f"n = {n}", x, 24, bold=True)
+        text(ctx, f"{data['regions']:,} regions", x, 43, size=13)
+        overview = View(-1.8, 0.35, 43, x, 58, side)
+        draw_panel(ctx, lollipops, overview, 1.1)
+        if show_detail:
+            detail = crossing_view(lollipops, x, overview.top + side + 32, side)
+            text(ctx, "Circle crossings", x, detail.top - 10, size=13)
+            draw_panel(ctx, lollipops, detail, 1.1)
+            mark_detail(ctx, overview, detail, 1.65)
+    legend(ctx, margin + 3, height - 15)
+    surface.write_to_png(str(HERE / f"gallery-{sizes.start:02d}-{sizes.stop - 1:02d}.png"))
+
+
+def refresh_examples():
+    outputs = {
+        str(n): subprocess.check_output([CPP / "optimal_configuration", str(n)], text=True)
+        for n in GALLERY_SIZES
+    }
+    for n, filename in ((4, "four.json"), (20, "twenty.json")):
+        (EXAMPLES / filename).write_text(outputs[str(n)], encoding="utf-8")
+    data = {n: json.loads(output) for n, output in outputs.items()}
+    (EXAMPLES / "gallery.json").write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
+
+
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--refresh-examples", action="store_true", help="run the C++ generator")
+    parser.add_argument("--input", type=Path, help="read a JSON arrangement")
+    parser.add_argument("--output", type=Path, help="write a PNG of the supplied arrangement")
+    args = parser.parse_args()
+    if (args.input is None) != (args.output is None):
+        parser.error("--input and --output must be used together")
+    if args.input is not None:
+        draw_all_copies(json.loads(args.input.read_text()), args.output)
+        raise SystemExit(0)
+    if args.refresh_examples:
+        refresh_examples()
     draw_four()
     draw_twenty()
+    draw_all_copies(read_example("twenty.json"), HERE / "optimal-twenty-clusters.png")
+    examples = read_example("gallery.json")
+    for start in range(GALLERY_SIZES.start, GALLERY_SIZES.stop, 4):
+        draw_gallery(examples, range(start, min(start + 4, GALLERY_SIZES.stop)))

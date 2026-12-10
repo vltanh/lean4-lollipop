@@ -23,7 +23,7 @@ cpp/optimal_configuration 4
 Give the program a family size to get the maximum region count and exact
 coordinates for an arrangement that attains it. [Build requirements and output format](cpp/README.md)
 
-[Four lollipops](cpp/README.md#four-lollipops) · [Twenty lollipops with a magnified crossing](cpp/README.md#twenty-lollipops)
+[Gallery for $n=1$ through $20$](cpp/README.md#gallery-for-sizes-1-through-20) · [A closer look at $n=20$](cpp/README.md#twenty-lollipops)
 
 ## The maximum
 
