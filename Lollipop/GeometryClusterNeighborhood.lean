@@ -10,6 +10,8 @@ noncomputable section
 
 namespace Lollipop.Geometry
 
+open Filter Topology
+
 def BasePairCondition (i j : Fin 4) (A B : Lollipop) : Prop :=
   if i = 0 ∧ j = 1 then FivePairCondition A B
   else if i = 1 ∧ j = 0 then FivePairCondition B A
@@ -78,7 +80,7 @@ theorem exists_cluster_neighborhood :
   intro i j hij s t hs ht
   have hp : (s, t) ∈ Metric.ball ((0, 0) : ℝ × ℝ) ε := by
     simpa only [Metric.mem_ball, Prod.dist_eq, Real.dist_eq, sub_zero,
-      max_lt_iff, abs_lt] using And.intro hs ht
+      max_lt_iff, abs_lt, Set.mem_Ioo] using And.intro hs ht
   exact hball hp i j hij
 
 theorem finite_cluster_pair (ε : ℝ)

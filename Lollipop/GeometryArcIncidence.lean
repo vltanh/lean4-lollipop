@@ -18,7 +18,7 @@ one ray arc per lollipop. These are counts of actual path images.
 namespace Lollipop.Geometry
 
 open Set Function Lollipop.PlaneTopology
-open scoped Classical unitInterval
+open scoped BigOperators Classical unitInterval
 
 theorem sum_indicator_eq_natCard {α : Type*} [Fintype α] (P : α → Prop) :
     (∑ a, if P a then 1 else 0) = Nat.card {a : α // P a} := by

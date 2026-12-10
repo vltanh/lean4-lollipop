@@ -19,7 +19,7 @@ graph connectivity is a continuous finite coloring of the actual union.
 namespace Lollipop.PlaneTopology
 
 open Set Function
-open scoped Classical
+open scoped BigOperators Classical
 
 theorem graph_vertices_le_edges_add_components {V : Type*} [Finite V]
     (G : SimpleGraph V) :

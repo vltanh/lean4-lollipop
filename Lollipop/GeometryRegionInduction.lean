@@ -2,6 +2,7 @@ module
 
 public import Lollipop.GeometryCompactifiedSets
 public import Lollipop.GeometryPairInduction
+public import Lollipop.GeometryArcIntersectionFiniteness
 
 @[expose] public section
 
@@ -29,11 +30,16 @@ theorem arrangement_succ {n : ℕ} (A : Fin (n + 1) → Lollipop) :
 argument so its exact use of the pair allowance is explicit. -/
 theorem actual_regions_le_totalPairComponents_of_insertion
     (hInsert : ∀ (K : Set ℂ), IsCompact K → IsConnected K → 0 ∈ K →
-      ∀ (X : Lollipop) (p : ℂ), p ∉ complexCarrier X →
-      Finite (ConnectedComponents (↥Kᶜ)) →
+      ∀ (X : Lollipop) (p : ℂ) (hp : p ∉ complexCarrier X),
+      Finite (ConnectedComponents (↥(Kᶜ))) →
       Finite (ConnectedComponents (↥(K ∩ compactifiedPointSet p (carrier X)))) →
+      Finite (ConnectedComponents (↥(K ∩ range (invertedRayPath X p hp)))) →
+      Finite (ConnectedComponents (↥(K ∩ range
+        (invertedSemicirclePath X p hp 1 (by norm_num))))) →
+      Finite (ConnectedComponents (↥(K ∩ range
+        (invertedSemicirclePath X p hp (-1) (by norm_num))))) →
       Nat.card (ConnectedComponents (↥((K ∪ compactifiedPointSet p (carrier X))ᶜ))) ≤
-        Nat.card (ConnectedComponents (↥Kᶜ)) +
+        Nat.card (ConnectedComponents (↥(Kᶜ))) +
           Nat.card (ConnectedComponents (↥(K ∩ compactifiedPointSet p (carrier X)))))
     {n : ℕ} (A : Fin n → Lollipop) :
     Nat.card (Regions A) ≤ n + 1 + totalPairComponents A := by
@@ -57,11 +63,14 @@ theorem actual_regions_le_totalPairComponents_of_insertion
     have hK : IsCompact K := isCompact_compactified_arrangement B p hpB
     have hKc : IsConnected K := isConnected_compactified_arrangement B p hpB
     have h0K : (0 : ℂ) ∈ K := Or.inl rfl
-    have hKfinite : Finite (ConnectedComponents (↥Kᶜ)) :=
+    have hKfinite : Finite (ConnectedComponents (↥(Kᶜ))) :=
       finite_compactified_arrangement_regions B p
     have hpieces := compactified_insertion_components_le B X p hpX
     rw [inter_comm (compactifiedPointSet p (carrier X))] at hpieces
     have hnew := hInsert K hK hKc h0K X p hpX hKfinite hpieces.1
+      (inverted_ray_arrangement_components_finite B X p hpX)
+      (inverted_semicircle_arrangement_components_finite B X p hpX 1 (by norm_num))
+      (inverted_semicircle_arrangement_components_finite B X p hpX (-1) (by norm_num))
     have hunion : K ∪ compactifiedPointSet p (carrier X) =
         compactifiedPointSet p (arrangement A) := by
       rw [hsplit, compactifiedPointSet_union, union_comm]

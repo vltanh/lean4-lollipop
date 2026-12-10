@@ -48,5 +48,16 @@
       "arxiv_url": "https://arxiv.org/abs/2511.15864v4",
       "location": "Section 15.3, especially printed page 47"
     }
-  ]
+  ],
+  "tauceti": {
+    "repository": "https://github.com/TauCetiProject/TauCeti",
+    "revision": "d91980bdc255e6e50506be147ad9bcb88eb9fcc0",
+    "lean_toolchain": "leanprover/lean4:v4.36.0"
+  },
+  "paperlib": {
+    "repository": "https://github.com/google-deepmind/formal-papers",
+    "revision": "4573418837ba257bb7b870b5536c64527b803642",
+    "vendored_provenance": "third_party/PaperLib-sources.json",
+    "license": "third_party/PaperLib-LICENSE"
+  }
 }

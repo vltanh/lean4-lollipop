@@ -1,20 +1,27 @@
 # Verification record
 
-The complete Lean build, proof-library axiom audit, and Palomar Comparator
-with its bundled checkers all passed at the revision recorded below.
-The independently checked statements are the three graph/arithmetic claims;
-the full Euclidean region-count theorem remains unproved in Lean.
+The full geometric proof source is assembled and four declarations are now
+selected by Comparator, including
+`LollipopChallenge.regionFormula_isEuclideanMaximum`. Complete verification
+of this expanded source is **in progress**. A successful older graph-only
+run must not be read as verification of the new geometric theorem.
+
+The historical successful evidence below covers exactly the three original
+graph/arithmetic declarations. The current source and statement alignment
+are described in [STATEMENT_FIDELITY.md](STATEMENT_FIDELITY.md).
 
 ## Environment
 
 - Lean: `leanprover/lean4:v4.36.0`.
 - Mathlib: `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`.
+- Current geometry dependency: TauCeti `d91980bdc255e6e50506be147ad9bcb88eb9fcc0`.
+- Vendored PaperLib source: `4573418837ba257bb7b870b5536c64527b803642`; see `third_party/PaperLib-sources.json`.
 - All transitive dependency revisions are committed in `lake-manifest.json`.
 - GitHub Actions installs the pinned toolchain, obtains the matching Mathlib
   cache, builds the proof library and Palomar entry points, and runs the
   configured checks.
 
-## Verified revision and successful checks
+## Historical graph-only verified revision
 
 Verified commit:
 [`b50eefd60a34be748949fa3859489d24e291c538`](https://github.com/vltanh/lean4-lollipop/commit/b50eefd60a34be748949fa3859489d24e291c538).
@@ -64,12 +71,10 @@ integer optimization, and actual attaining graph pairs for every `n`.
 The additional geometric lemmas were compiled and included in the library
 axiom audit; they are not selected Comparator statements.
 
-The structured result and source fingerprints are recorded in
-[verification-results.json](../audit/verification-results.json). Later
-documentation-only updates preserve the verified Lean sources and build/
-Comparator configuration. They do not claim that the original geometric
-region theorem has been proved or that Palomar editorial registration has
-occurred.
+The historical structured result and source fingerprints are recorded in
+[verification-results.json](../audit/verification-results.json). They identify
+the older graph-only source exactly. The expanded geometric source and its
+new fourth Comparator statement require fresh verification.
 
 ## Earlier development failure
 
@@ -93,10 +98,11 @@ It omits that additional whole-library replay.
   Challenge statement holes are excluded from the solution import graph.
 - These static checks are useful audits; they are not kernel verification.
 
-## Formal scope
+## Current formal scope
 
-The selected claims are the graph upper bound, the exact four-cluster
-maximum, and the exact graph maximum including attainment on every `Fin n`.
-The full Euclidean connected-region proposition remains unproved in Lean.
-See [STATEMENT_FIDELITY.md](STATEMENT_FIDELITY.md). Neither Palomar registration
-nor external mathematical refereeing has occurred.
+The selected claims are the graph upper bound, exact four-cluster maximum,
+exact graph maximum with attainment, and full Euclidean region maximum.
+`Lollipop.Geometry.geometricClaim` assembles the latter from proved-source
+geometric, topological, graph, arithmetic, and attainment arguments. The
+full build, axiom audit, and four-statement Comparator result remain pending.
+Neither Palomar registration nor external mathematical refereeing is claimed.

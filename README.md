@@ -1,8 +1,9 @@
 # The lollipop problem
 
-This repository contains a proposed all-n mathematical proof of the unrestricted
-lollipop region formula and a Lean development of its exact extremal graph
-maximum, including attaining graph pairs and the integer optimization.
+This repository contains an all-n mathematical proof and Lean proof source for
+the unrestricted lollipop region maximum. The development includes the exact
+extremal graph bound, all geometric pair bounds, actual planar connected
+components, degenerate arrangements, and attaining Euclidean constructions.
 
 For a circle with an outward radial ray, let $a(n)$ be the maximum number of
 regions made by $n$ such lollipops, with arbitrary centers, positive radii and
@@ -51,38 +52,38 @@ is used in the proof.
 
 ## Formal scope and verification
 
-The Lean targets are the **unconditional all-size two-graph inequality**, the
-**exact four-cluster integer maximum**, and **attaining graph pairs on every
-`Fin n`**. The latter statement makes the formula the greatest edge score
-among actual `K4`-free/`K5`-free graph pairs, including `n = 0`. The development
-uses ordinary Mathlib simple graphs and explicit finite integer sums. It does
-not define the answer to be the proposed formula or assume the main graph
-inequality. At commit `b50eefd60a34be748949fa3859489d24e291c538`,
-[workflow run 48439806128](https://github.com/vltanh/lean4-lollipop/actions/runs/48439806128)
-passed the complete build, an axiom audit of 416 declarations under
-`Lollipop`, and Comparator verification of all three selected theorems.
-The audit allowed only `propext`, `Classical.choice`, and `Quot.sound`.
-Lean default, Lean paranoid, Lean4Lean, NanoDa, con-leche, and con-ron all
-accepted the exported solution.
+The full theorem is `Lollipop.Geometry.geometricClaim` in
+[GeometrySolution.lean](Lollipop/GeometrySolution.lean). For every natural
+`n`, it asserts that every arrangement has finitely many actual connected
+regions and at most the stated number, and that some arrangement attains it.
+Centers, positive radii, and unit stem directions are unrestricted. Coincident
+circles, overlapping stems, tangencies, triple points, and `n = 0` are included.
 
-The manuscript also gives the geometric application and its proposed proof. The Lean
-development does **not yet prove** the complete equivalence with connected
-regions of arbitrary Euclidean lollipop arrangements. The geometric pair
-bounds, generic-position argument, Euler region count, and arbitrary-size
-geometric attainment are therefore outside the selected Palomar graph
-statement. See [the scope record](docs/STATEMENT_FIDELITY.md).
+The upper proof counts connected components of pair intersections. Inversion
+turns all outward stems into compact arcs sharing one point at infinity.
+A proved arc-insertion inequality and component-gluing argument handle
+shared intervals directly. The lower proof constructs arbitrarily large
+four-cluster arrangements with finite pair intersections and no triple points;
+a genuine planar-drawing Euler theorem counts their actual regions.
 
-The geometry source now includes real-plane ray--circle intersection bounds
-and compiled proofs that the actual stem and circle obstruction graphs are
-`K4`-free and `K5`-free. A further module applies the graph inequality to
-these graphs for every finite lollipop family. These modules compiled in the
-same complete build; the graph-score statement still needs the
-crossing and region-count bridges to establish the geometric maximum.
+The independent [Challenge](Palomar/Challenge.lean) imports Mathlib only and
+states the geometric maximum using ordinary real coordinates and connected
+components. The [Solution](Palomar/Solution.lean) supplies that theorem together
+with the three graph and arithmetic results. No geometric realization,
+region-count identity, or perturbation principle is assumed as an axiom.
 
-The verification result for the submitted revision is recorded in
-[VERIFICATION.md](docs/VERIFICATION.md). Source text without proof placeholders
-is not a substitute for a successful Lean build. Palomar registration and
-external mathematical review are separate steps and are not claimed here.
+**Verification is in progress for the complete geometric source.** Earlier
+commit `b50eefd60a34be748949fa3859489d24e291c538`
+[passed the full build and independent checks for the three graph claims](https://github.com/vltanh/lean4-lollipop/actions/runs/48439806128).
+Later compilation has accepted the core pair bounds, obstruction lemmas,
+finiteness theorem, and pivot cloning construction. The assembled geometric
+theorem still requires a successful complete build, axiom audit, and Comparator
+run. Source completeness alone is not recorded as kernel verification.
+
+The exact evidence is recorded in [VERIFICATION.md](docs/VERIFICATION.md),
+with [statement alignment](docs/STATEMENT_FIDELITY.md) and the
+[construction proof](docs/GEOMETRIC_CONSTRUCTION.md). Palomar registration
+and external mathematical review are separate and are not claimed here.
 
 ## Read and build
 
@@ -94,11 +95,15 @@ external mathematical review are separate steps and are not claimed here.
   [Comparator configuration](Palomar/comparator.json).
 
 The project pins Lean `v4.36.0` and Mathlib commit
-`fc4f59e577feb1a4956671bc04ac18aaaf8cd842` with a committed dependency manifest.
+`fc4f59e577feb1a4956671bc04ac18aaaf8cd842`, and TauCeti
+`d91980bdc255e6e50506be147ad9bcb88eb9fcc0`, with a committed dependency manifest.
+The vendored planar-drawing Euler modules retain their upstream Apache-2.0
+license and exact source provenance in [third_party](third_party).
 
 ```sh
 lake exe cache get
-lake build Lollipop Palomar.Solution Palomar.Challenge
+LAKE_CONFIG=.github/lake-cache.toml lake cache get --package=TauCeti --repo=TauCetiProject/TauCeti --rev=d91980bdc255e6e50506be147ad9bcb88eb9fcc0 --service=tauceti-public --mappings-only
+LAKE_CONFIG=.github/lake-cache.toml lake build Lollipop Palomar.Solution Palomar.Challenge
 lake comparator --config Palomar/comparator.json --paranoid
 ```
 

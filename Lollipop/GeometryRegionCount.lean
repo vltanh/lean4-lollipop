@@ -19,7 +19,7 @@ at the actual vertices of the embedded arc network.
 namespace Lollipop.Geometry
 
 open Set Function Lollipop.PlaneTopology
-open scoped Classical unitInterval
+open scoped BigOperators Classical unitInterval
 
 theorem exists_arc_at_point {n : ℕ} (A : Fin n → Lollipop) (p : ℂ)
     (hp : p ∉ complexArrangement A) (i : Fin n) {q : Point} (hq : q ∈ carrier (A i)) :

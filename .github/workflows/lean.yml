@@ -26,12 +26,20 @@ jobs:
           sudo apt-get clean
           df -h /
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - name: Restore Lean dependency and proof artifacts
+        id: proof-cache
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: .lake
+          key: lake-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain') }}-${{ hashFiles('lake-manifest.json') }}-${{ github.sha }}
+          restore-keys: lake-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain') }}-${{ hashFiles('lake-manifest.json') }}
       - name: Prepare and cache dependencies
         uses: leanprover/lean-action@498ce7030982ff0e0cecd98a8f5a7c90615b4e41
         with:
           auto-config: "false"
           build: "false"
           use-mathlib-cache: "true"
+          use-github-cache: "false"
       - name: Load the pinned topology dependency cache
         run: >-
           lake cache get --package=TauCeti --repo=TauCetiProject/TauCeti
@@ -45,6 +53,12 @@ jobs:
           build-args: "Lollipop Palomar.Solution Palomar.Challenge"
           use-mathlib-cache: "false"
           use-github-cache: "false"
+      - name: Preserve successfully built dependencies between proof repairs
+        if: ${{ always() && !cancelled() && steps.proof-cache.outputs.cache-hit != 'true' }}
+        uses: actions/cache/save@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: .lake
+          key: lake-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain') }}-${{ hashFiles('lake-manifest.json') }}-${{ github.sha }}
       - name: Audit the proof-library axioms
         uses: leanprover/lean-action@498ce7030982ff0e0cecd98a8f5a7c90615b4e41
         with:

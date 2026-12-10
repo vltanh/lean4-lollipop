@@ -4,7 +4,8 @@
   "theorem_names": [
     "LollipopChallenge.twoGraph_bound",
     "LollipopChallenge.graphBound_isGreatest",
-    "LollipopChallenge.graphBound_isGreatest_graphs"
+    "LollipopChallenge.graphBound_isGreatest_graphs",
+    "LollipopChallenge.regionFormula_isEuclideanMaximum"
   ],
   "permitted_axioms": [
     "propext",

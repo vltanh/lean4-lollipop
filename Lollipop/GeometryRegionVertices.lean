@@ -17,7 +17,7 @@ without assuming that these points are distinct across different lollipops.
 namespace Lollipop.Geometry
 
 open Set Function Lollipop.PlaneTopology
-open scoped Classical unitInterval
+open scoped BigOperators Classical unitInterval
 
 def uncompactPoint (p z : ℂ) : Point := pointComplex.symm (p + z⁻¹)
 

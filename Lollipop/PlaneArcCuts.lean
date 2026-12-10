@@ -17,7 +17,7 @@ The cuts must include both endpoints and every intersection with another arc.
 namespace Lollipop.PlaneTopology
 
 open Set Function
-open scoped Classical unitInterval
+open scoped BigOperators Classical unitInterval
 
 structure ArcFamily (E : Type*) where
   source : E → ℂ
@@ -44,6 +44,7 @@ structure Cuts where
 
 namespace Cuts
 
+variable {F}
 variable (C : F.Cuts)
 
 abbrev CutIndex := Σ e, Fin (C.size e + 1)
@@ -250,6 +251,7 @@ theorem reachable_on_arc (e : E) (i j : Fin (C.size e + 1)) :
     C.network.graph.Reachable (C.vertex e i) (C.vertex e j) :=
   (C.reachable_first e i).symm.trans (C.reachable_first e j)
 
+include C in
 theorem finite_regions [Finite E] :
     Finite (ConnectedComponents (↥F.supportᶜ)) := by
   rw [← C.network_support]

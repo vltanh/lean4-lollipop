@@ -3,22 +3,18 @@ module
 public import Mathlib
 
 /-!
-# The unrestricted two-graph lollipop bound
+# The unrestricted lollipop region maximum and its graph bound
 
-The selected result concerns two ordinary finite simple graphs on the same
-vertex set. The first graph has no four-clique, and the second has no
-five-clique. Their total number of edges, counting a common edge once more,
-is at most `floor (33 n^2 / 32)` minus an explicit residue correction.
+The geometric statement counts the actual connected components of the
+complement of arbitrary finite families of Euclidean circles with outward
+radial rays. It asserts both the universal upper bound and attainment for
+every natural number, including zero. Finiteness is explicit, and there
+are no restrictions on coincidences, tangencies, overlaps, or triple points.
 
-The second statement evaluates the four-type integer optimization exactly.
-One pair of types has coefficient one, and the other five pairs coefficient
-three. The third statement supplies attaining graph pairs on `Fin n`.
-All statements quantify over every size, including zero.
-
-These are combinatorial and arithmetic claims. The Euclidean statement about
-the number of complementary regions of arbitrary lollipops additionally
-requires geometric and topological bridges. This Challenge does not state
-or assume those bridges, nor claim they are already formalized.
+The three supporting statements give the unrestricted K4-free/K5-free
+two-graph bound, the exact four-type integer optimization, and attaining
+graph pairs. The ordinary geometric definitions below are independent of
+the proof library: this Challenge imports Mathlib only.
 
 The theorem placeholders below belong only to the statement of record.
 The Solution must supply matching proofs without a dependency on `sorryAx`.
@@ -50,6 +46,38 @@ noncomputable def sigma {V : Type*} [Fintype V] (D E : SimpleGraph V) : ℕ := b
   classical
   exact D.edgeFinset.card + E.edgeFinset.card + (D ⊓ E).edgeFinset.card
 
+
+/-- The exact number asserted for actual Euclidean arrangements. -/
+def regionFormula (n : ℕ) : ℕ := 97 * n ^ 2 / 32 - n + 1 - correction n
+
+/-- A circle together with an outward radial ray. The center, positive
+radius and unit direction are arbitrary real data. -/
+structure EuclideanLollipop where
+  center : ℝ × ℝ
+  radius : ℝ
+  direction : ℝ × ℝ
+  radius_pos : 0 < radius
+  direction_unit : direction.1 ^ 2 + direction.2 ^ 2 = 1
+
+def euclideanCarrier (A : EuclideanLollipop) : Set (ℝ × ℝ) :=
+  {p | (p.1 - A.center.1) ^ 2 + (p.2 - A.center.2) ^ 2 = A.radius ^ 2} ∪
+    {p | ∃ t : ℝ, A.radius ≤ t ∧
+      p = (A.center.1 + t * A.direction.1, A.center.2 + t * A.direction.2)}
+
+def euclideanArrangement {n : ℕ} (A : Fin n → EuclideanLollipop) : Set (ℝ × ℝ) :=
+  ⋃ i, euclideanCarrier (A i)
+
+abbrev EuclideanRegions {n : ℕ} (A : Fin n → EuclideanLollipop) :=
+  ConnectedComponents (↥((euclideanArrangement A)ᶜ))
+
+/-- Finiteness is explicit in both clauses. The maximum is characterized
+by a universal upper bound and actual geometric attainment. -/
+def HasEuclideanRegionMaximum (n k : ℕ) : Prop :=
+  (∀ A : Fin n → EuclideanLollipop,
+    Finite (EuclideanRegions A) ∧ Nat.card (EuclideanRegions A) ≤ k) ∧
+  ∃ A : Fin n → EuclideanLollipop,
+    Finite (EuclideanRegions A) ∧ Nat.card (EuclideanRegions A) = k
+
 -- END SHARED DEFINITIONS
 
 /-- The all-size upper bound for a `K4`-free graph and a `K5`-free graph on
@@ -74,6 +102,12 @@ theorem graphBound_isGreatest_graphs (n : ℕ) :
       {q : ℕ | ∃ D E : SimpleGraph (Fin n),
         D.CliqueFree 4 ∧ E.CliqueFree 5 ∧ sigma D E = q}
       (graphBound n) := by
+  sorry
+
+/-- The full unrestricted Euclidean region maximum, including all
+degenerate arrangements and attainment for every natural n. -/
+theorem regionFormula_isEuclideanMaximum (n : ℕ) :
+    HasEuclideanRegionMaximum n (regionFormula n) := by
   sorry
 
 end LollipopChallenge

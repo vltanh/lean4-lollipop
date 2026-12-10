@@ -28,43 +28,104 @@ Primary references:
 
 The following proof uses the known geometric reduction and lower construction, then proves the missing extremal graph inequality. Details of the geometric lemmas are supplied in Section 6.
 
-## 2. The known geometric reduction
+## 2. The unrestricted geometric reduction
 
-In general position all crossings between distinct lollipops are transverse, no crossing is a ray endpoint, and there are no triple crossings. With C crossings the number of regions is
-
-$$
-R=C+n+1.
-$$
-
-For n>=1, truncate inside a large disk containing all circles and crossings, and include its boundary as a frame. The resulting connected planar graph has C crossing vertices, n attachment vertices, and n frame vertices, hence V=C+2n. Their degrees are respectively 4, 3, 3, giving E=2C+3n. The number of faces inside the frame is E-V+1=C+n+1. The case n=0 is immediate. As in the geometric reduction in the cited papers, general-position arrangements suffice for the maximum: degeneracies can be perturbed away without lowering the attainable maximum.
-
-Call two stems **close** when their directions make an angle at most 90 degrees. Call two circles **intriguing** if they do not cross, or, when they cross, their consistently oriented intersection angle is at most 90 degrees. For crossing circles of radii r,s and center distance d, the latter condition is d²<=r²+s².
-
-On the n lollipops form graphs D and E:
-
-- ij belongs to D precisely when the stems are not close.
-- ij belongs to E precisely when the circles are not intriguing.
-
-The established geometric facts are:
-
-- D is K4-free: among four ray directions, two consecutive directions have angular gap at most 90 degrees.
-- E is K5-free: among five circles some pair is intriguing.
-- A pair contributes at most 7 crossings; a close or intriguing pair contributes at most 5; a pair both close and intriguing contributes at most 4.
-
-Thus, writing sigma(D,E)=|D|+|E|+|D intersection E|,
+For lollipops L_i, let c_ij be the number of connected components of the
+actual intersection L_i intersection L_j. This is finite even when the
+intersection contains an interval or a whole circle. The upper counting
+inequality is
 
 $$
-C\le4\binom n2+\sigma(D,E).
+R\le n+1+\sum_{i<j}c_{ij}.
 $$
 
-Define
+This formulation covers all degeneracies directly. Choose a point outside
+the arrangement and invert the plane about it, adding the common point at
+infinity. Each lollipop becomes a compact circle with an attached arc from
+that point. Inversion preserves the number of regions: removing one point
+from an open planar component does not disconnect it.
+
+Here is the insertion argument. For a compact set K and an injective arc,
+suppose their intersection has k connected components. The preimage of that
+intersection is a union of k ordered closed intervals in the arc parameter.
+The initial and final free portions create no region, by Janiszewski's
+nonseparation theorem. Each of the k-1 intervening gaps is a crosscut of one
+old complementary component and splits that component into at most two.
+Thus inserting the arc creates at most max(k-1,0) regions.
+
+To insert a compactified lollipop, insert its tail and then the two
+semicircles. Their only mutual intersections are the anchor and antipode,
+and the tail meets the circle only at the anchor. The component gluing
+inequality
 
 $$
-B(n)=\max_{\substack{m_1,m_2,m_3,m_4\in\mathbb Z_{\ge0}\\m_1+m_2+m_3+m_4=n}}
-\left(3\sum_{i<j}m_im_j-2m_1m_2\right).
+c(S)+c(T)\le c(S\cup T)+|S\cap T|
 $$
 
-The known lower construction attains 4 binom(n,2)+B(n) crossings. It remains to prove sigma(D,E)<=B(n) for every K4-free D and K5-free E.
+for compact sets with finite intersection accounts for these shared
+endpoints. It gives an increase of at most c(K intersection L). The old
+arrangement and new lollipop already share infinity. Apart from that one
+point, the overlap is covered by the images of the old pair intersections.
+Consequently the increase is at most 1+sum_i c_i,new. Induction proves the
+stated upper counting inequality, starting from the empty plane. No
+region-preserving perturbation is assumed.
+
+For finite pair intersections, subdividing the three arcs per lollipop at
+all crossings gives a genuine planar drawing. Euler's formula gives the
+more precise identity
+
+$$
+R=n+1+\sum_p(k(p)-1),
+$$
+
+where k(p) is the number of lollipops through the ordinary intersection
+vertex p. In particular, when there are no triple points,
+R=n+1+sum_{i<j}|L_i intersection L_j|. Artificial subdivision points
+contribute zero. Tangencies and anchor coincidences do not invalidate this
+identity.
+
+Define D by negative inner product of the two unit stem directions.
+Define E by
+
+$$
+r_i^2+r_j^2<d_{ij}^2\le(r_i+r_j)^2.
+$$
+
+The weak external inequality includes external tangency. The direction
+lemma makes D K4-free, and the five-circle bilinear argument also proves
+that this closed-endpoint version of E is K5-free. Pair intersections
+satisfy the same 7/5/4 allowance:
+
+$$
+c_{ij}\le4+\mathbf1_{ij\in D}+\mathbf1_{ij\in E}
+  +\mathbf1_{ij\in D\cap E}.
+$$
+
+One can see the finite connected cover directly. Use the circle-circle
+points, the intersections of each open stem with the other circle, and
+the convex intersection of the two open stems. Open stems omit anchors,
+which are already included in circles. Overlapping stems therefore cost
+one connected piece. If the circles coincide, their common circle and the
+convex stem overlap give at most two pieces. The quadratic and inner-product
+arguments prove the 7/5/4 bounds for the other pairs, including tangencies.
+
+Writing sigma(D,E)=|D|+|E|+|D intersection E| gives
+
+$$
+R\le n+1+4\binom n2+\sigma(D,E).
+$$
+
+The rest of the upper bound is the exact two-graph theorem below. The
+lower construction has finite pair intersections, no triple points, and
+attains the required crossing sum, so the equality form of Euler's formula
+applies to it.
+
+For the exact graph optimization, define
+
+$$
+B(n)=\max_{\substack{a,b,c,d\in\mathbb N\\a+b+c+d=n}}
+\bigl(ab+3(ac+ad+bc+bd+cd)\bigr).
+$$
 
 ## 3. The missing two-graph theorem
 
@@ -172,9 +233,32 @@ C=4\sum_i\binom{m_i}{2}+5m_1m_2+7\sum_{\substack{i<j\\(i,j)\ne(1,2)}}m_im_j
 =4\binom n2+3\sum_{i<j}m_im_j-2m_1m_2.
 $$
 
-For completeness, arbitrary multiplicities follow from this explicit local duplication. Normalize one circle to center (0,0), radius r, with outward ray in direction (1,0). For sufficiently small delta>0, duplicate it with center (0,delta), radius r, direction (cos theta,sin theta), where sin theta=-3 delta/(4r) and cos theta>0. The circles cross twice. The original ray misses the new circle. The new ray starts inside the original circle because its starting point has squared distance r²-delta²/2 from the original center, so it crosses that circle once. The rays meet at new-ray parameter 4r/3; the original x coordinate is (4r/3)cos theta>r for small delta. There are exactly 4 transverse crossings.
+The formal construction uses a simultaneous pivot family. For a base
+lollipop with center c, radius r, and unit direction u, put P=c+(r/2)u.
+For a nearby unit direction v, keep the radius r and use center
+c(v)=P-(r/2)v with stem direction v. Distinct copies have two circle
+intersections, each anchor lies strictly inside the other circle and hence
+its stem exits that circle once, and their outward stems are disjoint.
+Thus every distinct within-cluster pair has exactly four crossings.
 
-Repeat this duplication with successively smaller perturbations. For the finite set of previously present other lollipops, transversality and absence of endpoint crossings make the old pairwise crossing counts locally constant. Thus every new copy has 4 crossings with all existing members of its own cluster and preserves the old cross-cluster table. A further sufficiently small generic perturbation removes any accidental triple intersections. Zero-sized clusters are simply omitted.
+Parametrize the nearby unit directions by
+
+$$
+v(t)=\frac{(u_x-tu_y,\ u_y+tu_x)}{\sqrt{1+t^2}}.
+$$
+
+The strict cross-cluster inequalities persist in a sufficiently small
+common neighborhood of t=0. For each previously chosen intersection,
+anchor, or antipode, only finitely many parameters put that point on a new
+carrier. The analogous moving-anchor and moving-antipode exclusions are
+also finite. Inductively choose a fresh parameter in the neighborhood
+outside their finite union. This preserves the 5/7 cross-cluster table,
+prevents triple points, and avoids all other carriers at both circle cut
+points. Arbitrary finite cluster sizes are therefore realized.
+
+[GEOMETRIC_CONSTRUCTION.md](GEOMETRIC_CONSTRUCTION.md) gives the exact
+rational base, the crossing table, the pivot calculation, and the Lean
+module map. Zero-sized clusters are allowed.
 
 Combining this lower bound with Section 3 gives
 
@@ -277,4 +361,4 @@ The mathematical argument uses exact integer weights and has no unresolved large
 
 The Lean proof uses no external computational certificates or scripts. Its only finite arithmetic split is over the 16 residues modulo 16; the graph argument applies to arbitrary finite vertex sets. Claims of diagnostic computations in an earlier manuscript are not used as verification evidence here. The observed evidence is recorded in [VERIFICATION.md](VERIFICATION.md).
 
-This remains a proposed research proof of the original geometric statement; external referee and journal acceptance have not been established. The Lean development of the unrestricted two-graph theorem and exact arithmetic is described in [FORMAL_PROOF.md](FORMAL_PROOF.md), with observed build and checker outcomes in [VERIFICATION.md](VERIFICATION.md). The full geometric connected-region theorem is not yet proved in Lean; its remaining bridges are listed in [STATEMENT_FIDELITY.md](STATEMENT_FIDELITY.md). The already-known formula and construction must be credited separately from the proof above. The literature check establishes the gap in the sources inspected; it cannot establish absolute priority over every unpublished or unindexed work.
+This remains a proposed research proof of the original geometric statement; external referee and journal acceptance have not been established. The Lean development of the unrestricted two-graph theorem and exact arithmetic is described in [FORMAL_PROOF.md](FORMAL_PROOF.md), with observed build and checker outcomes in [VERIFICATION.md](VERIFICATION.md). The full geometric connected-region theorem is assembled in `Lollipop.GeometrySolution`; its statement alignment and current verification status are recorded in [STATEMENT_FIDELITY.md](STATEMENT_FIDELITY.md) and [VERIFICATION.md](VERIFICATION.md). The already-known formula and construction must be credited separately from the proof above. The literature check establishes the gap in the sources inspected; it cannot establish absolute priority over every unpublished or unindexed work.

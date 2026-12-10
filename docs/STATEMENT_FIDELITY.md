@@ -1,95 +1,123 @@
 # Statement and proof fidelity
 
-## The original geometric question
+## The full Euclidean statement
 
-The manuscript concerns the greatest number of connected complementary
-regions of arbitrary circles with outward radial rays in the real plane.
-Centers, positive radii, directions, degeneracies, and the number of
-lollipops are unrestricted. `Lollipop/GeometryStatement.lean` supplies a
-literal real-plane model and the proposition `Lollipop.Geometry.GeometricClaim`.
-It includes finiteness of the region type, an upper bound for every
-arrangement, and an arrangement attaining the candidate value.
+The original question asks for the greatest number of connected components
+of the complement of a finite family of circles with outward radial rays in
+the real plane. `Palomar/Challenge.lean` defines this model directly using
+arbitrary real centers, positive radii, and unit directions. A carrier is
+the circle together with the radial ray whose parameter is at least the
+radius, so the attachment point is included.
 
-**That proposition is not yet a proved Lean theorem.** In particular, defining
-it does not count as formalizing its proof.
+`EuclideanRegions A` is the ordinary Mathlib connected-component quotient
+of the actual complementary subspace. `HasEuclideanRegionMaximum n k`
+requires both:
 
-## The selected formal statements
+- For every family `A : Fin n → EuclideanLollipop`, its region type is
+  finite and its cardinality is at most `k`.
+- There exists such a family with a finite region type of cardinality
+  exactly `k`.
 
-The Palomar package selects the combinatorial theorem in Section 3,
-the arithmetic theorem in Section 5 of `PROOF.md`, and their attaining
-graph construction:
+The selected geometric theorem is
+`LollipopChallenge.regionFormula_isEuclideanMaximum`. It asserts this
+maximum for every natural `n`, including `n = 0`, with
 
-1. `LollipopChallenge.twoGraph_bound`, supplied by `Lollipop.twoGraph_bound`:
-   for arbitrary finite ordinary simple graphs,
-   K4-freeness of D and K5-freeness of E imply the exact bound on
-   `|D| + |E| + |D ∩ E|`.
-2. `LollipopChallenge.graphBound_isGreatest`, supplied by
-   `Lollipop.graphBound_isGreatest`: the explicit four-cluster polynomial
-   has the claimed greatest value over all nonnegative integer weights
-   summing to n, for every natural n.
-3. `LollipopChallenge.graphBound_isGreatest_graphs`, supplied by
-   `Lollipop.graphBound_isGreatest_graphs`: the formula is the greatest
-   combined edge score of actual `K4`-free/`K5`-free graph pairs on `Fin n`,
-   with an attaining pair for every natural n, including zero. Its proof
-   expands the integer quartet into independent vertex clusters.
+\[
+R(n)=\left\lfloor\frac{97n^2}{32}\right\rfloor-n+1-\varepsilon(n),
+\]
 
-These statements contain neither the target inequality as a hypothesis nor
-an artificial admissibility condition encoding the answer. Graph edges are
-standard Mathlib adjacency, and the score is an actual edge count. The
-weighted theorem allows every nonnegative integral weighting and has no
-size cutoff.
+where `ε(n)` is one for residues `1, 2, 8, 14, 15` modulo `16`, and zero
+otherwise. At `n = 0`, the empty arrangement has one complementary region.
 
-At commit `b50eefd60a34be748949fa3859489d24e291c538`,
-[workflow run 48439806128](https://github.com/vltanh/lean4-lollipop/actions/runs/48439806128)
-passed complete compilation, the 416-declaration `Lollipop` axiom audit, and
-Comparator statement comparison for all three proof entry points. The
-exported solution was accepted by Lean default, Lean paranoid, Lean4Lean,
-NanoDa, con-leche, and con-ron. Only `propext`, `Classical.choice`, and
-`Quot.sound` were permitted.
+No distinctness or general-position condition restricts the universal
+clause. Coincident circles, overlapping stems, tangencies, shared attachment
+points, and triple intersections are included. Explicit finiteness prevents
+the convention `Nat.card` of an infinite type being zero from making the
+upper-bound clause vacuous. The proposed formula is not used to define
+the actual region count or the geometric optimum.
 
-The source proof and Lean development use the same support-minimizing
-integer optimization. The Lean arithmetic uses the sum-of-squares identity
-and an explicit 16-residue attaining table. The manuscript's nearest-parity
-argument is an equivalent evaluation of the same finite integer maximum.
+## The four selected statements
 
-## Geometry sources and remaining bridges
+`Palomar/comparator.json` selects the following declarations.
 
-`GeometryStatement.lean` includes the ray--circle quadratic identity,
-finiteness and the bound of two on actual ray--circle intersections, and the
-separation inequality forced by two outward hits.
+| Challenge declaration | Mathematical content | Proof entry point |
+|---|---|---|
+| `LollipopChallenge.twoGraph_bound` | The unrestricted `K4`-free/`K5`-free bound on the two edge counts plus their common edge count | `Lollipop.twoGraph_bound` |
+| `LollipopChallenge.graphBound_isGreatest` | Exact four-cluster integer optimization, with nonnegative attaining multiplicities for every `n` | `Lollipop.graphBound_isGreatest` |
+| `LollipopChallenge.graphBound_isGreatest_graphs` | Exact graph maximum, with attaining graph pairs on every `Fin n` | `Lollipop.graphBound_isGreatest_graphs` |
+| `LollipopChallenge.regionFormula_isEuclideanMaximum` | The unrestricted actual Euclidean region maximum, with finiteness and geometric attainment | `Lollipop.Geometry.hasRegionMaximum` |
 
-The modules `GeometryStemObstruction`, `GeometryObstructions`,
-`GeometryCircleVectors`, and `GeometryCircleObstruction` give formal
-proofs of the four-stem and five-circle obstructions using actual directions,
-centers, and radii. `GeometryGraphBound` then bounds the score of their two
-graphs for every finite lollipop family. These modules were included in the
-successful complete build and `Lollipop` axiom audit recorded above. They
-are not selected Comparator statements, and no independent-kernel result
-for them is claimed.
+The graph statements use ordinary Mathlib simple graphs and actual edge
+counts. They assume no geometric realizability condition and impose no size
+cutoff. The integer statement ranges over every nonnegative quartet whose
+sum is `n`.
 
-To promote the graph formalization to an unconditional formal theorem about
-the original geometric problem, the following must be proved in Lean:
+The Challenge imports Mathlib only. Its geometric and combinatorial
+definitions are repeated in the Solution's shared definition block, and
+the Solution imports the proof library without importing the Challenge.
+The coordinate conversions in the geometric entry point preserve each
+carrier and arrangement by the definitions themselves. The four deliberate
+Challenge placeholders are statements of record, not proof dependencies.
 
-- The complete geometric pair-crossing bound relating actual intersections
-  to the stem and circle graph indicators.
-- A general-position reduction valid for the extremal region question.
-- Finiteness and the Euler identity `regions = crossings + n + 1`.
-- The geometric four-lollipop base realization, preservation under small
-  perturbations, and attainment for every finite set of cluster sizes.
+## How the geometric premises are discharged
 
-The manuscript discusses these ingredients and cites their prior sources.
-The outstanding assertions are not axioms of the formal library, are not
-hidden in a structure's fields, and are not claimed as kernel-checked facts.
+The full proof source is assembled in `Lollipop/GeometrySolution.lean`.
+Its final declarations `hasRegionMaximum` and `geometricClaim` have no
+topological, crossing-count, or realizability hypotheses.
 
-Thus the selected graph package matches its stated source sections. Relative
-to the full Euclidean solution requested for the project, formalization is
-still incomplete until these bridges are supplied. Palomar preparation of
-the graph result does not certify the whole geometric claim.
+The unrestricted upper bound uses actual connected components of pair
+intersections. `GeometryPairComponents` proves their finiteness and the
+same `7/5/4` allowance even when an intersection has infinitely many points:
+overlapping stems form a convex piece, and coincident circles form a
+connected piece. `GeometryClosedCircleObstruction` includes external circle
+tangency in the circle graph and proves its `K5` obstruction. The graph
+bound therefore applies to arbitrary families.
 
-## Verification terminology
+The planar argument compactifies the rays at one common point by inversion
+and proves the region change caused by inserting an actual lollipop.
+`PlaneIntervalComponents` decomposes a compact arc intersection into its
+actual ordered component intervals. `PlaneArcIntervalInsertion` bounds the
+new regions by the gaps between them. `PlaneComponentGluing` and
+`PlaneLollipopInsertion` combine the three arcs at their actual endpoints.
+`GeometryRegionInduction` then sums the component allowances. No
+region-preserving general-position reduction or Euler identity is assumed
+in the unrestricted upper bound.
 
-“Proof source written,” “Lean compiled,” “axioms audited,” “independent kernel
-checked,” “Comparator passed,” and “Palomar registered” are distinct claims.
-Only outcomes actually observed for a recorded revision belong in the
-verification report. Internal AI mathematical review is not external
-refereeing or formal verification.
+The lower bound constructs actual Euclidean arrangements. The modules
+`GeometryClusterConstruction` and `GeometryAttainment` provide the four
+clusters with exact pair-intersection counts and no triple carrier points.
+For these finite intersections, `GeometryRegionCount` derives the exact
+region count from the embedded arc network. The integer attaining quartet
+then yields `Lollipop.Geometry.exists_arrangement_attaining_regionFormula`
+for every natural input. The construction's position properties are proved
+for its witnesses; they do not restrict the universal upper bound.
+
+`Lollipop.Geometry.finite_regions` separately establishes finiteness of
+the actual region type for every family using semialgebraicity. The final
+maximum theorem supplies this evidence in both clauses.
+
+## Verification status
+
+**The complete geometric proof source and fourth entry point are written;
+their full build, axiom audit, and Comparator verification are pending.**
+This source-level alignment review does not report them as kernel-checked.
+The current observed results belong in [VERIFICATION.md](VERIFICATION.md).
+
+Historically, commit
+[`b50eefd60a34be748949fa3859489d24e291c538`](https://github.com/vltanh/lean4-lollipop/commit/b50eefd60a34be748949fa3859489d24e291c538)
+passed the complete build for its then-current scope, a 416-declaration
+`Lollipop` axiom audit, and Comparator for the three graph/arithmetic entry
+points in
+[workflow run 48439806128](https://github.com/vltanh/lean4-lollipop/actions/runs/48439806128).
+Lean default, Lean paranoid, Lean4Lean, NanoDa, con-leche, and con-ron
+accepted that exported solution, with only `propext`, `Classical.choice`,
+and `Quot.sound` permitted. Those historical results do not verify the
+subsequently added geometry and topology sources.
+
+“Proof source written,” “Lean compiled,” “axioms audited,” “independent
+kernel checked,” “Comparator passed,” and “Palomar registered” describe
+different outcomes. Only checks observed for the relevant revision support
+the corresponding claim. The source review in
+[geometry-completion-review.md](../audit/geometry-completion-review.md)
+is an internal mathematical and statement audit, not external refereeing
+or formal verification.

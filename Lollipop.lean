@@ -21,3 +21,4 @@ public import Lollipop.GeometryPairInduction
 public import Lollipop.GeometryRegionInduction
 public import Lollipop.GeometryArcIntersectionFiniteness
 public import Lollipop.PlaneComponentGluing
+public import Lollipop.GeometrySolution

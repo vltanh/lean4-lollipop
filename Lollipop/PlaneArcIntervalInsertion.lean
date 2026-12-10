@@ -255,7 +255,7 @@ def arcIntersectionHomeomorph (K : Set ℂ) {x y : ℂ}
     exact p.property.1⟩
   left_inv t := by
     apply Subtype.ext
-    exact Path.rangeHomeomorph_symm_apply_coe γ hγ t.val _
+    exact Path.rangeHomeomorph_symm_apply_coe γ hγ t.val (Set.mem_range_self t.val)
   right_inv p := by
     apply Subtype.ext
     exact Path.apply_rangeHomeomorph_symm γ hγ ⟨p.val, p.property.2⟩

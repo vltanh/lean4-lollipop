@@ -1,19 +1,23 @@
 {
-  "metadata_v0_4_schema_valid": true,
-  "shared_definition_block_identical": true,
-  "selected_metadata_matches_comparator": true,
-  "challenge_lines": 79,
-  "challenge_bytes": 3109,
+  "checked_on": "2026-12-09",
+  "purpose": "Static source contract only; not a compilation or kernel-verification result.",
+  "challenge_lines": 113,
+  "challenge_bytes": 4535,
+  "challenge_imports": [
+    "Mathlib"
+  ],
+  "shared_definitions_identical": true,
   "selected_theorems": [
     "LollipopChallenge.twoGraph_bound",
     "LollipopChallenge.graphBound_isGreatest",
-    "LollipopChallenge.graphBound_isGreatest_graphs"
+    "LollipopChallenge.graphBound_isGreatest_graphs",
+    "LollipopChallenge.regionFormula_isEuclideanMaximum"
   ],
-  "comparator_config_shape_valid": true,
-  "lean_build": "not asserted by this static check",
-  "comparator": "not run by this static check",
-  "proof_file_count": 20,
-  "max_proof_file_lines": 458,
-  "proof_placeholder_scan_clear": true,
-  "all_proof_files_use_module_system": true
+  "lean_file_count": 71,
+  "max_lean_file_lines": 1344,
+  "all_lean_files_use_module_system": true,
+  "all_lean_files_within_10000_lines": true,
+  "schema_validation": "passed pinned v0.4 schema",
+  "full_geometric_build": "pending",
+  "full_geometric_comparator": "pending"
 }

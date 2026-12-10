@@ -5,14 +5,12 @@ public import Lollipop.RegionFormula
 @[expose] public section
 
 /-!
-# The actual Euclidean target and one geometric lemma
+# The Euclidean statement and initial intersection lemmas
 
-The target counts connected components of the complement of circles and
-outward radial rays in the real plane. It is deliberately distinct from the
-proved graph theorem. `GeometricClaim` is a proposition, not a theorem.
+The target counts actual connected components of the complement of circles
+and outward radial rays in the real plane. The complete proof of
+`GeometricClaim` is assembled in `Lollipop.GeometrySolution`.
 
-The quadratic lemma below is a proved ingredient from the geometric argument;
-it does not claim to establish all pair bounds or the topological bridges.
 -/
 
 namespace Lollipop.Geometry
@@ -50,8 +48,7 @@ def HasRegionMaximum (n k : ℕ) : Prop :=
   (∀ A : Fin n → Lollipop, Finite (Regions A) ∧ Nat.card (Regions A) ≤ k) ∧
   ∃ A : Fin n → Lollipop, Finite (Regions A) ∧ Nat.card (Regions A) = k
 
-/-- The full original problem. No theorem proving this proposition is
-asserted by the graph-only Palomar package. -/
+/-- The full original Euclidean problem, with finiteness and attainment. -/
 def GeometricClaim : Prop := ∀ n : ℕ, HasRegionMaximum n (regionFormula n)
 
 def projectedCenter (A B : Lollipop) : ℝ :=

@@ -11,6 +11,7 @@ noncomputable section
 namespace Lollipop.PlaneTopology
 
 open Set Function
+open scoped Classical
 
 variable {X : Type*} [TopologicalSpace X]
 
@@ -22,8 +23,7 @@ theorem isClopen_cutComponentFiber (s t : Set X) [Finite (ConnectedComponents (�
   have hf : Continuous (fun x : ↥(s \ t) =>
       ConnectedComponents.mk (⟨x.val, x.property.1⟩ : ↥s)) :=
     ConnectedComponents.continuous_coe.comp (continuous_subtype_val.subtype_mk _)
-  exact (show IsClopen ({C} : Set (ConnectedComponents (↥s))) from
-    ⟨isClosed_discrete _, isOpen_discrete _⟩).preimage hf
+  exact (isClopen_discrete ({C} : Set (ConnectedComponents (↥s)))).preimage hf
 
 theorem cutComponentFiber_pairwise (s t : Set X) :
     Pairwise (Disjoint on (cutComponentFiber s t)) := by

@@ -70,8 +70,9 @@ theorem semicirclePoint_injective (A : Lollipop) (sign : ℝ) :
   intro s t h
   have h' := congrArg (stemCoordinate A) h
   rw [stemCoordinate_semicirclePoint, stemCoordinate_semicirclePoint] at h'
+  have h'' := mul_left_cancel₀ (ne_of_gt A.radius_pos) h'
   apply Subtype.ext
-  nlinarith only [h', A.radius_pos]
+  linarith only [h'']
 
 theorem semicirclePoint_mem_circle (A : Lollipop) {sign : ℝ} (hsign : sign ^ 2 = 1)
     (t : unitInterval) : semicirclePoint A sign t ∈ circle A := by
@@ -182,11 +183,12 @@ theorem invertedSemicirclePath_injective (A : Lollipop) (p : ℂ)
 
 theorem direction_complex_ne_zero (A : Lollipop) : pointComplex A.direction ≠ 0 := by
   intro h
-  have hzero : A.direction = (0, 0) := by
-    apply pointComplex.injective
-    simpa [pointComplex] using h
+  have hre : A.direction.1 = 0 := by
+    simpa [pointComplex] using congrArg Complex.re h
+  have him : A.direction.2 = 0 := by
+    simpa [pointComplex] using congrArg Complex.im h
   have hu := A.direction_unit
-  rw [hzero] at hu
+  rw [hre, him] at hu
   norm_num at hu
 
 def rayDenominator (A : Lollipop) (p : ℂ) (s : unitInterval) : ℂ :=
@@ -271,7 +273,8 @@ theorem invertedRayPath_range (A : Lollipop) (p : ℂ) (hp : p ∉ complexCarrie
       refine ⟨radialPoint A (A.radius + (1 - (s : ℝ)) / (s : ℝ)), ?_, ?_⟩
       · exact ⟨_, le_add_of_nonneg_right
           (div_nonneg (sub_nonneg.mpr s.property.2) hspos.le), rfl⟩
-      · change _ = (s : ℝ) / rayDenominator A p s
+      · change (pointComplex (radialPoint A (A.radius + (1 - (s : ℝ)) / (s : ℝ))) - p)⁻¹ =
+          (s : ℝ) / rayDenominator A p s
         rw [pointComplex_radialPoint]
         have hden := rayDenominator_ne_zero A p hp s
         dsimp [rayDenominator] at hden ⊢
@@ -297,7 +300,7 @@ theorem invertedRayPath_range (A : Lollipop) (p : ℂ) (hp : p ∉ complexCarrie
         field_simp [hnonzero]
         ring
       refine ⟨s, ?_⟩
-      change (s : ℝ) / rayDenominator A p s = _
+      change (s : ℝ) / rayDenominator A p s = (pointComplex (radialPoint A t) - p)⁻¹
       rw [← hparam, pointComplex_radialPoint]
       have hden := rayDenominator_ne_zero A p hp s
       dsimp [rayDenominator] at hden ⊢
