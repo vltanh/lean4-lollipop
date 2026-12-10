@@ -99,7 +99,7 @@ theorem weightedDegree_sub_ge_of_induced_free
     (hbc : H.Adj b c) :
     m c ≤ weightedDegree H m b - weightedDegree H m x :=
   weightedDegree_sub_ge_of_neighbor_inclusion H m hm
-    (fun y hxy =>
+    (fun _ hxy =>
       (neighbor_inclusion_of_induced_free H hP4 hTwo hxb hxc hbc hxy).1)
     hbc hxc
 

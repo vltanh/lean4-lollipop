@@ -80,9 +80,9 @@ theorem base_anchors_avoid (i j : Fin 4) (hij : i ≠ j) :
     · norm_num [baseLollipop, radialPoint, sqDist] at hc
     · have hx := congrArg Prod.fst hp
       have hy := congrArg Prod.snd hp
-      norm_num [baseLollipop, radialPoint] at hx <;>
-        norm_num [baseLollipop, radialPoint] at hy <;>
-        norm_num [baseLollipop, radialPoint] at ht <;> linarith
+      simp only [baseLollipop, radialPoint, Matrix.cons_val_zero',
+        Matrix.cons_val_succ'] at hx hy ht
+      linarith
 
 theorem base_rayCircle_two (i j : Fin 4) (hij : i ≠ j)
     (hexception : ¬ (i = 1 ∧ j = 0)) :
@@ -132,9 +132,9 @@ theorem base_pair_crossings (i j : Fin 4) (hij : i ≠ j) :
     simpa using base_pair_zero_one
   by_cases h10 : i = 1 ∧ j = 0
   · rcases h10 with ⟨rfl, rfl⟩
-    rw [if_pos (Or.inr ⟨rfl, rfl⟩), Set.inter_comm]
+    rw [ite_eq_left (Or.inr ⟨rfl, rfl⟩), Set.inter_comm]
     exact base_pair_zero_one
-  rw [if_neg (not_or.mpr ⟨h01, h10⟩)]
+  rw [ite_eq_right (not_or.mpr ⟨h01, h10⟩)]
   rw [carrier_intersection_encard_eq_sum _ _
     (base_anchors_avoid i j hij) (base_anchors_avoid j i hij.symm)]
   rw [base_circleCircle_two i j hij,

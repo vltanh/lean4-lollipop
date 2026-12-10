@@ -31,9 +31,9 @@ theorem finite_totalCrossings_le_graph_allowance {n : ℕ} (A : Fin n → Lollip
     apply Finset.sum_le_sum
     intro j _
     by_cases hij : i < j
-    · simp only [if_pos hij]
+    · simp only [ite_eq_left hij]
       exact finite_carrier_inter_pair_bound A i j (hfinite i j (ne_of_lt hij))
-    · simp only [if_neg hij, le_refl]
+    · simp only [ite_eq_right hij, le_refl]
   have hsplit (i j : Fin n) : (if i < j then 4 + W i j else 0) =
       4 * (if i < j then (1 : ℤ) else 0) + (if i < j then W i j else 0) := by
     by_cases hij : i < j <;> simp [hij]

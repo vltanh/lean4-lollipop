@@ -1,0 +1,24 @@
+\begin{tikzpicture}[x=0.135cm,y=0.135cm, line cap=round,
+    every node/.style={font=\small}, >={Stealth[length=4pt,width=4pt]}]
+  \definecolor{typeOne}{HTML}{235E8D}
+  \definecolor{typeTwo}{HTML}{843C79}
+  \definecolor{typeThree}{HTML}{287756}
+  \definecolor{typeFour}{HTML}{AD5A20}
+  \path[use as bounding box] (-21.7,-19.2) rectangle (19.3,19.2);
+  \foreach \x/\y/\r/\u/\v/\t/\ink/\i in {
+      -10.9/0.44/10/1/0/28.8/typeOne/1,
+      0/0/1/{12/13}/{5/13}/19.3/typeTwo/2,
+      7.05/-7.75/10/{-3/5}/{4/5}/30.7/typeThree/3,
+      7/8.46/10/{-3/5}/{-4/5}/30.7/typeFour/4} {
+    \coordinate (center) at (\x,\y);
+    \coordinate (anchor) at ({\x+\r*\u},{\y+\r*\v});
+    \coordinate (tip) at ({\x+\t*\u},{\y+\t*\v});
+    \draw[\ink,line width=0.85pt] (center) circle[radius=\r];
+    \draw[\ink,line width=0.85pt,->] (anchor) -- (tip);
+    \fill[\ink] (anchor) circle[radius=1.5pt];
+  }
+  \node[typeOne] at (-15,-1.5) {$1$};
+  \node[typeTwo] at (4.3,3) {$2$};
+  \node[typeThree] at (10,-10.2) {$3$};
+  \node[typeFour] at (10,10.5) {$4$};
+\end{tikzpicture}

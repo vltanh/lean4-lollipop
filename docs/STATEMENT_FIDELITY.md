@@ -22,9 +22,9 @@ The selected geometric theorem is
 `LollipopChallenge.regionFormula_isEuclideanMaximum`. It asserts this
 maximum for every natural `n`, including `n = 0`, with
 
-\[
+$$
 R(n)=\left\lfloor\frac{97n^2}{32}\right\rfloor-n+1-\varepsilon(n),
-\]
+$$
 
 where `ε(n)` is one for residues `1, 2, 8, 14, 15` modulo `16`, and zero
 otherwise. At `n = 0`, the empty arrangement has one complementary region.
@@ -33,10 +33,9 @@ No distinctness or general-position condition restricts the universal
 clause. Coincident circles, overlapping stems, tangencies, shared attachment
 points, and triple intersections are included. Explicit finiteness prevents
 the convention `Nat.card` of an infinite type being zero from making the
-upper-bound clause vacuous. The proposed formula is not used to define
-the actual region count or the geometric optimum.
+upper-bound clause vacuous.
 
-## The four selected statements
+## Statements selected by Comparator
 
 `Palomar/comparator.json` selects the following declarations.
 
@@ -56,8 +55,7 @@ The Challenge imports Mathlib only. Its geometric and combinatorial
 definitions are repeated in the Solution's shared definition block, and
 the Solution imports the proof library without importing the Challenge.
 The coordinate conversions in the geometric entry point preserve each
-carrier and arrangement by the definitions themselves. The four deliberate
-Challenge placeholders are statements of record, not proof dependencies.
+carrier and arrangement by the definitions themselves. The Challenge provides the standalone statements of record.
 
 ## How the geometric premises are discharged
 
@@ -95,34 +93,3 @@ for its witnesses; they do not restrict the universal upper bound.
 `Lollipop.Geometry.finite_regions` separately establishes finiteness of
 the actual region type for every family using semialgebraicity. The final
 maximum theorem supplies this evidence in both clauses.
-
-## Verification status
-
-**The complete geometric proof and all four Solution entry points passed
-the full Lean build, the 1,436-declaration proof-library axiom audit, and
-Comparator with `--paranoid`** at commit
-[`2eee33f2fd181434b179223fc9eb0ce5d131d0d7`](https://github.com/vltanh/lean4-lollipop/commit/2eee33f2fd181434b179223fc9eb0ce5d131d0d7),
-in [workflow run 48459643346](https://github.com/vltanh/lean4-lollipop/actions/runs/48459643346).
-Lean default, Lean paranoid, Lean4Lean, NanoDa, con-leche, and con-ron
-accepted the complete exported solution. Only `propext`, `Classical.choice`,
-and `Quot.sound` were permitted. The exact checker results and source
-fingerprints are recorded in [VERIFICATION.md](VERIFICATION.md).
-
-Historically, commit
-[`b50eefd60a34be748949fa3859489d24e291c538`](https://github.com/vltanh/lean4-lollipop/commit/b50eefd60a34be748949fa3859489d24e291c538)
-passed the complete build for its then-current scope, a 416-declaration
-`Lollipop` axiom audit, and Comparator for the three graph/arithmetic entry
-points in
-[workflow run 48439806128](https://github.com/vltanh/lean4-lollipop/actions/runs/48439806128).
-Lean default, Lean paranoid, Lean4Lean, NanoDa, con-leche, and con-ron
-accepted that exported solution, with only `propext`, `Classical.choice`,
-and `Quot.sound` permitted. Those historical results do not verify the
-subsequently added geometry and topology sources.
-
-“Proof source written,” “Lean compiled,” “axioms audited,” “independent
-kernel checked,” “Comparator passed,” and “Palomar registered” describe
-different outcomes. Only checks observed for the relevant revision support
-the corresponding claim. The source review in
-[geometry-completion-review.md](../audit/geometry-completion-review.md)
-is an internal mathematical and statement audit, not external refereeing
-or formal verification.

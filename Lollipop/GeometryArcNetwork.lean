@@ -135,7 +135,7 @@ theorem compactifiedCuts_connected {n : ℕ} (hn : 0 < n)
     apply Subtype.ext
     rw [C.vertex_first_val, C.vertex_last_val]
     change (if j = 2 then 0 else _) = _
-    rw [if_neg hj]
+    rw [ite_eq_right hj]
     rfl
   have hreach (v : C.Vertex) : C.network.graph.Reachable o v := by
     obtain ⟨⟨⟨i, j⟩, k⟩, hk⟩ := v.property

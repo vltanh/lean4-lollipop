@@ -88,13 +88,15 @@ theorem circleBilinear_circleVector (A B : Lollipop) :
   have hb : B.radius ≠ 0 := ne_of_gt B.radius_pos
   rw [circleBilinear_apply]
   dsimp [circleVector, sqDist]
-  field_simp [ha, hb] <;> ring
+  field_simp [ha, hb]
+  ring
 
 theorem circleBilinear_circleVector_self (A : Lollipop) :
     circleBilinear (circleVector A) (circleVector A) = 1 := by
   rw [circleBilinear_circleVector]
   dsimp [sqDist]
-  field_simp [ne_of_gt A.radius_pos] <;> ring
+  field_simp [ne_of_gt A.radius_pos]
+  ring
 
 /-- Crossing circles at an obtuse consistently oriented angle have pairing
 strictly between minus one and zero. -/

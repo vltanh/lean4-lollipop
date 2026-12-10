@@ -58,7 +58,7 @@ private theorem term_le_one (D E : SimpleGraph V) (m : V → ℤ)
     pairWeight D E x y * m x * m y ≤ m x * m y := by
   classical
   have hw : pairWeight D E x y ≤ 1 := by
-    simp only [pairWeight, hxy, if_false, false_and]
+    simp only [pairWeight, hxy, ite_false, false_and]
     split_ifs <;> norm_num
   simpa only [one_mul] using weighted_coefficient_le _ 1 _ _ hw (hm x) (hm y)
 
@@ -135,7 +135,7 @@ private theorem missing_edge_fin_four (D : SimpleGraph (Fin 4))
       ¬ D.Adj 1 2 ∨ ¬ D.Adj 1 3 ∨ ¬ D.Adj 2 3 := by
   classical
   by_contra h
-  push_neg at h
+  push Not at h
   obtain ⟨h01, h02, h03, h12, h13, h23⟩ := h
   apply hD Finset.univ
   refine ⟨?_, by simp⟩

@@ -38,7 +38,7 @@ theorem finite_components_of_connected_cover {X ι : Type*} [TopologicalSpace X]
     have hx : x.val ∈ ⋃ i, C i := hcover ▸ x.property
     obtain ⟨i, hi⟩ := Set.mem_iUnion.mp hx
     refine ⟨i, ?_⟩
-    letI : PreconnectedSpace (C i) := Subtype.preconnectedSpace (hC i).2
+    let : PreconnectedSpace (C i) := Subtype.preconnectedSpace (hC i).2
     let incl : C i → S := fun y => ⟨y.val, hsub i y.property⟩
     have hcont : Continuous incl := continuous_subtype_val.subtype_mk (fun y => hsub i y.property)
     have hpre : IsPreconnected (Set.range incl) := isPreconnected_range hcont
@@ -78,7 +78,7 @@ theorem finite_components_finite_union_preconnected {X : Type*} [TopologicalSpac
     Finite (ConnectedComponents (↥(F ∪ C))) ∧
       Nat.card (ConnectedComponents (↥(F ∪ C))) ≤ F.ncard + if C.Nonempty then 1 else 0 := by
   classical
-  letI : Finite F := hF.to_subtype
+  let : Finite F := hF.to_subtype
   by_cases hc : C.Nonempty
   · let cover : F ⊕ Unit → Set X := Sum.elim (fun p => {p.val}) (fun _ => C)
     have hpre (i : F ⊕ Unit) : IsPreconnected (cover i) := by
@@ -100,7 +100,7 @@ theorem finite_components_finite_union_preconnected {X : Type*} [TopologicalSpac
         | inr u => exact Or.inr hi
     have h := finite_components_of_preconnected_cover (F ∪ C) cover hpre hcover
     refine ⟨h.1, ?_⟩
-    simpa only [Nat.card_sum, Nat.card_coe_set_eq, Nat.card_unique, if_pos hc] using h.2
+    simpa only [Nat.card_sum, Nat.card_coe_set_eq, Nat.card_unique, ite_eq_left hc] using h.2
   · have hempty : C = ∅ := Set.not_nonempty_iff_eq_empty.mp hc
     have hcover : F ∪ C = ⋃ p : F, ({p.val} : Set X) := by
       rw [hempty, Set.union_empty]
@@ -115,7 +115,7 @@ theorem finite_components_finite_union_preconnected {X : Type*} [TopologicalSpac
     have h := finite_components_of_preconnected_cover (F ∪ C) (fun p : F => {p.val})
       (fun _ => isPreconnected_singleton) hcover
     refine ⟨h.1, ?_⟩
-    simpa only [Nat.card_coe_set_eq, if_neg hc, add_zero] using h.2
+    simpa only [Nat.card_coe_set_eq, ite_eq_right hc, add_zero] using h.2
 
 theorem convex_openStem (A : Lollipop) : Convex ℝ (openStem A) := by
   intro p hp q hq a b ha hb hab
@@ -244,7 +244,7 @@ theorem near_pairPieceCount_le_four (A B : Lollipop) (hcc : (circle A ∩ circle
       ⟨openStem_subset_stem A hp.1, openStem_subset_stem B hp.2⟩
     rw [hdisj] at hp'
     exact hp'
-  have hzero : stemOverlapIndicator A B = 0 := by simp only [stemOverlapIndicator, if_neg hoverlap]
+  have hzero : stemOverlapIndicator A B = 0 := by simp only [stemOverlapIndicator, ite_eq_right hoverlap]
   omega
 
 theorem intriguing_pairPieceCount_le_five (A B : Lollipop) (hcc : (circle A ∩ circle B).Finite)
@@ -287,21 +287,21 @@ theorem pairPieceCount_le_pairWeight {V : Type*} (A : V → Lollipop) (i j : V)
   by_cases hD : (stemGraph A).Adj i j
   · by_cases hE : (closedCircleGraph A).Adj i j
     · have hcard := pairPieceCount_le_seven (A i) (A j) hcc
-      simp only [_root_.Lollipop.pairWeight, if_pos hD, if_pos hE, if_pos (And.intro hD hE)]
+      simp only [_root_.Lollipop.pairWeight, ite_eq_left hD, ite_eq_left hE, ite_eq_left (And.intro hD hE)]
       omega
     · have hcard := intriguing_pairPieceCount_le_five (A i) (A j) hcc hE
-      simp only [_root_.Lollipop.pairWeight, if_pos hD, if_neg hE,
-        if_neg (show ¬ ((stemGraph A).Adj i j ∧ (closedCircleGraph A).Adj i j) from fun h' => hE h'.2)]
+      simp only [_root_.Lollipop.pairWeight, ite_eq_left hD, ite_eq_right hE,
+        ite_eq_right (show ¬ ((stemGraph A).Adj i j ∧ (closedCircleGraph A).Adj i j) from fun h' => hE h'.2)]
       omega
   · have hclose : 0 ≤ planeInner (A i).direction (A j).direction := le_of_not_gt hD
     by_cases hE : (closedCircleGraph A).Adj i j
     · have hcard := close_pairPieceCount_le_five (A i) (A j) hcc hclose
-      simp only [_root_.Lollipop.pairWeight, if_neg hD, if_pos hE,
-        if_neg (show ¬ ((stemGraph A).Adj i j ∧ (closedCircleGraph A).Adj i j) from fun h' => hD h'.1)]
+      simp only [_root_.Lollipop.pairWeight, ite_eq_right hD, ite_eq_left hE,
+        ite_eq_right (show ¬ ((stemGraph A).Adj i j ∧ (closedCircleGraph A).Adj i j) from fun h' => hD h'.1)]
       omega
     · have hcard := close_intriguing_pairPieceCount_le_four (A i) (A j) hcc hclose hE
-      simp only [_root_.Lollipop.pairWeight, if_neg hD, if_neg hE,
-        if_neg (show ¬ ((stemGraph A).Adj i j ∧ (closedCircleGraph A).Adj i j) from fun h' => hD h'.1)]
+      simp only [_root_.Lollipop.pairWeight, ite_eq_right hD, ite_eq_right hE,
+        ite_eq_right (show ¬ ((stemGraph A).Adj i j ∧ (closedCircleGraph A).Adj i j) from fun h' => hD h'.1)]
       omega
 
 abbrev PairComponents (A B : Lollipop) := ConnectedComponents (↥(carrier A ∩ carrier B))
@@ -387,7 +387,7 @@ theorem exists_finite_preconnected_component_cover {X : Type*} [TopologicalSpace
     ∃ C : Fin (Nat.card (ConnectedComponents (↥S))) → Set X,
       (∀ i, IsPreconnected (C i)) ∧ (∀ i, (C i).Nonempty) ∧ (⋃ i, C i) = S := by
   classical
-  letI : Fintype (ConnectedComponents (↥S)) := Fintype.ofFinite _
+  let : Fintype (ConnectedComponents (↥S)) := Fintype.ofFinite _
   let e : Fin (Nat.card (ConnectedComponents (↥S))) ≃ ConnectedComponents (↥S) :=
     (Fintype.equivFinOfCardEq (Nat.card_eq_fintype_card.symm)).symm
   let p (q : ConnectedComponents (↥S)) : S := (ConnectedComponents.surjective_coe q).choose
@@ -423,7 +423,7 @@ theorem pair_finite_preconnected_cover {V : Type*} (A : V → Lollipop) (i j : V
       (⋃ t, C t) = carrier (A i) ∩ carrier (A j) ∧
       (k : ℤ) ≤ 4 + _root_.Lollipop.pairWeight (stemGraph A) (closedCircleGraph A) i j := by
   have h := pairComponents_bound A i j
-  letI : Finite (PairComponents (A i) (A j)) := h.1
+  let : Finite (PairComponents (A i) (A j)) := h.1
   obtain ⟨C, hpre, hnonempty, hcover⟩ :=
     exists_finite_preconnected_component_cover (carrier (A i) ∩ carrier (A j))
   exact ⟨Nat.card (PairComponents (A i) (A j)), C, hpre, hnonempty, hcover, h.2⟩
@@ -447,9 +447,9 @@ theorem totalPairComponents_le_graph_allowance {n : ℕ} (A : Fin n → Lollipop
     apply Finset.sum_le_sum
     intro j _
     by_cases hij : i < j
-    · simp only [if_pos hij]
+    · simp only [ite_eq_left hij]
       exact (pairComponents_bound A i j).2
-    · simp only [if_neg hij, le_refl]
+    · simp only [ite_eq_right hij, le_refl]
   have hsplit (i j : Fin n) : (if i < j then 4 + W i j else 0) =
       4 * (if i < j then (1 : ℤ) else 0) + (if i < j then W i j else 0) := by
     by_cases hij : i < j <;> simp [hij]

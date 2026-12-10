@@ -82,7 +82,7 @@ theorem energy_two_coloring_identity (D E : SimpleGraph V)
     · subst y
       simp only [ite_true]
       ring
-    · simp only [if_neg hxy]
+    · simp only [ite_eq_right hxy]
       ring
   have hproduct (f : V → ℤ) :
       (∑ x, ∑ y, f x * f y) = (∑ x, f x) ^ 2 := by

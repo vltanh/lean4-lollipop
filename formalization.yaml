@@ -1,150 +1,107 @@
-# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json
 version: v0.4
 project:
-  name: The unrestricted lollipop region maximum
-  description: For every natural n, arbitrary Euclidean circles with outward radial rays have
-    at most floor(97 n^2 / 32) - n + 1 minus the residue correction, and an actual arrangement
-    attains that value. The correction is one for residues 1, 2, 8, 14, and 15 modulo 16 and
-    zero otherwise. The statement counts actual connected components, asserts their finiteness,
-    and includes coincident circles, overlapping rays, tangencies, triple points, and n=0.
-    Supporting results establish the unrestricted K4-free/K5-free two-graph bound and its
-    exact integer and graph maxima. Observed compilation, axiom-audit, statement-comparison,
-    and independent-kernel results are recorded in the verification record.
+  name: The maximum number of regions cut by lollipops
+  description: >-
+    The maximum number of complementary regions of n Euclidean circles with
+    outward radial rays is floor(97 n^2 / 32) - n + 1, less one when n is
+    congruent to 1, 2, 8, 14, or 15 modulo 16. The bound holds for arbitrary
+    positive radii, centers, and unit directions, and is attained at every
+    size. A two-graph inequality for a K4-free graph and a K5-free graph
+    gives the upper bound. A four-cluster arrangement realizes it.
   authors:
   - The-Anh Vu-Le
   responsible_maintainers:
   - The-Anh Vu-Le
   license: Apache-2.0
 classification:
-  arxiv:
-  - math.CO
-  - math.MG
-  msc2020:
-  - 05C35
-  - 52C30
+  arxiv: [math.CO, math.MG]
+  msc2020: ["05C35", "52C30"]
 sources:
-- title: 'The lollipop problem: an all-n proof draft'
-  type: other
-  location: docs/PROOF.md, Sections 1–6; docs/GEOMETRIC_CONSTRUCTION.md
-  relationship: formalizes
-  note: User-directed research manuscript included in this repository. The known formula and
-    lower construction retain their literature credit. The proposed contribution is the unrestricted
-    upper bound and its full geometric formalization. Research priority for the proof has
-    not been established.
+- title: The maximum number of regions cut by lollipops
+  type: original-proof
+  location: docs/paper/main.pdf
+  relationship: other
+  note: >-
+    The manuscript gives the unrestricted two-graph inequality, the integer
+    maximum, the region count with overlaps, and geometric attainment.
 - title: A Two-Graph Refinement of Paulsen's Lollipop Bounds
-  authors:
-  - Siddhartha Mahajan
-  - Paras Chopra
+  authors: [Siddhartha Mahajan, Paras Chopra]
   id: https://arxiv.org/abs/2606.06064v1
   type: paper
   relationship: background
   author_endorsement: not-contacted
   note: Two-graph reduction, finite-case bounds, and the four-cluster construction.
 - title: The Lollipop Problem
-  authors:
-  - Matthias Paulsen
+  authors: [Matthias Paulsen]
   id: https://math.mp42.de/lollipop/
-  type: web discussion
+  type: web post
   relationship: background
   author_endorsement: not-contacted
-  note: Geometric pair obstructions and equal-radii result. No theorem about Euclidean lollipop
-    arrangements is assumed as a Lean axiom here.
+  note: Geometric pair obstructions and the equal-radius result.
 - title: Cutting a Pancake with an Exotic Knife
-  authors:
-  - David O. H. Cutler
-  - Jonas Karlsson
-  - Neil J. A. Sloane
+  authors: [David O. H. Cutler, Jonas Karlsson, Neil J. A. Sloane]
   id: https://arxiv.org/abs/2511.15864v4
   type: paper
-  location: Section 15.3, printed page 47
+  location: Section 15.3
   relationship: background
   author_endorsement: not-contacted
-  note: Credits the all-n candidate to prior independent work by Tavor Gochman and by Mahajan
-    and Chopra. The formula and lower construction are not claimed as new.
+  note: >-
+    Karlsson's base arrangement and the candidate cluster optimization,
+    credited to independent work by Tavor Gochman and by Mahajan and Chopra.
 automation:
   methods:
   - method: agent
-    models:
-    - GPT-6 Astra Pro
-    framework: ChatGPT
-    tool_setup: User-directed mathematical audit, parallel Lean proof development, primary-source
-      retrieval, and metadata/statement review.
-  notes: Material AI contributions are disclosed here. Separate agent reviews do not imply
-    human referee review, kernel checking, or registration.
+    tool_setup: Mathematical development, Lean proofs, and statement review.
+  - method: agent
+    tool_setup: Manuscript, Lean formatting, and verification with the formalize-math-paper skill.
+    cost:
+      spend_usd: not tracked
+  notes: See docs/CREDITS.md for research and formalization credits.
 status:
-  verification_record: docs/VERIFICATION.md
-  scope: Four selected declarations include the original unrestricted Euclidean region maximum,
-    with explicit finiteness and attainment, plus the exact graph and integer results. All
-    local insertion, graph, incidence, and construction premises are discharged. The complete
-    build, proof-library axiom audit, four-statement Comparator, and all six configured
-    kernel-checking modes passed at commit 2eee33f2fd181434b179223fc9eb0ce5d131d0d7
-    in workflow 48459643346. The exact evidence and source fingerprints are recorded separately.
+  scope: >-
+    The unrestricted Euclidean maximum includes finiteness, an upper bound
+    for all arrangements, and geometric attainment. Supporting declarations
+    give the two-graph inequality and the exact integer and graph maxima.
+  axioms: [propext, Classical.choice, Quot.sound]
   main_results:
-  - declaration: LollipopChallenge.twoGraph_bound
-    file: Palomar/Solution.lean
-    comparator_config: Palomar/comparator.json
-    literature_dependencies: []
-  - declaration: LollipopChallenge.graphBound_isGreatest
-    file: Palomar/Solution.lean
-    comparator_config: Palomar/comparator.json
-    literature_dependencies: []
-  - declaration: LollipopChallenge.graphBound_isGreatest_graphs
-    file: Palomar/Solution.lean
-    comparator_config: Palomar/comparator.json
-    literature_dependencies: []
   - declaration: LollipopChallenge.regionFormula_isEuclideanMaximum
     file: Palomar/Solution.lean
     comparator_config: Palomar/comparator.json
-    literature_dependencies: []
-fidelity:
-  divergences: The geometric statement is unrestricted and uses ordinary real-plane carriers
-    and actual connected components. The formal upper proof uses connected components of pair
-    intersections and compactified arc insertion, replacing the manuscript’s earlier informal
-    generic-position reduction. The lower construction uses a simultaneous pivot family with
-    finite parameter avoidance. The supporting graph bound is proved for arbitrary finite
-    simple graph pairs, without geometric realizability assumptions. There is no fixed-size
-    cutoff or extra geometric premise.
+  - declaration: LollipopChallenge.twoGraph_bound
+    file: Palomar/Solution.lean
+    comparator_config: Palomar/comparator.json
+  - declaration: LollipopChallenge.graphBound_isGreatest_graphs
+    file: Palomar/Solution.lean
+    comparator_config: Palomar/comparator.json
+  - declaration: LollipopChallenge.graphBound_isGreatest
+    file: Palomar/Solution.lean
+    comparator_config: Palomar/comparator.json
 review:
   status: agent-reviewed
-  notes: Separate source reviews checked statement fidelity, the unrestricted pair allowance,
-    compactification and component gluing, the all-size geometric construction, and arithmetic.
-    The full geometric proof passed compilation, the 1436-declaration axiom audit, all four
-    Comparator statements, and all six configured kernel-checking modes at commit
-    2eee33f2fd181434b179223fc9eb0ce5d131d0d7 in workflow 48459643346. See docs/VERIFICATION.md
-    for observed evidence and the separate historical graph-only record. No human referee
-    approval or Palomar registration is claimed.
+  notes: See docs/STATEMENT_FIDELITY.md for statement alignment and docs/VERIFICATION.md for kernel checks.
 alignment:
   statements:
-  - source: docs/PROOF.md, Section 3
-    lean: LollipopChallenge.twoGraph_bound
-    module: Palomar.Solution
-    note: Unrestricted K4-free/K5-free two-graph upper bound.
-  - source: docs/PROOF.md, Section 5
-    lean: LollipopChallenge.graphBound_isGreatest
-    module: Palomar.Solution
-    note: Exact four-cluster optimization, including attainment for every n.
-  - source: docs/PROOF.md, Sections 3 and 5
-    lean: LollipopChallenge.graphBound_isGreatest_graphs
-    module: Palomar.Solution
-    note: Exact graph maximum, with an explicit four-cluster realization on Fin n for every
-      n.
-  - source: docs/PROOF.md, Sections 1–6; docs/GEOMETRIC_CONSTRUCTION.md
+  - source: docs/paper/main.pdf, the Euclidean maximum theorem
     lean: LollipopChallenge.regionFormula_isEuclideanMaximum
     module: Palomar.Solution
-    note: Actual unrestricted Euclidean maximum for every n, with explicit region finiteness
-      and geometric attainment.
-acknowledgements: Lean, Mathlib, TauCeti, the credited PaperLib planar-drawing formalization,
-  and the lollipop literature cited above. The known formula, geometric obstruction framework,
-  and lower construction retain their original attribution. Vendored upstream source and license
-  notices are preserved.
+    note: Finiteness, universal upper bound, and attainment for arbitrary lollipops.
+  - source: docs/paper/main.pdf, the two-graph bound theorem
+    lean: LollipopChallenge.twoGraph_bound
+    module: Palomar.Solution
+    note: Universal K4-free and K5-free two-graph bound.
+  - source: docs/paper/main.pdf, the graph maximum theorem
+    lean: LollipopChallenge.graphBound_isGreatest_graphs
+    module: Palomar.Solution
+    note: Exact maximum with attaining graphs on Fin n.
+  - source: docs/paper/main.pdf, the integer maximum theorem
+    lean: LollipopChallenge.graphBound_isGreatest
+    module: Palomar.Solution
+    note: Exact quartet maximum with attaining multiplicities.
 related_formalizations:
 - id: https://github.com/TauCetiProject/TauCeti/tree/d91980bdc255e6e50506be147ad9bcb88eb9fcc0
   relationship: builds-on
-  note: Pinned Lean v4.36.0 library. Uses actual semialgebraic component finiteness, planar
-    nonseparation, crosscut topology, and puncture connectivity; all dependencies are proved
-    Lean declarations.
+  note: Semialgebraic component finiteness, planar nonseparation, crosscuts, and puncture connectivity.
 - id: https://github.com/google-deepmind/formal-papers/tree/4573418837ba257bb7b870b5536c64527b803642
   relationship: builds-on
-  note: Seven exact vendored PaperLib modules supply Euler’s formula for actual planar drawings
-    and its path/subdivision dependencies. Apache-2.0 notices and hashes are retained under
-    third_party.
+  note: Euler's formula for planar drawings and its path and subdivision dependencies.

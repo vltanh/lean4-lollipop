@@ -17,7 +17,7 @@ namespace Lollipop
 
 open Finset
 
-variable {V : Type*} [Fintype V] [DecidableEq V]
+variable {V : Type*} [Fintype V]
 
 /-- The bilinear form associated with an integer matrix. -/
 def bilinear (W : V → V → ℤ) (a b : V → ℤ) : ℤ :=
@@ -326,6 +326,8 @@ theorem no_convex_direction {n : ℕ} {W : V → V → ℤ} {m z : V → ℤ}
   have hminimal := hopt.minimal _ ht heq
   omega
 
+variable [DecidableEq V]
+
 /-- A unit coordinate vector. -/
 def basis (a : V) : V → ℤ := fun i => if i = a then 1 else 0
 
@@ -358,6 +360,7 @@ def unitDirection (a b : V) : V → ℤ := basis b - basis a
 @[simp] theorem sum_unitDirection (a b : V) : ∑ i, unitDirection a b i = 0 := by
   simp [unitDirection, Pi.sub_apply, Finset.sum_sub_distrib]
 
+omit [Fintype V] in
 theorem unitDirection_ternary (a b : V) (i : V) :
     unitDirection a b i = -1 ∨ unitDirection a b i = 0 ∨
       unitDirection a b i = 1 := by
@@ -403,14 +406,14 @@ theorem admissible_transfer_one {n : ℕ} {m : V → ℤ}
   · intro i
     by_cases hia : i = a
     · subst i
-      simp only [shift, unitDirection, Pi.sub_apply, basis, if_pos rfl,
-        if_neg hab, one_mul, zero_sub]
+      simp only [shift, unitDirection, Pi.sub_apply, basis,
+        ite_eq_right hab, one_mul, zero_sub]
       omega
     · by_cases hib : i = b
       · subst i
         have hmb := hm.1 b
-        simp only [shift, unitDirection, Pi.sub_apply, basis, if_pos rfl,
-          if_neg hab.symm, one_mul, sub_zero]
+        simp only [shift, unitDirection, Pi.sub_apply, basis,
+          ite_eq_right hab.symm, one_mul, sub_zero]
         omega
       · have hmi := hm.1 i
         simpa [shift, unitDirection, basis, hia, hib] using hmi
@@ -436,6 +439,7 @@ theorem energy_fourDirection {W : V → V → ℤ}
   simp only [hW b a, hW c a, hW d a, hW c b, hW d b, hW d c]
   ring
 
+omit [Fintype V] in
 theorem fourDirection_ternary {a b c d : V}
     (hab : a ≠ b) (hac : a ≠ c) (had : a ≠ d)
     (hbc : b ≠ c) (hbd : b ≠ d) (hcd : c ≠ d) (i : V) :

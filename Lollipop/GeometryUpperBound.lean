@@ -21,10 +21,10 @@ theorem actual_regions_le_totalPairComponents {n : ℕ} (A : Fin n → Lollipop)
     Nat.card (Regions A) ≤ n + 1 + totalPairComponents A := by
   apply actual_regions_le_totalPairComponents_of_insertion _ A
   intro K hK _hConnected hzero X p hp hfinite _hwhole hr ha hb
-  letI := hfinite
-  letI := hr
-  letI := ha
-  letI := hb
+  let := hfinite
+  let := hr
+  let := ha
+  let := hb
   exact (compactified_lollipop_insertion_le_components K hK hzero X p hp).2
 
 /-- The region bound has no position, distinctness, or finite-intersection

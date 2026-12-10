@@ -55,9 +55,9 @@ theorem exists_cluster_parameters (ε : ℝ) (hpos : 0 < ε)
         apply Set.finite_iUnion
         intro j
         by_cases hij : i = j
-        · simp only [if_pos hij]
+        · simp only [ite_eq_left hij]
           exact Set.finite_empty
-        · simp only [if_neg hij]
+        · simp only [ite_eq_right hij]
           exact finite_cluster_pair ε hε _ _ _ _ (ht i) (ht j)
             (fun h => hij (hinj h))
       let points : Set Point := crossings ∪ Set.range (fun i => antipode (old i))
@@ -77,7 +77,7 @@ theorem exists_cluster_parameters (ε : ℝ) (hpos : 0 < ε)
         apply Or.inl
         apply Set.mem_iUnion.mpr
         refine ⟨i, Set.mem_iUnion.mpr ⟨j, ?_⟩⟩
-        simpa only [if_neg hij, Set.mem_inter_iff] using And.intro hi hj
+        simpa only [ite_eq_right hij, Set.mem_inter_iff] using And.intro hi hj
       refine ⟨Fin.cons a t, ?_, ?_, ?_, ?_⟩
       · intro i
         cases i using Fin.cases with
@@ -164,12 +164,12 @@ theorem exists_cluster_arrangement (n : ℕ) (c : Fin n → Fin 4) :
       · exact anchor_avoids_of_strict_stems _ _ hp.2.1 hp.2.2.1.2.1
   · intro i j hij
     by_cases hc : c i = c j
-    · rw [if_pos hc]
+    · rw [ite_eq_left hc]
       change (carrier (tiltedCopy (baseLollipop (c i)) (t i)) ∩
         carrier (tiltedCopy (baseLollipop (c j)) (t j))).encard = 4
       rw [← hc]
       exact tiltedCopy_pair_crossings _ _ _ (fun h => hij (hinj h))
-    · rw [if_neg hc]
+    · rw [ite_eq_right hc]
       exact (hε (c i) (c j) hc (t i) (t j) (ht i) (ht j)).encard_eq
 
 end Lollipop.Geometry

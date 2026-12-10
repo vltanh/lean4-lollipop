@@ -59,7 +59,7 @@ theorem mem_stem_iff (A : Lollipop) (p : Point) :
 theorem mem_carrier_iff (A : Lollipop) (p : Point) :
     p ∈ carrier A ↔ sqDist p A.center = A.radius ^ 2 ∨
       (stemEquation A p = 0 ∧ A.radius ≤ stemCoordinate A p) := by
-  simp only [carrier, mem_union, mem_setOf_eq, mem_stem_iff]
+  simp only [carrier, mem_union, mem_ofPred_eq, mem_stem_iff]
 
 theorem continuous_sqDist_left (q : Point) : Continuous (fun p => sqDist p q) := by
   unfold sqDist
@@ -111,7 +111,7 @@ theorem isSemialgebraic_carrier_coordinates (A : Lollipop) :
       (TauCeti.isSemialgebraic_eval_nonneg r))
   convert h using 1
   ext x
-  simp only [mem_carrier_iff, mem_union, mem_inter_iff, mem_setOf_eq]
+  simp only [mem_carrier_iff, mem_union, mem_inter_iff, mem_ofPred_eq]
   simp [p, q, r, coordinatePoint, sqDist, stemEquation, stemCoordinate,
     sub_eq_zero, sub_nonneg]
 
@@ -166,7 +166,7 @@ noncomputable def complementCoordinates {n : ℕ} (A : Fin n → Lollipop) :
 coincident circles, overlapping rays, tangencies, and multiple intersections. -/
 theorem finite_regions {n : ℕ} (A : Fin n → Lollipop) : Finite (Regions A) := by
   let s : Set (Fin 2 → ℝ) := {x | coordinatePoint x ∉ arrangement A}
-  haveI : Finite (ConnectedComponents s) :=
+  have : Finite (ConnectedComponents s) :=
     finite_components_of_finite_component_carriers
       (isSemialgebraic_complement_coordinates A).finite_image_connectedComponentIn
   let e := complementCoordinates A
@@ -185,7 +185,7 @@ theorem actual_regions_zero (A : Fin 0 → Lollipop) : Nat.card (Regions A) = 1 
     simp [arrangement]
   change Nat.card (ConnectedComponents (↥((arrangement A)ᶜ))) = 1
   rw [ha, Set.compl_empty]
-  haveI : ConnectedSpace (↥(Set.univ : Set Point)) :=
+  have : ConnectedSpace (↥(Set.univ : Set Point)) :=
     isConnected_iff_connectedSpace.mp isConnected_univ
   exact Nat.card_eq_one_iff_unique.mpr ⟨inferInstance, inferInstance⟩
 

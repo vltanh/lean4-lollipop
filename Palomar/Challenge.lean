@@ -46,7 +46,6 @@ noncomputable def sigma {V : Type*} [Fintype V] (D E : SimpleGraph V) : ℕ := b
   classical
   exact D.edgeFinset.card + E.edgeFinset.card + (D ⊓ E).edgeFinset.card
 
-
 /-- The exact number asserted for actual Euclidean arrangements. -/
 def regionFormula (n : ℕ) : ℕ := 97 * n ^ 2 / 32 - n + 1 - correction n
 

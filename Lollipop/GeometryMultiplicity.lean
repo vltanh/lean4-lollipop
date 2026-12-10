@@ -24,7 +24,7 @@ theorem membership_pair_count {n : ℕ} (s : Finset (Fin n)) :
     by_cases hij : i = j
     · subst j
       by_cases hi : i ∈ s <;> simp [f, g, hi]
-    · simp only [f, if_neg hij, sub_zero]
+    · simp only [f, ite_eq_right hij, sub_zero]
   have hprod : (∑ i : Fin n, ∑ j : Fin n, g i * g j) =
       (∑ i : Fin n, g i) * (∑ j : Fin n, g j) := by
     rw [Finset.sum_mul_sum]

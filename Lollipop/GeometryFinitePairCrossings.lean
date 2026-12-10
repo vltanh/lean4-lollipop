@@ -61,11 +61,13 @@ theorem circle_infinite (A : Lollipop) : (circle A).Infinite := by
     have hden' : A.radius + ((f t).1 - A.center.1) =
         2 * A.radius / (1 + t ^ 2) := by
       dsimp [f]
-      field_simp [hden t] <;> ring
+      field_simp [hden t]
+      ring
     change ((f t).2 - A.center.2) / (A.radius + ((f t).1 - A.center.1)) = t
     rw [hden']
     dsimp [f]
-    field_simp [hden t, ne_of_gt A.radius_pos] <;> ring
+    field_simp [hden t, ne_of_gt A.radius_pos]
+    ring
   have hinj : Function.Injective f := by
     intro t s h
     have hg := congrArg g h
@@ -74,7 +76,8 @@ theorem circle_infinite (A : Lollipop) : (circle A).Infinite := by
   rintro p ⟨t, rfl⟩
   change sqDist (f t) A.center = A.radius ^ 2
   dsimp [f, sqDist]
-  field_simp [hden t] <;> ring
+  field_simp [hden t]
+  ring
 
 theorem finite_circleCircle_encard_le_two (A B : Lollipop)
     (hfinite : (circle A ∩ circle B).Finite) :
@@ -375,25 +378,25 @@ theorem finite_carrier_inter_pair_bound {V : Type*} (A : V → Lollipop) (i j : 
   by_cases hD : (stemGraph A).Adj i j
   · by_cases hE : (closedCircleGraph A).Adj i j
     · have hcard := finite_carrier_inter_ncard_le_seven (A i) (A j) hfinite
-      simp only [_root_.Lollipop.pairWeight, if_pos hD, if_pos hE,
-        if_pos (And.intro hD hE)]
+      simp only [_root_.Lollipop.pairWeight, ite_eq_left hD, ite_eq_left hE,
+        ite_eq_left (And.intro hD hE)]
       omega
     · have hcard := finite_intriguing_carrier_inter_ncard_le_five (A i) (A j) hfinite hE
-      simp only [_root_.Lollipop.pairWeight, if_pos hD, if_neg hE,
-        if_neg (show ¬ ((stemGraph A).Adj i j ∧ (closedCircleGraph A).Adj i j) from
+      simp only [_root_.Lollipop.pairWeight, ite_eq_left hD, ite_eq_right hE,
+        ite_eq_right (show ¬ ((stemGraph A).Adj i j ∧ (closedCircleGraph A).Adj i j) from
           fun h' => hE h'.2)]
       omega
   · have hclose : 0 ≤ planeInner (A i).direction (A j).direction := le_of_not_gt hD
     by_cases hE : (closedCircleGraph A).Adj i j
     · have hcard := finite_close_carrier_inter_ncard_le_five (A i) (A j) hfinite hclose
-      simp only [_root_.Lollipop.pairWeight, if_neg hD, if_pos hE,
-        if_neg (show ¬ ((stemGraph A).Adj i j ∧ (closedCircleGraph A).Adj i j) from
+      simp only [_root_.Lollipop.pairWeight, ite_eq_right hD, ite_eq_left hE,
+        ite_eq_right (show ¬ ((stemGraph A).Adj i j ∧ (closedCircleGraph A).Adj i j) from
           fun h' => hD h'.1)]
       omega
     · have hcard := finite_close_intriguing_carrier_inter_ncard_le_four
         (A i) (A j) hfinite hclose hE
-      simp only [_root_.Lollipop.pairWeight, if_neg hD, if_neg hE,
-        if_neg (show ¬ ((stemGraph A).Adj i j ∧ (closedCircleGraph A).Adj i j) from
+      simp only [_root_.Lollipop.pairWeight, ite_eq_right hD, ite_eq_right hE,
+        ite_eq_right (show ¬ ((stemGraph A).Adj i j ∧ (closedCircleGraph A).Adj i j) from
           fun h' => hD h'.1)]
       omega
 

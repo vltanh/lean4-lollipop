@@ -119,10 +119,10 @@ theorem sum_degree_choose :
       apply Finset.sum_congr rfl
       intro j _
       by_cases hij : i < j
-      · simp only [hij, true_and, if_true]
+      · simp only [hij, true_and, ite_true]
         rw [sum_indicator_eq_natCard]
         simpa only [Set.mem_inter_iff] using pair_vertex_card A p hp C i j hij.ne
-      · simp only [hij, false_and, if_false, Finset.sum_const_zero]
+      · simp only [hij, false_and, ite_false, Finset.sum_const_zero]
 
 include C in
 theorem regions_le_totalCrossings (hn : 0 < n) :

@@ -129,7 +129,7 @@ theorem isOpen_sevenPairCondition :
     IsOpen {p : Lollipop × Lollipop | SevenPairCondition p.1 p.2} := by
   unfold SevenPairCondition StrictCircleCrossing StrictStemCrossing
     RayTwoHitCondition
-  simp only [Set.setOf_and]
+  simp only [Set.ofPred_and]
   repeat' apply IsOpen.inter
   all_goals
     apply isOpen_lt
@@ -142,7 +142,7 @@ theorem isOpen_fivePairCondition :
     IsOpen {p : Lollipop × Lollipop | FivePairCondition p.1 p.2} := by
   unfold FivePairCondition StrictCircleCrossing StrictStemCrossing
     RayTwoHitCondition RayAwayCondition
-  simp only [Set.setOf_and]
+  simp only [Set.ofPred_and]
   repeat' apply IsOpen.inter
   all_goals
     apply isOpen_lt

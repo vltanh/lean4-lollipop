@@ -138,7 +138,6 @@ theorem circle_eq_semicircle_ranges (A : Lollipop) :
       apply Prod.ext <;> dsimp [semicirclePoint]
       · change _ = A.center.1 + a * A.direction.1 - b * A.direction.2
         rw [hat]
-        change _ = _
         rw [show sign * (2 * A.radius * Real.sqrt ((t : ℝ) * (1 - (t : ℝ)))) = b from hsgn]
       · change _ = A.center.2 + a * A.direction.2 + b * A.direction.1
         rw [hat]
@@ -197,7 +196,7 @@ def rayDenominator (A : Lollipop) (p : ℂ) (s : unitInterval) : ℂ :=
 
 theorem pointComplex_radialPoint (A : Lollipop) (t : ℝ) :
     pointComplex (radialPoint A t) = pointComplex A.center + t * pointComplex A.direction := by
-  apply Complex.ext <;> simp [pointComplex, radialPoint] <;> ring
+  apply Complex.ext <;> simp [pointComplex, radialPoint]
 
 theorem rayDenominator_ne_zero (A : Lollipop) (p : ℂ) (hp : p ∉ complexCarrier A)
     (s : unitInterval) : rayDenominator A p s ≠ 0 := by

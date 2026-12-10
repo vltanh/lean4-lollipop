@@ -44,7 +44,7 @@ theorem inverted_ray_arrangement_components_finite {n : ℕ} (A : Fin n → Loll
   change Finite (ConnectedComponents (↥(compactifiedPointSet p (arrangement A) ∩
     compactifiedPointSet p (stem X))))
   rw [compactifiedPointSet_inter, inter_comm (arrangement A)]
-  letI := stem_arrangement_intersection_components_finite A X
+  let := stem_arrangement_intersection_components_finite A X
   apply (compactified_components_le p (stem X ∩ arrangement A) ?_).1
   rintro ⟨q, hq, hqp⟩
   exact hp ⟨q, Or.inr hq.1, hqp⟩
@@ -121,7 +121,7 @@ theorem inverted_semicircle_arrangement_components_finite {n : ℕ}
         exact ⟨semicirclePoint X sign t, ⟨hcircle, hqt' ▸ hq⟩, rfl⟩
     have hf : (compactifiedPointSet p (arrangement A) ∩ range γ).Finite :=
       (hfin.image (invertPoint p)).subset hsub
-    letI : Finite (↥(compactifiedPointSet p (arrangement A) ∩ range γ)) := hf.to_subtype
+    let : Finite (↥(compactifiedPointSet p (arrangement A) ∩ range γ)) := hf.to_subtype
     exact Finite.of_surjective ConnectedComponents.mk ConnectedComponents.surjective_coe
 
 end Lollipop.Geometry

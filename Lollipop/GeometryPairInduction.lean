@@ -18,6 +18,6 @@ theorem totalPairComponents_succ {n : ℕ} (A : Fin (n + 1) → Lollipop) :
     omega
   simp only [totalPairComponents, Fin.sum_univ_succ]
   simp only [lt_self_iff_false, not_lt_zero, hpos, Fin.succ_lt_succ_iff,
-    if_false, if_true, zero_add]
+    ite_false, ite_true, zero_add]
 
 end Lollipop.Geometry

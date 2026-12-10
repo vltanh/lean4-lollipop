@@ -1,0 +1,39 @@
+\section{Lean formalization}
+
+The geometric statement in \leanfile{Palomar/Challenge.lean}{Palomar.Challenge}
+uses the real coordinate plane, ordinary circles and rays, and
+Mathlib's connected components. For every family it explicitly asserts
+finiteness and the upper bound. Its existential clause gives an
+attaining family. The graph statements use finite simple graphs and
+their edge finsets.
+
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Result & Declaration in \leanfile{Palomar/Solution.lean}{Palomar.Solution} \\
+\midrule
+Euclidean maximum, Theorem~\ref{thm:regions}
+  & \lean{regionFormula_isEuclideanMaximum} \\
+Two-graph bound, Theorem~\ref{thm:graph-bound}
+  & \lean{twoGraph_bound} \\
+Graph maximum, Theorem~\ref{thm:graph-maximum}
+  & \lean{graphBound_isGreatest_graphs} \\
+Integer maximum, Theorem~\ref{thm:arithmetic}
+  & \lean{graphBound_isGreatest} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The proof library establishes the upper bound in
+\leanfile{Lollipop/GeometryUpperBound.lean}{GeometryUpperBound}
+and the attaining arrangement in
+\leanfile{Lollipop/GeometryMaximum.lean}{GeometryMaximum}.
+It uses TauCeti for semialgebraic finiteness, puncture connectivity
+and arc separation, and PaperLib for Euler's formula for planar
+drawings~\cite{tauceti,paperlib}. The pinned environment and
+reproduction commands are in the
+\href{https://github.com/vltanh/lean4-lollipop/blob/main/docs/VERIFICATION.md}{verification guide}.
+The axiom audit checks the proof library and Solution against
+\lean{propext}, \lean{Classical.choice}, and \lean{Quot.sound}.
+Comparator compares the independent Challenge statements with their
+Solution declarations and replays the exported proofs.

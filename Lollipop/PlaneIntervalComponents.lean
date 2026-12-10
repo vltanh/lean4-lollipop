@@ -27,8 +27,8 @@ theorem compact_ordered_components {α : Type*} [ConditionallyCompleteLinearOrde
     ∃ a b : Fin (Nat.card (ConnectedComponents (↥S))) → α,
       (∀ i, a i ≤ b i) ∧ (∀ i j, i < j → b i < a j) ∧ S = ⋃ i, Set.Icc (a i) (b i) := by
   classical
-  letI : CompactSpace S := isCompact_iff_compactSpace.mp hS
-  letI : Fintype (ConnectedComponents (↥S)) := Fintype.ofFinite _
+  let : CompactSpace S := isCompact_iff_compactSpace.mp hS
+  let : Fintype (ConnectedComponents (↥S)) := Fintype.ofFinite _
   let p (q : ConnectedComponents (↥S)) : S := (ConnectedComponents.surjective_coe q).choose
   have hp (q : ConnectedComponents (↥S)) : ConnectedComponents.mk (p q) = q :=
     (ConnectedComponents.surjective_coe q).choose_spec
@@ -119,7 +119,7 @@ theorem compact_unitInterval_components (S : Set unitInterval) (hS : IsCompact S
     [Finite (ConnectedComponents (↥S))] :
     ∃ a b : Fin (Nat.card (ConnectedComponents (↥S))) → unitInterval,
       (∀ i, a i ≤ b i) ∧ (∀ i j, i < j → b i < a j) ∧ S = ⋃ i, Set.Icc (a i) (b i) := by
-  letI : Fact ((0 : ℝ) ≤ 1) := ⟨by norm_num⟩
+  let : Fact ((0 : ℝ) ≤ 1) := ⟨by norm_num⟩
   exact compact_ordered_components S hS
 
 end Lollipop.PlaneTopology

@@ -1,0 +1,42 @@
+\section{The lollipop problem}
+
+For a center $c\in\R^2$, a radius $r>0$, and a unit vector $u$, define the
+lollipop
+\[
+ L(c,r,u)=\{x\in\R^2:\|x-c\|=r\}\cup\{c+tu:t\ge r\}.
+\]
+The point $c+ru$ is its anchor, and the ray beginning there is its stem.
+For a family $A=(L_1,\ldots,L_n)$, let $R(A)$ be the number of connected
+components of $\R^2\setminus\bigcup_i L_i$. Write $a(n)$ for the maximum
+of this number over all families of size $n$.
+
+\begin{theorem}\label{thm:regions}
+Every finite family of lollipops has finitely many complementary regions.
+For each $n\in\N$, including $0$, the maximum is attained and equals
+\[
+ a(n)=\left\lfloor\frac{97n^2}{32}\right\rfloor-n+1-\varepsilon(n),
+ \qquad
+ \varepsilon(n)=\one_{\{1,2,8,14,15\}}(n\bmod 16).
+\]
+\end{theorem}
+
+The circles may have any positive radii, and directions, centers, and
+carriers may repeat. For example, the maximum for four lollipops is $45$.
+The formula gives $a(18)=964$ and $a(20)=1193$.
+
+Cutler, Karlsson, and Sloane study the lollipop problem as one of several
+problems about cutting the plane by copies of a curve~\cite[\S15]{cks}.
+Paulsen gives the circle-angle obstruction and solves the equal-radius
+case~\cite{paulsen}. Mahajan and Chopra combine the stem and circle
+obstructions in a two-graph optimization, obtain exact values through
+$n=17$ and at $n=19$, and describe the four-cluster lower construction
+based on Karlsson's arrangement~\cite[Theorem 1 and Appendix B]{mc}.
+Cutler, Karlsson, and Sloane record the general candidate in terms of
+cluster sizes and credit independent work by Tavor Gochman and by
+Mahajan and Chopra~\cite[\S15.3]{cks}.
+
+The argument has two main steps. The graph bound comes from minimizing
+the positive support of an integer optimizer. To use it for arbitrary
+families, the geometric upper bound charges each pair for the connected
+components of its intersection. The matching lower bound uses point
+intersections and an embedded planar graph.

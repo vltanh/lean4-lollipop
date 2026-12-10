@@ -9,8 +9,7 @@ public import Lollipop.Transfers
 
 Extension by zero preserves mass, energy and the number of positive
 coordinates. Consequently a minimum-support optimum restricts to an optimum
-on its positive support. This is an actual equivalence of finite sums; no
-positivity or optimization assumption is smuggled into a graph definition.
+on its positive support.
 -/
 
 namespace Lollipop
@@ -18,13 +17,14 @@ namespace Lollipop
 open Finset
 open scoped Classical
 
-variable {V : Type*} [Fintype V] [DecidableEq V]
+variable {V : Type*} [Fintype V]
 
 abbrev Active (m : V → ℤ) := {i : V // 0 < m i}
 
 def extendWeight (m : V → ℤ) (w : Active m → ℤ) : V → ℤ :=
   fun i => if h : 0 < m i then w ⟨i, h⟩ else 0
 
+omit [Fintype V] in
 @[simp] theorem extendWeight_active (m : V → ℤ) (w : Active m → ℤ)
     (i : Active m) : extendWeight m w i = w i := by
   simp [extendWeight, i.property]
@@ -39,13 +39,14 @@ theorem sum_extendWeight (m : V → ℤ) (w : Active m → ℤ) :
     change ¬ 0 < m i at hi
     simp [extendWeight, hi]
 
+omit [Fintype V] in
 theorem extendWeight_self (m : V → ℤ) (hm : ∀ i, 0 ≤ m i) :
     extendWeight m (fun i => m i) = m := by
   funext i
   by_cases hi : 0 < m i
   · simp [extendWeight, hi]
   · have hz : m i = 0 := le_antisymm (not_lt.mp hi) (hm i)
-    simp [extendWeight, hi, hz]
+    simp [extendWeight, hz]
 
 theorem energy_extendWeight (W : V → V → ℤ) (m : V → ℤ)
     (w : Active m → ℤ) :

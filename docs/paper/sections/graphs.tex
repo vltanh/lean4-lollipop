@@ -1,0 +1,96 @@
+\section{An exact bound for two graphs}
+
+For simple graphs $D,E$ on a common finite vertex set, put
+\[
+ \sigma(D,E)=|E(D)|+|E(E)|+|E(D)\cap E(E)|.
+\]
+Define the score of a quartet by
+\[
+ Q(a,b,c,d)=ab+3(ac+ad+bc+bd+cd)
+\]
+and let $B(n)$ be its maximum over nonnegative integer quartets of sum $n$.
+
+\begin{theorem}\label{thm:graph-bound}
+If $D$ is $K_4$-free and $E$ is $K_5$-free on $n$ vertices, then
+$\sigma(D,E)\le B(n)$.
+\end{theorem}
+
+\begin{proof}
+Fix the two graphs and give each vertex a nonnegative integer weight
+$m_i$, with $\sum_i m_i=n$. Write
+\[
+ w_{ij}=\one_{ij\in E(D)}+\one_{ij\in E(E)}+\one_{ij\in E(D)\cap E(E)}
+ \quad (i\ne j),\qquad w_{ii}=0,
+\]
+and write $W=(w_{ij})$. The objective is $F(m)=m^\mathsf{T}Wm/2$.
+All weights equal to one give the original score. Choose an optimizer
+with the fewest positive coordinates, and restrict the graphs to its
+positive support.
+
+\paragraph{Endpoint transfers.}
+For a vector $z$ supported on the positive coordinates, with entries in
+$\{-1,0,1\}$ and sum zero, the feasible interval for $m+tz$ has integer
+endpoints. If $z^\mathsf{T}Wz\ge0$, the objective is convex on this
+interval. At least one endpoint does as well as $t=0$ and removes a
+support vertex. This contradicts the choice of $m$. Applying the
+argument to $z=e_i-e_j$ when $w_{ij}=0$ shows that the union of the
+restricted graphs is complete.
+
+Let $H=D\cap E$ on the support. For distinct vertices the weight is
+$1+2\one_{ij\in E(H)}$. If four vertices induce a path $1,2,3,4$, the
+direction $(1,1,-1,-1)$ on those vertices has $z^\mathsf{T}Wz=0$. If they
+induce just the two edges $12$ and $34$, that direction has
+$z^\mathsf{T}Wz=4$. Both patterns are forbidden by the endpoint argument.
+
+\paragraph{A unit transfer.}
+Suppose $bc$ is an edge of $H$ and $x$ is nonadjacent to both endpoints.
+Any neighbor $y$ of $x$ belongs to $N_H(b)\cap N_H(c)$. Indeed, if it
+meets neither endpoint, $xy$ and $bc$ are induced disjoint edges. If
+it meets exactly one endpoint, the four vertices induce a path.
+
+Take $m_b\le m_c$ and write $d_m(v)=\sum_{j\in N_H(v)}m_j$. The neighborhood
+inclusion gives $d_m(b)-d_m(x)\ge m_c$. Moving one unit from $x$ to $b$
+changes the objective by
+\[
+ m_x-m_b-1+2\bigl(d_m(b)-d_m(x)\bigr)
+ \ge m_x+m_c-1\ge 1 .
+\]
+Thus $H$ has no induced edge with an isolated vertex, so equality or
+nonadjacency is an equivalence relation. The equivalence classes are the
+parts of a complete multipartite graph.
+
+\paragraph{The parts of the intersection graph.}
+The cases $n=0,1$ have score zero. If $H$ is triangle-free, its parts
+can be assigned signs $s_i\in\{-1,1\}$. Then
+$w_{ij}=2-s_is_j-\one_{i=j}$ on the support, and
+\[
+ 2F(m)=2n^2-\Bigl(\sum_i s_im_i\Bigr)^2-\sum_i m_i^2
+ \le 2n^2-n .
+\]
+For $n\ge2$ this gives $F(m)\le n^2-1\le B(n)$. The last inequality
+follows from the exact formula in Theorem~\ref{thm:arithmetic}, since
+$\lfloor 33n^2/32\rfloor\ge n^2$ and $\varepsilon(n)\le1$.
+
+If $H$ contains a triangle, it has three parts, since $H$ is $K_4$-free.
+An edge of $D$ within a part would form a $K_4$ together with a vertex
+from each other part. Consequently every within-part pair belongs to
+$E$, which is therefore complete on the support. The $K_5$-free
+condition leaves at most four support vertices. On three vertices the
+objective is a quartet score with one exceptional coordinate zero.
+On four vertices, the two vertices in the same part form the exceptional
+pair of weight one, and all other pairs have weight three. This bounds
+the original score by $B(n)$.
+\end{proof}
+
+\begin{theorem}\label{thm:graph-maximum}
+The greatest score $\sigma(D,E)$ of a $K_4$-free and a $K_5$-free graph
+pair on $n$ vertices is $B(n)$.
+\end{theorem}
+
+\begin{proof}
+Use classes of sizes $a,b,c,d$ from a maximizing quartet. Take $E$ to be
+complete multipartite on the four classes, and obtain $D$ by merging
+the first two classes. Then $E$ is $K_5$-free, $D$ is $K_4$-free, and the
+combined score is $Q(a,b,c,d)$. Theorem~\ref{thm:graph-bound} gives the
+opposite inequality.
+\end{proof}

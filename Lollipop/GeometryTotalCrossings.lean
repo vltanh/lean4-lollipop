@@ -30,10 +30,10 @@ theorem symmetric_sum_eq_twice_upper {n : ℕ} (f : Fin n → Fin n → ℤ)
   have hpoint (i j : Fin n) : f i j =
       (if i < j then f i j else 0) + (if j < i then f i j else 0) := by
     rcases lt_trichotomy i j with hij | hij | hij
-    · simp only [if_pos hij, if_neg (not_lt_of_ge hij.le), add_zero]
+    · simp only [ite_eq_left hij, ite_eq_right (not_lt_of_ge hij.le), add_zero]
     · subst j
-      simp only [lt_self_iff_false, if_false, hdiag, add_zero]
-    · simp only [if_pos hij, if_neg (not_lt_of_ge hij.le), zero_add]
+      simp only [lt_self_iff_false, ite_false, hdiag, add_zero]
+    · simp only [ite_eq_left hij, ite_eq_right (not_lt_of_ge hij.le), zero_add]
   have hswap :
       (∑ i : Fin n, ∑ j : Fin n, if j < i then f i j else 0) =
         ∑ i : Fin n, ∑ j : Fin n, if i < j then f i j else 0 := by
@@ -84,8 +84,8 @@ theorem strict_pair_count (n : ℕ) :
     apply Finset.sum_congr rfl
     intro j _
     by_cases hij : i < j
-    · simp only [if_pos hij, f, if_neg (ne_of_lt hij)]
-    · simp only [if_neg hij]
+    · simp only [ite_eq_left hij, f, ite_eq_right (ne_of_lt hij)]
+    · simp only [ite_eq_right hij]
   rw [hfull, hupper] at htwice
   have hchoose : (2 : ℤ) * (n.choose 2 : ℤ) + n = (n : ℤ) ^ 2 := by
     exact_mod_cast _root_.Lollipop.twice_choose_two_add n
@@ -117,9 +117,9 @@ theorem totalCrossings_le_graph_allowance {n : ℕ} (A : Fin n → Lollipop)
     apply Finset.sum_le_sum
     intro j _
     by_cases hij : i < j
-    · simp only [if_pos hij]
+    · simp only [ite_eq_left hij]
       exact (carrier_inter_pair_bound A i j (hgp i j (ne_of_lt hij))).2
-    · simp only [if_neg hij, le_refl]
+    · simp only [ite_eq_right hij, le_refl]
   have hsplit (i j : Fin n) : (if i < j then 4 + W i j else 0) =
       4 * (if i < j then (1 : ℤ) else 0) + (if i < j then W i j else 0) := by
     by_cases hij : i < j <;> simp [hij]

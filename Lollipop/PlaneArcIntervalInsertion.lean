@@ -127,7 +127,7 @@ theorem arc_insertion_le_of_ordered_intervals (K : Set ℂ)
               K hK γ hγ 0 (b 0) (unitInterval.nonneg _) (hbK 0) hi
             simpa only [P, Fin.val_zero, Nat.add_zero] using hresult
         | succ i ih =>
-            letI : Finite (ConnectedComponents (↥((P i.castSucc)ᶜ))) := ih.1
+            let : Finite (ConnectedComponents (↥((P i.castSucc)ᶜ))) := ih.1
             have hg : b i.castSucc < a i.succ := hgap _ _ (by simp)
             have hsub : Injective (γ.subpath (b i.castSucc) (a i.succ)) :=
               (Path.injective_subpath_iff hγ _ _).mpr hg.ne
@@ -189,7 +189,7 @@ theorem arc_insertion_le_of_ordered_intervals (K : Set ℂ)
             simpa only [Fin.val_succ, Fin.val_castSucc, Nat.add_assoc] using hbound
       let l : Fin (n + 1) := Fin.last n
       have hlast := hprefix l
-      letI : Finite (ConnectedComponents (↥((P l)ᶜ))) := hlast.1
+      let : Finite (ConnectedComponents (↥((P l)ᶜ))) := hlast.1
       by_cases hlast_one : b l = 1
       · have heq : P l = K ∪ Set.range γ := by
           dsimp [P]
@@ -221,7 +221,7 @@ theorem arc_insertion_le_of_ordered_intervals (K : Set ℂ)
                 subst u
                 exact hu.2
             have htEq : t = b l := le_antisymm htle ht.1
-            simpa only [Set.mem_singleton_iff, htEq]
+            simp only [Set.mem_singleton_iff, htEq]
           · rintro p rfl
             exact ⟨Or.inl (hbK l), ⟨b l, ⟨le_rfl, unitInterval.le_one _⟩, rfl⟩⟩
         have hresult := arc_insertion_le_of_preconnected_intersection
@@ -275,7 +275,7 @@ theorem arc_insertion_le_components_sub_one (K : Set ℂ)
         Nat.card (ConnectedComponents (↥(Kᶜ))) +
           (Nat.card (ConnectedComponents (↥(K ∩ Set.range γ))) - 1) := by
   let e := componentsEquiv (arcIntersectionHomeomorph K γ hγ)
-  letI : Finite (ConnectedComponents (↥(γ ⁻¹' K))) :=
+  let : Finite (ConnectedComponents (↥(γ ⁻¹' K))) :=
     Finite.of_injective e e.injective
   have hcompact : IsCompact (γ ⁻¹' K) := (hK.isClosed.preimage γ.continuous).isCompact
   obtain ⟨a, b, hab, hgap, hcover⟩ := compact_unitInterval_components (γ ⁻¹' K) hcompact

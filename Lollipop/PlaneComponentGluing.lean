@@ -24,7 +24,7 @@ open scoped BigOperators Classical
 theorem graph_vertices_le_edges_add_components {V : Type*} [Finite V]
     (G : SimpleGraph V) :
     Nat.card V ≤ G.edgeSet.ncard + Nat.card G.ConnectedComponent := by
-  letI : Fintype G.ConnectedComponent := Fintype.ofFinite _
+  let : Fintype G.ConnectedComponent := Fintype.ofFinite _
   calc
     Nat.card V = ∑ c : G.ConnectedComponent, c.supp.ncard :=
       G.sum_connectedComponent_ncard_supp.symm
@@ -86,16 +86,16 @@ theorem components_insert_le (S : Set ℂ) (q : ℂ)
     Finite (ConnectedComponents (↥(insert q S))) ∧
       Nat.card (ConnectedComponents (↥(insert q S))) ≤
         Nat.card (ConnectedComponents (↥S)) + 1 := by
-  letI : ConnectedSpace (↥({q} : Set ℂ)) :=
+  let : ConnectedSpace (↥({q} : Set ℂ)) :=
     isConnected_iff_connectedSpace.mp isConnected_singleton
-  have he : insert q S = S ∪ {q} := by ext z; simp [or_comm]
+  have he : insert q S = S ∪ {q} := by ext z; simp
   rw [he]
   refine ⟨finite_components_union S {q}, ?_⟩
   simpa only [Nat.card_unique] using components_union_upper_bound S {q}
 
 theorem components_card_pos_of_mem (S : Set ℂ) [Finite (ConnectedComponents (↥S))]
     {q : ℂ} (hq : q ∈ S) : 0 < Nat.card (ConnectedComponents (↥S)) := by
-  letI : Nonempty (↥S) := ⟨⟨q, hq⟩⟩
+  let : Nonempty (↥S) := ⟨⟨q, hq⟩⟩
   exact Nat.card_pos
 
 def componentIncidenceGraph (S T : Set ℂ) :
@@ -187,10 +187,10 @@ actual compact union. This is the topological part of the gluing bound. -/
 theorem continuous_componentUnionColor (S T : Set ℂ) (hS : IsCompact S) (hT : IsCompact T)
     [Finite (ConnectedComponents (↥S))] [Finite (ConnectedComponents (↥T))] :
     @Continuous _ _ _ ⊥ (componentUnionColor S T) := by
-  letI : TopologicalSpace (componentIncidenceGraph S T).ConnectedComponent := ⊥
-  letI : DiscreteTopology (componentIncidenceGraph S T).ConnectedComponent := ⟨rfl⟩
-  letI : CompactSpace (↥S) := isCompact_iff_compactSpace.mp hS
-  letI : CompactSpace (↥T) := isCompact_iff_compactSpace.mp hT
+  let : TopologicalSpace (componentIncidenceGraph S T).ConnectedComponent := ⊥
+  let : DiscreteTopology (componentIncidenceGraph S T).ConnectedComponent := ⟨rfl⟩
+  let : CompactSpace (↥S) := isCompact_iff_compactSpace.mp hS
+  let : CompactSpace (↥T) := isCompact_iff_compactSpace.mp hT
   let f : ↥S ⊕ ↥T → ↥(S ∪ T) := Sum.elim (componentUnionLeft S T) (componentUnionRight S T)
   have hf : Continuous f := continuous_sum_dom.mpr
     ⟨continuous_componentUnionLeft S T, continuous_componentUnionRight S T⟩
@@ -226,10 +226,10 @@ theorem components_union_lower_bound (S T : Set ℂ) (hS : IsCompact S) (hT : Is
     Nat.card (ConnectedComponents (↥S)) + Nat.card (ConnectedComponents (↥T)) ≤
       Nat.card (ConnectedComponents (↥(S ∪ T))) + (S ∩ T).ncard := by
   let G := componentIncidenceGraph S T
-  letI : Finite (↥(S ∩ T)) := hinter.to_subtype
-  letI : Finite (ConnectedComponents (↥(S ∪ T))) := finite_components_union S T
-  letI : TopologicalSpace G.ConnectedComponent := ⊥
-  letI : DiscreteTopology G.ConnectedComponent := ⟨rfl⟩
+  let : Finite (↥(S ∩ T)) := hinter.to_subtype
+  let : Finite (ConnectedComponents (↥(S ∪ T))) := finite_components_union S T
+  let : TopologicalSpace G.ConnectedComponent := ⊥
+  let : DiscreteTopology G.ConnectedComponent := ⟨rfl⟩
   have hc : Continuous (componentUnionColor S T) := continuous_componentUnionColor S T hS hT
   have hcs : Surjective hc.connectedComponentsLift := by
     intro c

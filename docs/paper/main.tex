@@ -1,0 +1,48 @@
+\documentclass[11pt,letterpaper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype,booktabs,tikz}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\usetikzlibrary{arrows.meta,calc}
+\hypersetup{pdftitle={The maximum number of regions cut by lollipops},
+  pdfauthor={The-Anh Vu-Le}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\lean}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\leanfile}[2]{\href{https://github.com/vltanh/lean4-lollipop/blob/main/#1}{\lean{#2}}}
+
+\title{The maximum number of regions cut by lollipops}
+\author{The-Anh Vu-Le}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A lollipop in the plane is a circle together with one outward radial ray.
+We prove that the maximum number of complementary regions of $n$ lollipops
+is $\lfloor 97n^2/32\rfloor-n+1-\varepsilon(n)$, where $\varepsilon(n)=1$
+when $n$ is congruent to $1,2,8,14$, or $15$ modulo $16$, and is zero otherwise.
+The upper bound counts the connected components of pair intersections,
+which can include coincident circles and overlapping rays. The resulting
+extremal problem for a $K_4$-free graph and a $K_5$-free graph is solved by
+integer weight transfers. A four-cluster construction attains the bound
+for every $n$. The proof is formalized in Lean 4.
+\end{abstract}
+
+\input{sections/introduction}
+\input{sections/graphs}
+\input{sections/arithmetic}
+\input{sections/upper-bound}
+\input{sections/attainment}
+\input{sections/verification}
+\input{references}
+
+\end{document}

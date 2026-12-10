@@ -67,9 +67,9 @@ theorem cycle_insertion_le_components (K : Set ℂ)
       · exact Or.inr (Or.inr hz)
       · exact Or.inl hz
   obtain ⟨hfirstFinite, hfirst⟩ := arc_insertion_le_components_sub_one K hK α hα
-  letI := hfirstFinite
+  let := hfirstFinite
   obtain ⟨hinsertFinite, hinsert⟩ := components_insert_le Q b
-  haveI : Finite (ConnectedComponents (↥((K ∪ range α) ∩ range β))) := by
+  have : Finite (ConnectedComponents (↥((K ∪ range α) ∩ range β))) := by
     rw [hoverlap]
     exact hinsertFinite
   obtain ⟨hsecondFinite, hsecond⟩ := arc_insertion_le_components_sub_one
@@ -123,7 +123,7 @@ theorem lollipop_insertion_le_components (K : Set ℂ)
     ext z
     simp only [Q, L, mem_inter_iff, mem_union]
     tauto
-  haveI : Finite (ConnectedComponents (↥Q)) := by
+  have : Finite (ConnectedComponents (↥Q)) := by
     rw [hQ]
     exact finite_components_union _ _
   have hoP : o ∈ P := ⟨ho, 0, δ.source⟩
@@ -162,14 +162,14 @@ theorem lollipop_insertion_le_components (K : Set ℂ)
       · exact ⟨Or.inl hz.1, hz.2⟩
   have hαsub : range α ⊆ L := subset_union_left
   have hβsub : range β ⊆ L := subset_union_right
-  haveI : Finite (ConnectedComponents (↥((K ∪ range δ) ∩ range α))) := by
+  have : Finite (ConnectedComponents (↥((K ∪ range δ) ∩ range α))) := by
     rw [harc α hαsub]
     exact (components_insert_le (K ∩ range α) a).1
-  haveI : Finite (ConnectedComponents (↥((K ∪ range δ) ∩ range β))) := by
+  have : Finite (ConnectedComponents (↥((K ∪ range δ) ∩ range β))) := by
     rw [harc β hβsub]
     exact (components_insert_le (K ∩ range β) a).1
   obtain ⟨hfirstFinite, hfirst⟩ := arc_insertion_le_components_sub_one K hK δ hδ
-  letI := hfirstFinite
+  let := hfirstFinite
   obtain ⟨hsecondFinite, hsecond⟩ := cycle_insertion_le_components
     (K ∪ range δ) (hK.union (isCompact_range δ.continuous)) α β hα hβ hcycle
       (Or.inr hPa)

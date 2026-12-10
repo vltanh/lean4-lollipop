@@ -98,7 +98,7 @@ theorem finite_intersectionParameters {e f : E}
   have heq : (F.arc e) ⁻¹' (range (F.arc e) ∩ range (F.arc f)) =
       F.intersectionParameters e f := by
     ext u
-    simp only [intersectionParameters, mem_preimage, mem_inter_iff, mem_setOf_eq]
+    simp only [intersectionParameters, mem_preimage, mem_inter_iff, mem_ofPred_eq]
     exact ⟨fun h => h.2, fun h => ⟨mem_range_self u, h⟩⟩
   exact heq ▸ hp
 
@@ -114,7 +114,7 @@ theorem mem_otherParameters
     u ∈ F.otherParameters hfinite e f ↔ e ≠ f ∧ F.arc e u ∈ range (F.arc f) := by
   classical
   by_cases hef : e ≠ f
-  · rw [otherParameters, dif_pos hef, Set.Finite.mem_toFinset]
+  · rw [otherParameters, dite_eq_left hef, Set.Finite.mem_toFinset]
     exact ⟨fun hu => ⟨hef, hu⟩, fun hu => hu.2⟩
   · simp [otherParameters, hef]
 

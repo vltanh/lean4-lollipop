@@ -48,7 +48,7 @@ theorem compactified_arrangement_region_card {n : ℕ} (A : Fin n → Lollipop) 
 
 theorem finite_compactified_arrangement_regions {n : ℕ} (A : Fin n → Lollipop) (p : ℂ) :
     Finite (ConnectedComponents (↥((compactifiedPointSet p (arrangement A))ᶜ))) := by
-  letI := finite_regions A
+  let := finite_regions A
   exact Finite.of_equiv _ (compactifiedArrangementRegionsEquiv A p).symm
 
 theorem compactifiedPointSet_inter (p : ℂ) (S T : Set Point) :
@@ -203,7 +203,7 @@ theorem compactified_pair_components_le {V : Type*} (A : V → Lollipop)
       compactifiedPointSet p (carrier (A j))))) ≤
       Nat.card (PairComponents (A i) (A j)) + 1 := by
   rw [compactifiedPointSet_inter]
-  letI : Finite (PairComponents (A i) (A j)) := (pairComponents_bound A i j).1
+  let : Finite (PairComponents (A i) (A j)) := (pairComponents_bound A i j).1
   obtain ⟨C, hpre, _hne, hcover⟩ :=
     exists_finite_preconnected_component_cover (carrier (A i) ∩ carrier (A j))
   apply compactified_components_le_cover p _ _ C hpre hcover
@@ -217,8 +217,8 @@ theorem finite_components_iUnion {X ι : Type*} [TopologicalSpace X] [Fintype ι
     Finite (ConnectedComponents (↥(⋃ i, S i))) ∧
       Nat.card (ConnectedComponents (↥(⋃ i, S i))) ≤
         ∑ i, Nat.card (ConnectedComponents (↥(S i))) := by
-  letI (i : ι) := hfinite i
-  letI (i : ι) := Fintype.ofFinite (ConnectedComponents (↥(S i)))
+  let (i : ι) := hfinite i
+  let (i : ι) := Fintype.ofFinite (ConnectedComponents (↥(S i)))
   let cover : (Σ i, ConnectedComponents (↥(S i))) → Set X := fun c => c.2.carrierIn
   have hcover : (⋃ i, S i) = ⋃ c, cover c := by
     simp only [cover, iUnion_sigma, ConnectedComponents.iUnion_carrierIn]
@@ -257,7 +257,7 @@ theorem compactified_insertion_components_le {n : ℕ} (A : Fin n → Lollipop)
       exact ⟨hx, i, hi⟩
   have hu := finite_components_iUnion (fun i : Fin n => carrier X ∩ carrier (A i)) hfinite
   rw [← hS] at hu
-  letI : Finite (ConnectedComponents (↥(carrier X ∩ arrangement A))) := hu.1
+  let : Finite (ConnectedComponents (↥(carrier X ∩ arrangement A))) := hu.1
   have hpS : p ∉ pointComplex '' (carrier X ∩ arrangement A) := by
     rintro ⟨q, hq, hqp⟩
     exact hp ⟨q, hq.1, hqp⟩

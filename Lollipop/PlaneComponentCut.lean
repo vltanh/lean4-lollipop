@@ -63,7 +63,7 @@ def componentsCutEquivSigma (s t : Set X) [Finite (ConnectedComponents (↥s))] 
 theorem finite_components_cut (s t : Set X) [Finite (ConnectedComponents (↥s))]
     (hfinite : ∀ C : ConnectedComponents (↥s), Finite (ConnectedComponents (↥(C.carrierIn \ t)))) :
     Finite (ConnectedComponents (↥(s \ t))) := by
-  letI (C : ConnectedComponents (↥s)) := hfinite C
+  let (C : ConnectedComponents (↥s)) := hfinite C
   exact Finite.of_equiv _ (componentsCutEquivSigma s t).symm
 
 /-- Exact summation of the components left in each old region. -/
@@ -71,8 +71,8 @@ theorem natCard_components_cut (s t : Set X) [Fintype (ConnectedComponents (↥s
     (hfinite : ∀ C : ConnectedComponents (↥s), Finite (ConnectedComponents (↥(C.carrierIn \ t)))) :
     Nat.card (ConnectedComponents (↥(s \ t))) =
       ∑ C : ConnectedComponents (↥s), Nat.card (ConnectedComponents (↥(C.carrierIn \ t))) := by
-  letI (C : ConnectedComponents (↥s)) := hfinite C
-  letI (C : ConnectedComponents (↥s)) := Fintype.ofFinite (ConnectedComponents (↥(C.carrierIn \ t)))
+  let (C : ConnectedComponents (↥s)) := hfinite C
+  let (C : ConnectedComponents (↥s)) := Fintype.ofFinite (ConnectedComponents (↥(C.carrierIn \ t)))
   rw [Nat.card_congr (componentsCutEquivSigma s t), Nat.card_eq_fintype_card,
     Fintype.card_sigma]
   simp only [Nat.card_eq_fintype_card]
@@ -90,8 +90,8 @@ theorem natCard_components_cut_le_add_one (s t : Set X)
     apply ENat.card_lt_top.mp
     apply (hpieces C).trans_lt
     split_ifs <;> decide
-  letI : Fintype (ConnectedComponents (↥s)) := Fintype.ofFinite _
-  letI (C : ConnectedComponents (↥s)) := hf C
+  let : Fintype (ConnectedComponents (↥s)) := Fintype.ofFinite _
+  let (C : ConnectedComponents (↥s)) := hf C
   refine ⟨finite_components_cut s t hf, ?_⟩
   rw [natCard_components_cut s t hf]
   have hnat (C : ConnectedComponents (↥s)) :
@@ -99,9 +99,9 @@ theorem natCard_components_cut_le_add_one (s t : Set X)
     have h := hpieces C
     rw [ENat.card_eq_coe_natCard] at h
     by_cases hC : C = C₀
-    · simp only [if_pos hC] at h ⊢
+    · simp only [ite_eq_left hC] at h ⊢
       exact_mod_cast h
-    · simp only [if_neg hC] at h ⊢
+    · simp only [ite_eq_right hC] at h ⊢
       exact_mod_cast h
   calc
     _ ≤ ∑ C : ConnectedComponents (↥s), if C = C₀ then (2 : ℕ) else 1 :=
@@ -146,11 +146,11 @@ theorem crosscut_insertion_le_add_one {s : Set ℂ} (hs : IsOpen s)
   intro D
   by_cases hD : D = C
   · subst D
-    rw [if_pos rfl]
+    rw [ite_eq_left rfl]
     exact hγ.enatCard_connectedComponents_sdiff_range_le_two
       (isOpen_component_carrier hs C) C.isPreconnected_carrierIn
-  · rw [if_neg hD, (crosscut_disjoint_other_component hs C D hγ hD).sdiff_eq_left]
-    letI : PreconnectedSpace (↥(D.carrierIn)) :=
+  · rw [ite_eq_right hD, (crosscut_disjoint_other_component hs C D hγ hD).sdiff_eq_left]
+    let : PreconnectedSpace (↥(D.carrierIn)) :=
       isPreconnected_iff_preconnectedSpace.mp D.isPreconnected_carrierIn
     exact ENat.card_le_one
 

@@ -1,0 +1,157 @@
+\section{The unrestricted geometric upper bound}
+\label{sec:upper-bound}
+
+For two lollipops let $c_{ij}$ be the number of connected components of
+$L_i\cap L_j$. Each component, including an interval or a whole circle,
+counts once. With $d_{ij}=\|c_i-c_j\|$, define the obstruction graphs by
+\[
+ ij\in E(D)\iff u_i\cdot u_j<0,
+ \qquad
+ ij\in E(E)\iff r_i^2+r_j^2<d_{ij}^2\le (r_i+r_j)^2.
+\]
+We use the upper endpoint in the circle graph to account for external
+tangencies.
+
+\subsection{The clique obstructions}
+
+Suppose four directions had pairwise negative scalar products. The
+three directions other than $u_1$ lie in the open half-plane where
+$x\mapsto-u_1\cdot x$ is positive. A linear dependence among those
+three writes a positive combination on each side, with disjoint
+supports. The common vector is nonzero by the half-plane condition,
+yet its squared norm is the scalar product of the two combinations
+and is negative. Thus $D$ is $K_4$-free. For the circle obstruction, following
+Paulsen~\cite{paulsen}, associate to each circle the vector
+$v_i=(1,r_i^2-\|c_i\|^2,c_i)/r_i$ and use the symmetric bilinear form
+\[
+ \big\langle(\alpha,\beta,x),(\alpha',\beta',x')\big\rangle
+   =\frac{\alpha\beta'+\beta\alpha'}2+x\cdot x'.
+\]
+Its diagonal values on the $v_i$ are one, and its off-diagonal values
+for edges of $E$ lie in $[-1,0)$. If there were a five-clique, the
+corresponding vectors in $\R^4$ would be linearly dependent. Their
+positive first coordinates force coefficients of both signs in a
+nonzero dependence. Reverse the sign if necessary so the positive
+support $P$ has at most two elements. Pair the dependence with
+$\sum_{i\in P}v_i$. The contribution of each positive coefficient is
+nonnegative, since its row sum over $P$ is at least $1-1=0$.
+Each negative coefficient gives a strictly positive term, contradicting
+the dependence. Thus $E$ is $K_5$-free even at the closed endpoint.
+
+\subsection{The pair-component allowance}
+
+A noncoincident pair intersection is covered by the circle-circle
+points, the intersections of each open stem with the other circle, and
+the convex overlap of the open stems. The anchor of an open stem is
+already included in its circle. This gives at most $2+2+2+1$ connected
+pieces. If the circles coincide, their whole circle and the convex
+stem overlap give a cover by at most two connected pieces.
+
+For different circles, consider the open stem with starting radius
+$r_i$. Its hits on the other circle solve
+\[
+ t^2-2bt+d_{ij}^2-r_j^2=0,qquad
+ b=(c_j-c_i)\cdot u_i,\qquad t>r_i.
+\]
+Two distinct such roots imply $d_{ij}^2>r_i^2+r_j^2$ by taking their
+product. If both stems hit under this strict separation, their projections
+$b_i=(c_j-c_i)\cdot u_i$ and $b_j=(c_i-c_j)\cdot u_j$ are positive.
+Completing the square in the quadratic equations gives
+$b_i^2\ge d_{ij}^2-r_j^2$ and $b_j^2\ge d_{ij}^2-r_i^2$.
+Writing $q=u_i\cdot u_j$, the planar Gram determinant gives
+\[
+ b_i^2+b_j^2+2qb_ib_j+d_{ij}^2q^2=d_{ij}^2.
+\]
+The first two terms sum to more than $d_{ij}^2$, so $q<0$.
+Consequently the two open stems contribute at most two hits in total
+when $ij\notin E(D)$.
+
+If $ij\notin E(E)$ and the circles meet, their squared center distance
+is at most $r_i^2+r_j^2$. Each open stem then has at most one hit. A hit
+$t>r_i$ forces the other root below $r_i$ by the product identity, so
+the anchor lies strictly inside the other disk. If both anchors lie
+inside the other disk, the stems are disjoint. Indeed, at a common
+point the distances along the two stems from their anchors would each
+be strictly larger than the other, by the triangle inequality from
+each center through the other anchor. The connected-piece count in this
+case is at most four. If the circles do not meet, the circle-circle
+term vanishes, giving a bound of five, or three when the directions
+have nonnegative scalar product.
+
+Any finite connected cover bounds the number of components by its
+number of pieces. The cases give the finite bound
+\begin{equation}\label{eq:pair}
+ c_{ij}\le 4+\one_{ij\in E(D)}+\one_{ij\in E(E)}
+               +\one_{ij\in E(D)\cap E(E)}.
+\end{equation}
+
+\subsection{Counting regions with overlaps}
+
+Each carrier and its complement are semialgebraic. A finite union of
+carriers therefore has a complement with finitely many connected
+components by semialgebraic component finiteness.
+
+Choose a point $p$ outside the arrangement and identify the plane with
+$\mathbb C$. Apply $z\mapsto 1/(z-p)$ and add the common image $0$ of
+infinity to the carriers. Each new carrier is a compact circle with
+an attached arc from $0$. The new complement is homeomorphic to the
+original complement punctured at $p$. An open connected planar set
+remains connected after deleting one point, so the region count is
+preserved. For the empty arrangement use the compact set $\{0\}$, whose
+complement has one region.
+
+Let $K$ be compact and let $\gamma$ be an injective compact arc with
+$k$ components in $K\cap\gamma$. The preimage of the intersection in
+the parameter interval consists of $k$ closed intervals, possibly
+singletons. An initial or final free subarc has at most one endpoint
+in the occupied set and creates no region, by Janiszewski's
+nonseparation theorem. Each gap between consecutive occupied intervals
+cuts one complementary component into at most two, by the planar
+crosscut bound. Inserting the arc therefore adds at most
+$\max(k-1,0)$ regions.
+
+For compact sets $S,T$ with finitely many components and finite
+intersection, gluing can decrease the sum of their component counts
+by at most $|S\cap T|$. Indeed, form the bipartite graph of their
+components and join every pair of components that meet. Components of
+this graph give the components of the union, and each edge accounts
+for at most one unit of decrease.
+
+The compactified lollipop has tail $\delta$ from $0$ to its anchor $a$,
+and two arcs $\alpha,\beta$ from $a$ to the opposite point $b$.
+Suppose the occupied compact set $K$ contains $0$.
+First consider inserting just $\alpha,\beta$ into a compact set $M$
+containing $a$. Put $X=M\cap\alpha$ and $Y=M\cap\beta$, and denote the
+component count by $c(\cdot)$. The insertion of $\alpha$ adds at most
+$c(X)-1$ regions. The second overlap is $Y\cup\{b\}$. If $b\in M$, the
+second insertion adds at most $c(Y)-1$, and gluing at $a,b$ shows
+$c(X)+c(Y)-2\le c(X\cup Y)$. If $b\notin M$, the second insertion
+adds at most $c(Y)$, and gluing at $a$ gives the same bound by
+$c(X\cup Y)$ on the total increase.
+
+For the full lollipop first insert $\delta$, with overlap
+$P=K\cap\delta$, adding at most $c(P)-1$ regions. For the circle $C$
+the occupied set is then $M=K\cup\delta$, with overlap
+$(K\cap C)\cup\{a\}$. If $a$ was in $K$, gluing saves at most one
+component from $P$ and $K\cap C$, which is paid for by the subtraction
+in $c(P)-1$. Otherwise those overlaps are disjoint and the extra point
+$a$ costs at most one component. In both cases the increase is at most
+$c(K\cap(\delta\cup C))$. For an arrangement, a stem overlap is a finite
+union of stem-circle point sets and convex stem-stem intersections,
+together with the common point $0$ after inversion. A semicircle overlap
+is either the whole arc, if an occupied circle coincides with its circle,
+or a finite union of points. Hence the component counts used in the
+insertion are finite.
+
+For an insertion into an arrangement, the overlap is covered by the
+images of the previous pair intersections and the common point $0$.
+The increase is at most one plus the sum of the corresponding $c_{ij}$.
+Induction from the empty arrangement gives
+\begin{equation}\label{eq:insertion}
+ R(A)\le n+1+\sum_{i<j}c_{ij}.
+\end{equation}
+Combining \eqref{eq:pair}, \eqref{eq:insertion}, and
+Theorem~\ref{thm:graph-bound} gives
+\[
+ R(A)\le n+1+4\binom n2+B(n).
+\]

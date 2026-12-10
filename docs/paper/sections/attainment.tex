@@ -1,0 +1,108 @@
+\section{Attainment by clusters}
+\label{sec:attainment}
+
+The construction uses the four-type crossing pattern of Karlsson's
+arrangement~\cite{cks,paulsen,mc}. Label the types $1,2,3,4$. The
+coordinates in Table~\ref{tab:base} give exactly five point
+intersections between types $1,2$ and seven between every other pair.
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{@{}cccc@{}}
+\toprule
+Type & Center & Radius & Direction \\
+\midrule
+1 & $(-109/10,11/25)$ & 10 & $(1,0)$ \\
+2 & $(0,0)$           & 1  & $(12/13,5/13)$ \\
+3 & $(141/20,-31/4)$  & 10 & $(-3/5,4/5)$ \\
+4 & $(7,423/50)$      & 10 & $(-3/5,-4/5)$ \\
+\bottomrule
+\end{tabular}
+\caption{Exact base lollipops for the cluster construction.}\label{tab:base}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\input{base-arrangement}
+\caption{The base lollipops from Table~\ref{tab:base}. The dots mark the
+anchors. The stem of lollipop $2$ misses circle $1$.}\label{fig:base}
+\end{figure}
+
+These counts follow by rational inequalities on the data in the table.
+For each pair, the squared center distance is strictly between the
+squared difference and the squared sum of the radii. The two stem
+directions have nonzero determinant, and solving the linear system for
+their meeting point gives parameters strictly larger than their radii.
+For the stem from type $i$ against circle $j$, put
+$b=(c_j-c_i)\cdot u_i$ and $\Delta=b^2-d_{ij}^2+r_j^2$.
+Except for $(i,j)=(2,1)$, the data satisfy $\Delta>0$,
+$b>r_i$, and $(b-r_i)^2>\Delta$, so both roots exceed $r_i$.
+For $(2,1)$ the quadratic is positive at $r_i$ and its minimum lies
+before $r_i$, so the stem misses. The strict tests exclude anchors
+from other carriers and make the counted points distinct within each pair.
+
+\subsection{Making copies}
+
+For a base lollipop $(c,r,u)$ fix $P=c+(r/2)u$. A copy with unit direction
+$v$ has center $c(v)=P-(r/2)v$, radius $r$, and anchor $P+(r/2)v$.
+For distinct $v,w$ the identity
+\[
+ \|P+(r/2)v-c(w)\|^2+\|c(v)-c(w)\|^2=r^2
+\]
+puts each anchor strictly inside the other disk. The centers have
+distance in $(0,2r)$, so the circles meet twice, and each stem exits
+the other disk once. The disjoint-stem argument of
+Section~\ref{sec:upper-bound} shows that this gives exactly four
+points of intersection.
+
+For each base lollipop, parametrize directions near $u=(u_x,u_y)$ by
+\[
+ v(t)=\frac{(u_x-tu_y,\ u_y+tu_x)}{\sqrt{1+t^2}} .
+\]
+The direction map is continuous and injective, with $v(0)=u$.
+A common open interval about zero preserves the strict cross-cluster
+tests for any choice of parameters from that interval.
+
+A fixed point lies on only finitely many of the copies in one cluster.
+For circle membership the possible centers lie on the pivot circle of
+radius $r/2$ about $P$ and also on a circle of radius $r$ about the given
+point. These are distinct circles and meet at most twice. For stem
+membership there is at most one parameter, since distinct stems within
+a cluster are disjoint. Choose copies inductively in the common interval,
+avoiding the previously used parameters of the same type and those that
+would place a previous pair intersection on the new carrier. This
+realizes any finite cluster sizes, with finite pair intersections and
+no point in three distinct carriers.
+
+\subsection{Euler's formula and the maximum}
+
+For a family with finite pair intersections, compactify as in
+Section~\ref{sec:upper-bound}. If the family is nonempty, the union is
+connected through $0$. Start with a tail and two circle arcs per carrier.
+Cut the arcs at the endpoints and the pair intersections. The pieces
+give a finite embedded planar graph with distinct edge interiors.
+Cutting each piece once more at an interior point, if needed, resolves
+parallel edges when applying Euler's formula for simple planar drawings.
+
+If an ordinary vertex $p$ belongs to $k(p)$ carriers, its contribution
+to $E-V$ is $k(p)-1$ after accounting for the original arcs. In detail,
+the number of subarcs equals the sum, over vertices, of the number of
+original arcs through the vertex, minus $3n$. At ordinary vertices the
+arc incidence is $k(p)$ with two extra incidences for each anchor and
+one for each circle cut opposite its anchor. These extras cancel $3n$.
+At $0$ the incidence is $n$. Thus Euler's formula gives
+\[
+ R(A)=n+1+\sum_{p\ne 0}\bigl(k(p)-1\bigr),
+\]
+where $p$ ranges over ordinary vertices of the subdivided drawing.
+Any further subdivision adds an edge and a vertex together. When
+there is no ordinary triple point, the sum counts the point
+intersections over all carrier pairs. The empty family has one region
+and satisfies the same count with an empty sum.
+
+For cluster sizes $a,b,c,d$, the intersection count is
+$4\binom n2+Q(a,b,c,d)$, since the baseline per pair is four and
+the cross-cluster bonuses are one and three. Taking maximizing sizes
+proves attainment of $n+1+4\binom n2+B(n)$, the upper bound from
+Section~\ref{sec:upper-bound}. Theorem~\ref{thm:arithmetic} evaluates
+this expression as the value in Theorem~\ref{thm:regions}.

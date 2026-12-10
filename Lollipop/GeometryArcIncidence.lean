@@ -67,7 +67,7 @@ theorem three_primitive_indicators (A : Lollipop) (q : Point) :
     · have hb : q ≠ radialPoint A (-A.radius) := by
         rw [ha]
         exact anchor_ne_antipode A
-      simp [ha, hb, anchor_ne_antipode A]
+      simp [ha, anchor_ne_antipode A]
     · by_cases hb : q = radialPoint A (-A.radius) <;>
         simp [ha, hb, (anchor_ne_antipode A).symm]
   rw [hpair] at hcircle
@@ -159,7 +159,7 @@ theorem compactified_arc_multiplicity_zero {n : ℕ} (A : Fin n → Lollipop)
     have h₂ : (0 : ℂ) ∈ range (arcFamilyPath A p hp (i, 2)) := by
       rw [arcFamilyPath_range_two]
       exact Or.inl rfl
-    simp only [h₀, h₁, h₂, if_false, if_true, Nat.zero_add]
+    simp only [h₀, h₁, h₂, ite_false, ite_true, Nat.zero_add]
   simp_rw [hsum]
   simp
 

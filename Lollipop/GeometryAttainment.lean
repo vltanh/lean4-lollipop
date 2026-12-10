@@ -56,9 +56,9 @@ theorem cluster_table_total {n : ℕ} (A : Fin n → Lollipop) (c : Fin n → Fi
     apply Finset.sum_congr rfl
     intro j _
     by_cases hij : i < j
-    · simp only [if_pos hij]
+    · simp only [ite_eq_left hij]
       exact hcount i j (ne_of_lt hij)
-    · simp only [if_neg hij]
+    · simp only [ite_eq_right hij]
   have hsplit (i j : Fin n) : (if i < j then 4 + W i j else 0) =
       4 * (if i < j then (1 : ℤ) else 0) + (if i < j then W i j else 0) := by
     by_cases hij : i < j <;> simp [hij]

@@ -103,7 +103,8 @@ theorem cluster_template_energy (w : Fin 4 → ℕ) :
   classical
   norm_num [energy, bilinear, pairWeight, clusterTemplateLeft,
     clusterTemplateRight, clusterMergeColor, Fin.sum_univ_four,
-    SimpleGraph.comap_adj, SimpleGraph.top_adj, clusterScore] <;> ring
+    SimpleGraph.comap_adj, SimpleGraph.top_adj, clusterScore]
+  ring
 
 /-- Exact edge counting for every four-cluster blow-up. -/
 theorem cluster_sigma (w : Fin 4 → ℕ) :

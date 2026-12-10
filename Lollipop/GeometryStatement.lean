@@ -5,11 +5,10 @@ public import Lollipop.RegionFormula
 @[expose] public section
 
 /-!
-# The Euclidean statement and initial intersection lemmas
+# Euclidean lollipops and complementary regions
 
-The target counts actual connected components of the complement of circles
-and outward radial rays in the real plane. The complete proof of
-`GeometricClaim` is assembled in `Lollipop.GeometrySolution`.
+The region type consists of the connected components of the complement
+of the carrier union in the real plane.
 
 -/
 
@@ -17,6 +16,7 @@ namespace Lollipop.Geometry
 
 abbrev Point := ℝ × ℝ
 
+set_option linter.dupNamespace false in
 structure Lollipop where
   center : Point
   radius : ℝ

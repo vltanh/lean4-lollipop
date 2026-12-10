@@ -116,7 +116,7 @@ theorem clusterScore_le_graphBound (a b c d : ℕ) :
   change q ≤ 33 * n ^ 2 / 32 - correction n
   by_cases hbad : n % 16 = 1 ∨ n % 16 = 2 ∨ n % 16 = 8 ∨
       n % 16 = 14 ∨ n % 16 = 15
-  · rw [correction, if_pos hbad]
+  · rw [correction, ite_eq_left hbad]
     have hne : q ≠ 33 * n ^ 2 / 32 := by
       intro heq
       have hrem : (33 * n ^ 2) % 32 ≤ 4 := by
@@ -169,7 +169,7 @@ theorem clusterScore_le_graphBound (a b c d : ℕ) :
         exact_mod_cast h
       rcases hbad with h | h | h | h | h <;> omega
     omega
-  · simpa only [correction, if_neg hbad, Nat.sub_zero] using hfloor
+  · simpa only [correction, ite_eq_right hbad, Nat.sub_zero] using hfloor
 
 theorem clusterScore_le_graphBound_of_sum {n a b c d : ℕ}
     (hsum : a + b + c + d = n) : clusterScore a b c d ≤ graphBound n := by
@@ -228,7 +228,7 @@ theorem graphBound_residue (k r : ℕ) (hr : r < 16) :
     omega
   unfold graphBound correction
   rw [hmod, hdiv]
-  interval_cases r <;> norm_num <;> omega
+  interval_cases r <;> norm_num
 
 /-- An explicit optimal quartet for every input size. -/
 def optimalWeights (n : ℕ) : ℕ × ℕ × ℕ × ℕ :=

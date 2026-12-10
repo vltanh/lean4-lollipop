@@ -25,7 +25,6 @@ theorem twice_choose_two_add (n : ℕ) : 2 * n.choose 2 + n = n ^ 2 := by
   cases n with
   | zero => norm_num
   | succ k =>
-    change 2 * (k + 1).choose 2 + (k + 1) = (k + 1) ^ 2
     have h : 2 * (k + 1).choose 2 = (k + 1) * k := by
       simpa [Nat.mul_comm] using
         (Nat.descFactorial_eq_factorial_mul_choose (k + 1) 2).symm

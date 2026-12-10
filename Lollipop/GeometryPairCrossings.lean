@@ -591,27 +591,27 @@ theorem carrier_inter_pair_bound {V : Type*} (A : V → Lollipop) (i j : V)
   · by_cases hE : (circleGraph A).Adj i j
     · have hcard := ((Set.encard_le_coe_iff_finite_ncard_le (k := 7)).mp
         (carrier_inter_encard_le_seven (A i) (A j) h)).2
-      simp only [_root_.Lollipop.pairWeight, if_pos hD, if_pos hE,
-        if_pos (And.intro hD hE)]
+      simp only [_root_.Lollipop.pairWeight, ite_eq_left hD, ite_eq_left hE,
+        ite_eq_left (And.intro hD hE)]
       omega
     · have hcard := ((Set.encard_le_coe_iff_finite_ncard_le (k := 5)).mp
         (intriguing_carrier_inter_encard_le_five (A i) (A j) h hE)).2
-      simp only [_root_.Lollipop.pairWeight, if_pos hD, if_neg hE,
-        if_neg (show ¬ ((stemGraph A).Adj i j ∧ (circleGraph A).Adj i j) from
+      simp only [_root_.Lollipop.pairWeight, ite_eq_left hD, ite_eq_right hE,
+        ite_eq_right (show ¬ ((stemGraph A).Adj i j ∧ (circleGraph A).Adj i j) from
           fun h' => hE h'.2)]
       omega
   · have hclose : 0 ≤ planeInner (A i).direction (A j).direction := le_of_not_gt hD
     by_cases hE : (circleGraph A).Adj i j
     · have hcard := ((Set.encard_le_coe_iff_finite_ncard_le (k := 5)).mp
         (close_carrier_inter_encard_le_five (A i) (A j) h hclose)).2
-      simp only [_root_.Lollipop.pairWeight, if_neg hD, if_pos hE,
-        if_neg (show ¬ ((stemGraph A).Adj i j ∧ (circleGraph A).Adj i j) from
+      simp only [_root_.Lollipop.pairWeight, ite_eq_right hD, ite_eq_left hE,
+        ite_eq_right (show ¬ ((stemGraph A).Adj i j ∧ (circleGraph A).Adj i j) from
           fun h' => hD h'.1)]
       omega
     · have hcard := ((Set.encard_le_coe_iff_finite_ncard_le (k := 4)).mp
         (close_intriguing_carrier_inter_encard_le_four (A i) (A j) h hclose hE)).2
-      simp only [_root_.Lollipop.pairWeight, if_neg hD, if_neg hE,
-        if_neg (show ¬ ((stemGraph A).Adj i j ∧ (circleGraph A).Adj i j) from
+      simp only [_root_.Lollipop.pairWeight, ite_eq_right hD, ite_eq_right hE,
+        ite_eq_right (show ¬ ((stemGraph A).Adj i j ∧ (circleGraph A).Adj i j) from
           fun h' => hD h'.1)]
       omega
 
